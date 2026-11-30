@@ -1,0 +1,52 @@
+{{- $g := site.Data.gestao -}}
+{{- with $g }}
+<section class="data-section" aria-label="Estrutura de gestão">
+  <div class="management-grid">
+    <article class="management-card">
+      <span class="eyebrow">Coordenação do curso</span>
+      <h2>{{ .coordenacao.nome }}</h2>
+      <p class="management-card__role">{{ .coordenacao.carga_horaria }}</p>
+      <dl class="facts facts--compact">
+        <div><dt>Sala</dt><dd>{{ .coordenacao.sala }}</dd></div>
+        <div><dt>E-mail</dt><dd><a href="mailto:{{ .coordenacao.email }}">{{ .coordenacao.email }}</a>
+          {{- with .coordenacao.email_alternativo }}<br><a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</dd></div>
+        <div><dt>Telefone</dt><dd><a href="tel:+558137268700">{{ .coordenacao.telefone }}</a></dd></div>
+      </dl>
+      <ul class="clean-list">
+        {{- range .coordenacao.atribuicoes }}
+        <li>{{ . }}</li>
+        {{- end }}
+      </ul>
+    </article>
+
+    <article class="management-card">
+      <span class="eyebrow">Núcleo Docente Estruturante</span>
+      <h2>NDE</h2>
+      <p class="management-card__role">{{ .nde.portaria }}</p>
+      {{- with .nde.presidente }}<p><strong>Presidência:</strong> {{ . }}</p>{{ end }}
+      {{- with .nde.secretario }}<p><strong>Secretaria:</strong> {{ . }}</p>{{ end }}
+      <p>{{ .nde.atribuicoes }}</p>
+      <details class="reveal">
+        <summary>Composição do NDE</summary>
+        <ul class="clean-list clean-list--grid">
+          {{- range .nde.membros }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </details>
+    </article>
+
+    <article class="management-card">
+      <span class="eyebrow">Colegiado do curso</span>
+      <h2>Colegiado</h2>
+      <p class="management-card__role">{{ .colegiado.portaria }}</p>
+      <p><strong>Presidência:</strong> {{ .colegiado.presidente }}</p>
+      <p>{{ .colegiado.atribuicoes }}</p>
+      <details class="reveal">
+        <summary>Composição do colegiado</summary>
+        <ul class="clean-list">
+          {{- range .colegiado.composicao }}<li>{{ . }}</li>{{ end }}
+        </ul>
+      </details>
+    </article>
+  </div>
+</section>
+{{- end }}

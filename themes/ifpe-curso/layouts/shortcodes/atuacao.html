@@ -1,0 +1,13 @@
+{{- $perfil := site.Data.perfil -}}
+{{- with $perfil.atuacao }}
+<section class="data-section" aria-label="Campos de atuação">
+  <div class="card-grid card-grid--3">
+    {{- range . }}
+    <article class="info-card">
+      <h3>{{ .titulo }}</h3>
+      <p>{{ .texto }}</p>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

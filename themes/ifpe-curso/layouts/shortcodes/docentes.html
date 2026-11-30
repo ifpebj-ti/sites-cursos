@@ -1,0 +1,41 @@
+{{- $docentes := site.Data.docentes.docentes -}}
+{{- with $docentes }}
+<section class="data-section" aria-label="Corpo docente">
+  <p class="data-note">
+    {{ len . }} docentes, com titulação e regime de trabalho informados no Projeto Pedagógico.
+    A indicação de coordenação é atualizada conforme a portaria vigente.
+  </p>
+  <div class="table-wrap">
+    <table class="data-table">
+      <caption class="sr-only">Corpo docente do curso</caption>
+      <thead>
+        <tr>
+          <th scope="col">Docente</th>
+          <th scope="col">Titulação</th>
+          <th scope="col">Regime</th>
+          <th scope="col" class="num">Docência</th>
+          <th scope="col">Áreas de atuação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{- range . }}
+        <tr>
+          <td>
+            <span class="faculty-name">{{ .nome }}</span>
+            {{- if .coordenador }} <span class="tag tag--accent">Coordenação</span>{{ end }}
+          </td>
+          <td>{{ .titulacao }}</td>
+          <td>{{ .regime }}</td>
+          <td class="num">
+            {{- with .tempo }}{{ . }} anos{{ else }}—{{ end }}
+          </td>
+          <td>
+            {{- with .areas }}{{ . }}{{ else }}—{{ end }}
+          </td>
+        </tr>
+        {{- end }}
+      </tbody>
+    </table>
+  </div>
+</section>
+{{- end }}

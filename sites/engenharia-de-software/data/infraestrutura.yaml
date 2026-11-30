@@ -1,0 +1,46 @@
+# Infraestrutura e laboratórios utilizados pelo curso.
+grupos:
+  - titulo: "Salas de aula e espaços administrativos"
+    icone: "layout"
+    itens:
+      - nome: "4 salas de aula exclusivas"
+        detalhe: "78,15 m² cada · 40 carteiras ergonômicas · quadro branco · projetores multimídia (Data Show ACER), em ambiente climatizado."
+      - nome: "Bloco administrativo"
+        detalhe: "Sala de professores, sala de reuniões, gabinetes de trabalho individuais e coletivos e sala da coordenação."
+  - titulo: "Laboratórios de informática"
+    icone: "monitor"
+    itens:
+      - nome: "Laboratório 04"
+        detalhe: "92,23 m² · 37 microcomputadores Dell OptiPlex 3080 (Core i3, 16 GB DDR4, SSD 256 GB, monitores de 23,8\") · ar-condicionado e projetor."
+      - nome: "Laboratórios 01 e 02 de informática"
+        detalhe: "71,28 m² e 77,63 m² · 31 computadores HP Elite por laboratório (AMD A10, 8 a 16 GB RAM), para programação, banco de dados e testes."
+  - titulo: "Laboratórios de inovação e prototipagem"
+    icone: "cpu"
+    itens:
+      - nome: "Laboratório de Inovação 01"
+        detalhe: "116,65 m² · 10 notebooks Dell Inspiron Core i7, monitores de 27\", fresadora CNC, 3 impressoras 3D, bancadas de acionamento elétrico e kits CLP Siemens S7-1200, voltado a IoT e IA."
+      - nome: "Laboratório de Inovação 02"
+        detalhe: "116,65 m² · 20 notebooks Dell Vostro Core i7, monitores de 21,5\", telas elétricas de projeção e mobiliário flexível para Design Thinking e projetos ágeis."
+      - nome: "Laboratório Maker / Hardware e Redes"
+        detalhe: "59,73 m² · 10 notebooks, 3 impressoras 3D, cortadora a laser CNC de 130 W e ferramentas de prototipação física."
+  - titulo: "Apoio ao estudante e à pesquisa"
+    icone: "users"
+    itens:
+      - nome: "Laboratório de Inclusão Digital"
+        detalhe: "58,69 m² · 31 computadores para treinamentos e projetos comunitários."
+      - nome: "Sala de estudos dos alunos pesquisadores"
+        detalhe: "36,64 m² · 14 estações informatizadas para estudantes bolsistas e pesquisadores de iniciação científica e extensão."
+  - titulo: "Biblioteca central"
+    icone: "book"
+    itens:
+      - nome: "Acervo e espaços de estudo"
+        detalhe: "322,36 m² · cabines individuais, mesas para trabalho em grupo, 13 computadores para consulta ao acervo e bibliografia física e digital atualizada."
+      - nome: "Sistema Q-Biblio"
+        detalhe: "Gerenciamento informatizado do acervo, com bibliografia básica e complementar em Engenharia de Software e áreas afins."
+  - titulo: "Acessibilidade e apoio"
+    icone: "accessibility"
+    itens:
+      - nome: "Acessibilidade universal"
+        detalhe: "Rampas conforme a NBR 9050, sanitários adaptados e sinalização tátil e em Braille."
+      - nome: "NAPNE"
+        detalhe: "Apoio especializado do Núcleo de Apoio às Pessoas com Necessidades Educacionais Específicas, com tradutores e intérpretes de Libras."

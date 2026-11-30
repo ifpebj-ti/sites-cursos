@@ -1,0 +1,59 @@
+{{- $curso := site.Data.curso -}}
+{{- $inicio := site.Home.RelPermalink -}}
+{{- $logo := "img/logo-ifpe.png" | relURL -}}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="footer-logo-card" href="{{ $inicio }}" aria-label="IFPE — Instituto Federal de Pernambuco — página inicial">
+          <img class="footer-logo" src="{{ $logo }}" alt="IFPE — Instituto Federal de Pernambuco" width="569" height="117" loading="lazy">
+        </a>
+        <p class="footer-brand__campus">Campus Belo Jardim · Agreste Central de Pernambuco</p>
+        <p class="footer-brand__address">Av. Sebastião Rodrigues da Costa, s/n — São Pedro, Belo Jardim – PE</p>
+      </div>
+
+      {{- if $curso }}
+      <nav class="footer-col" aria-label="Páginas do portal">
+        <h2>Portal do curso</h2>
+        <ul>
+          {{- range $curso.nav }}
+          <li><a href="{{ cond (eq .url "") $inicio (relURL .url) }}">{{ .label }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+      <div class="footer-col">
+        <h2>Transparência</h2>
+        <ul>
+          <li>{{ $curso.curso.resolucao }}</li>
+          <li>Processo {{ $curso.curso.processo }}</li>
+          <li>Matriz curricular {{ $curso.curso.matriz }}</li>
+          <li><a href="{{ $curso.campus.editais_url }}">Editais oficiais do campus</a></li>
+          <li><a href="{{ $curso.site.repo }}">Repositório do portal</a></li>
+        </ul>
+      </div>
+      {{- else }}
+      <div class="footer-col">
+        <h2>Portais dos cursos</h2>
+        <ul>
+          <li><a href="{{ "ads/" | relURL }}">Análise e Desenvolvimento de Sistemas</a></li>
+          <li><a href="{{ "engenharia-de-software/" | relURL }}">Engenharia de Software</a></li>
+          <li><a href="https://portal.ifpe.edu.br/belojardim/cursos/">Cursos do campus</a></li>
+          <li><a href="https://portal.ifpe.edu.br/belojardim/editais/">Editais do IFPE</a></li>
+        </ul>
+      </div>
+      {{- end }}
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        {{- if $curso }}
+        Conteúdo baseado no Projeto Pedagógico do Curso aprovado pela {{ $curso.curso.resolucao }}.
+        Atualizado em {{ $curso.site.atualizado_em }}.
+        {{- else }}
+        Portais institucionais dos cursos de Tecnologia do IFPE Campus Belo Jardim.
+        {{- end }}
+      </p>
+      <p class="footer-bottom__note">IFPE · Ministério da Educação · Governo Federal</p>
+    </div>
+  </div>
+</footer>

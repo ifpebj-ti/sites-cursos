@@ -1,0 +1,145 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+{{- $matriz := site.Data.matriz -}}
+{{- $cursos := $matriz.courses -}}
+{{- $areas := $matriz.areas -}}
+{{- $totalHa := 0.0 -}}
+{{- $totalHr := 0.0 -}}
+{{- range $cursos -}}
+  {{- $totalHa = add $totalHa .ha -}}
+  {{- $totalHr = add $totalHr .hr -}}
+{{- end -}}
+
+<div class="container page-body">
+  {{ .Content }}
+
+  <div class="summary-strip" role="group" aria-label="Resumo dos componentes curriculares">
+    <div><span class="eyebrow">Componentes</span><strong>{{ len $cursos }}</strong></div>
+    <div><span class="eyebrow">Carga em componentes</span><strong>{{ partial "num.html" $totalHr }} h/r</strong></div>
+    <div><span class="eyebrow">Horas-aula</span><strong>{{ partial "num.html" $totalHa }} h/a</strong></div>
+    <div><span class="eyebrow">Períodos</span><strong>{{ $matriz.meta.semestres }}</strong></div>
+  </div>
+</div>
+
+{{- range $semester := seq 1 $matriz.meta.semestres }}
+{{- $lista := where $cursos "semester" $semester }}
+{{- $ha := 0.0 }}{{ $hr := 0.0 }}{{ $cred := 0.0 }}
+{{- range $lista }}{{ $ha = add $ha .ha }}{{ $hr = add $hr .hr }}{{ $cred = add $cred .credits }}{{ end }}
+<section class="section section--tight" aria-labelledby="periodo-{{ $semester }}">
+  <div class="container">
+    <div class="section-head section-head--compact">
+      <div>
+        <span class="eyebrow">{{ $matriz.meta.semestre_rotulo }} {{ $semester }}</span>
+        <h2 id="periodo-{{ $semester }}">{{ $semester }}º {{ $matriz.meta.semestre_rotulo }}</h2>
+      </div>
+      <span class="data-note">{{ len $lista }} componentes · {{ partial "num.html" $ha }} h/a · {{ partial "num.html" $hr }} h/r · {{ partial "num.html" $cred }} créditos</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table data-table--components">
+        <thead>
+          <tr>
+            <th scope="col">Código</th>
+            <th scope="col">Componente curricular</th>
+            <th scope="col">Área</th>
+            <th scope="col" class="num">Créd.</th>
+            <th scope="col" class="num">h/a</th>
+            <th scope="col" class="num">h/r</th>
+            <th scope="col">Pré-requisitos</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range $lista }}
+          {{- $areaId := .area }}
+          {{- $areaObj := index (where $areas "id" $areaId) 0 }}
+          <tr id="linha-{{ .code }}">
+            <td><span class="code">{{ .code }}</span></td>
+            <th scope="row">
+              <a href="#comp-{{ .code }}">{{ .name }}</a>
+              {{- if .slot }} <span class="tag">Optativa</span>{{ end }}
+            </th>
+            <td><span class="area-tag" style="--area-color:{{ $areaObj.cor }}">{{ $areaObj.curto }}</span></td>
+            <td class="num">{{ partial "num.html" .credits }}</td>
+            <td class="num">{{ partial "num.html" .ha }}</td>
+            <td class="num">{{ partial "num.html" .hr }}</td>
+            <td>
+              {{- with .prereqs }}
+                <span class="chip-row">
+                {{- range . }}
+                  {{- $match := where $cursos "code" . }}
+                  {{- $label := . }}
+                  {{- if $match }}{{ $label = (index $match 0).name }}{{ end }}
+                  <a class="chip chip--small" href="#comp-{{ . }}" title="{{ $label }}">{{ . }}</a>
+                {{- end }}
+                </span>
+              {{- else }}
+                <span class="muted">Não há</span>
+              {{- end }}
+            </td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{{- end }}
+
+<section class="section" aria-labelledby="titulo-ementario">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Ementário</span>
+        <h2 id="titulo-ementario">Ementas dos <strong>componentes curriculares</strong></h2>
+      </div>
+      <a class="arrow-link" href="{{ "matriz/" | relURL }}">Abrir matriz interativa {{ partial "icon.html" "arrow-right" }}</a>
+    </div>
+
+    <div class="component-list">
+      {{- range $cursos }}
+      {{- $areaId := .area }}
+      {{- $areaObj := index (where $areas "id" $areaId) 0 }}
+      <details class="component" id="comp-{{ .code }}">
+        <summary>
+          <span class="component__code">{{ .code }}</span>
+          <span class="component__name">{{ .name }}</span>
+          <span class="component__meta">{{ .semester }}º · {{ partial "num.html" .hr }} h/r · {{ $areaObj.curto }}</span>
+        </summary>
+        <div class="component__body">
+          <div class="pill-row">
+            <span class="pill">{{ .semester }}º período</span>
+            <span class="pill">{{ partial "num.html" .credits }} créditos</span>
+            <span class="pill">{{ partial "num.html" .ha }} h/a · {{ partial "num.html" .hr }} h/r</span>
+            <span class="pill pill--area" style="--area-color:{{ $areaObj.cor }}">{{ $areaObj.nome }}</span>
+          </div>
+          {{- if .slot }}
+          <p class="muted">
+            Componente optativo de livre escolha: a ementa corresponde à disciplina optativa vinculada.
+            Consulte o <a href="{{ "matriz/" | relURL }}">catálogo de optativas</a>.
+          </p>
+          {{- else }}
+          <p>{{ .ementa }}</p>
+          {{- end }}
+          {{- with .equivalencia }}<p class="small">Equivalência na matriz anterior: {{ . }}</p>{{ end }}
+          <div class="component__prereqs">
+            <strong>Pré-requisitos:</strong>
+            {{- with .prereqs }}
+              <span class="chip-row">
+              {{- range . }}
+                {{- $match := where $cursos "code" . }}
+                {{- $label := . }}
+                {{- if $match }}{{ $label = (index $match 0).name }}{{ end }}
+                <a class="chip chip--small" href="#comp-{{ . }}">{{ $label }}</a>
+              {{- end }}
+              </span>
+            {{- else }}
+              <span class="muted">Não há.</span>
+            {{- end }}
+          </div>
+        </div>
+      </details>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,31 @@
+# Quadro de integralização da carga horária (fonte: PPC / Resolução CONSUP/IFPE nº 379/2026).
+linhas:
+  - nucleo: "Disciplinas obrigatórias"
+    quantidade: "35"
+    ha: "2.220"
+    hr: "1.665"
+    percentual: "75,5%"
+  - nucleo: "Disciplinas optativas (mínimo de 2)"
+    quantidade: "2"
+    ha: "120"
+    hr: "90"
+    percentual: "4,1%"
+  - nucleo: "Práticas curriculares de extensão"
+    quantidade: "—"
+    ha: "300"
+    hr: "225"
+    percentual: "10,2%"
+  - nucleo: "Atividades complementares"
+    quantidade: "—"
+    ha: "300"
+    hr: "225"
+    percentual: "10,2%"
+total:
+  nucleo: "Carga horária total"
+  quantidade: "37"
+  ha: "2.940"
+  hr: "2.205"
+  percentual: "100%"
+nota: >-
+  A hora-aula tem 45 minutos e o semestre letivo é de 20 semanas. As práticas curriculares de
+  extensão e as atividades complementares integram a carga horária total do curso.

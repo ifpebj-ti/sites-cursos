@@ -1,0 +1,743 @@
+# Matriz curricular — fonte única de dados do site.
+# Fonte: PPC aprovado pela Resolução CONSUP/IFPE nº 368/2026 (matriz 2026.1)
+# Edite este arquivo para atualizar a matriz interativa, a tabela de componentes
+# e os gráficos. Campos: code, name, semester, area, credits, ha, hr,
+# prereqs (códigos), slot (optativa genérica), ementa, equivalencia.
+
+meta:
+  semestres: 8
+  semestre_rotulo: Período
+  curso: Bacharelado em Engenharia de Software
+  resolucao: Resolução CONSUP/IFPE nº 368, de 8 de outubro de 2026
+  matriz: '2026.1'
+areas:
+- id: programacao
+  nome: Programação e Desenvolvimento
+  curto: Programação
+  cor: '#0043ce'
+  fundo: '#edf5ff'
+  descricao: Fundamentos de programação, paradigmas, estruturas de dados, web, mobile e projetos de software.
+- id: engenharia
+  nome: Engenharia e Qualidade de Software
+  curto: Eng. e Qualidade
+  cor: '#6929c4'
+  fundo: '#f6f2ff'
+  descricao: Processos, requisitos, análise e projeto, arquitetura, testes, verificação e qualidade de software.
+- id: banco
+  nome: Banco de Dados
+  curto: Banco de Dados
+  cor: '#005d5d'
+  fundo: '#eefbfb'
+  descricao: Modelagem, projeto físico, normalização, SQL, transações e bancos de dados modernos.
+- id: redes
+  nome: Redes e Infraestrutura
+  curto: Redes & Infra
+  cor: '#00539a'
+  fundo: '#edf5fa'
+  descricao: Arquitetura de computadores, sistemas operacionais, redes, infraestrutura, segurança e sistemas distribuídos.
+- id: ia
+  nome: Inteligência Artificial
+  curto: Intelig. Artificial
+  cor: '#9f1853'
+  fundo: '#fff0f7'
+  descricao: Inteligência artificial e computacional, aprendizado de máquina e aplicações inteligentes.
+- id: matematica
+  nome: Matemática e Fundamentos
+  curto: Mat. & Fundamentos
+  cor: '#7a4100'
+  fundo: '#fcf4ea'
+  descricao: Matemática, cálculo, estatística, metodologia científica, comunicação e línguas.
+- id: optativa
+  nome: Optativas / Livre Escolha
+  curto: Optativas
+  cor: '#525252'
+  fundo: '#f4f4f4'
+  descricao: Componentes optativos de livre escolha do estudante, ofertados nos períodos finais.
+courses:
+- code: IT1
+  name: Língua Inglesa I
+  semester: 1
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs: []
+  equivalencia: Equivalente a IT1 (Língua Inglesa I, 40 h/a)
+  ementa: Formação básica em leitura e compreensão de língua inglesa aplicada ao contexto acadêmico e à documentação técnica de computação e engenharia de software.
+- code: ENP
+  name: Ética, Normas e Postura Profissional
+  semester: 1
+  area: matematica
+  credits: 2
+  ha: 40
+  hr: 30
+  prereqs: []
+  equivalencia: Equivalente a ENP (40 h/a)
+  ementa: Postura ética profissional, código de ética da Engenharia de Software (ACM/IEEE), legislação profissional, responsabilidade social e direitos humanos.
+- code: GEA
+  name: Geometria Analítica
+  semester: 1
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs: []
+  equivalencia: Equivalente a IGA (Introdução à Geometria Analítica e Álgebra Linear, 120 h/a)
+  ementa: 'Vetores e suas propriedades. Estudo analítico de reta, planos e circunferências. Problemas de tangência. Estudo das Cônicas: Elipse, Hipérbole e Parábola. Estudo de superfícies e Coordenadas Polares.'
+- code: FPG
+  name: Fundamentos de Programação
+  semester: 1
+  area: programacao
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs: []
+  equivalencia: Equivalente a INP (Introdução à Programação, 120 h/a)
+  ementa: Lógica de programação, pensamento computacional, algoritmos básicos, variáveis, estruturas condicionais, laços de repetição e introdução à codificação estruturada.
+- code: FMA
+  name: Fundamentos Matemáticos
+  semester: 1
+  area: matematica
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  equivalencia: Componente novo na Matriz 2026.1 (base para Cálculo I e Programação Imperativa)
+  ementa: Revisão e consolidação de álgebra elementar, funções, equações, inequações e raciocínio lógico-matemático aplicado à computação.
+- code: COE
+  name: Comunicação e Expressão
+  semester: 1
+  area: matematica
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  equivalencia: Equivalente a COE (80 h/a)
+  ementa: Leitura, interpretação e produção textual acadêmica e técnica; clareza argumentativa na comunicação escrita e oral em projetos de engenharia.
+- code: IES
+  name: Introdução à Engenharia de Software
+  semester: 1
+  area: engenharia
+  credits: 2
+  ha: 40
+  hr: 30
+  prereqs: []
+  equivalencia: Equivalente a IES (80 h/a)
+  ementa: Introdução sobre os paradigmas da Engenharia de Software. Princípios gerais do software. Definições de um sistema. Papel do engenheiro de software na produção do sistema. Articulação entre áreas de conhecimento, metodologias e Ciclo de Desenvolvimento de Software.
+- code: IT2
+  name: Língua Inglesa II
+  semester: 2
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - IT1
+  equivalencia: Equivalente a IT2 (40 h/a)
+  ementa: Aprofundamento em leitura técnica, interpretação de especificações, manuais e artigos científicos em língua inglesa na área de software.
+- code: CA1
+  name: Cálculo I
+  semester: 2
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - FMA
+  equivalencia: Componente novo (integra equivalência com CAI – Cálculo Aplicado à Informática)
+  ementa: Limites, continuidade, derivadas, regras de diferenciação, aplicações de derivação e introdução ao cálculo integral para análise quantitativa.
+- code: PIM
+  name: Programação Imperativa
+  semester: 2
+  area: programacao
+  credits: 5
+  ha: 100
+  hr: 75
+  prereqs:
+  - FPG
+  - FMA
+  equivalencia: Componente novo na Matriz 2026.1 (100 h/a — forte carga prática)
+  ementa: 'Programação estruturada e modular no paradigma imperativo: funções, vetores, matrizes, ponteiros/referências, registros, alocação de memória e manipulação de arquivos.'
+- code: MAD
+  name: Matemática Discreta
+  semester: 2
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs: []
+  equivalencia: Equivalente a MTD (Matemática Discreta, 80 h/a)
+  ementa: Introdução à Lógica; Teoria da Dedução; Álgebras de Boole; Números Naturais; Indução; Cálculo Combinatório; Teoria dos Grafos.
+- code: ALG
+  name: Álgebra Linear
+  semester: 2
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - GEA
+  equivalencia: Componente novo na Matriz 2026.1 (desdobramento de IGA)
+  ementa: Sistemas lineares, matrizes, determinantes, espaços vetoriais, transformações lineares, autovalores e autovetores aplicados à computação.
+- code: PDS
+  name: Processos de Desenvolvimento de Software
+  semester: 2
+  area: engenharia
+  credits: 2
+  ha: 40
+  hr: 30
+  prereqs:
+  - IES
+  equivalencia: Equivalente a PRS (Processo de Software, 80 h/a)
+  ementa: Processo de Software. Modelos Tradicionais de Ciclo de Vida de Desenvolvimento de Software. Métodos Ágeis de Desenvolvimento de Software. Melhoria de processos (relação com qualidade e gestão).
+- code: MCT
+  name: Metodologia Científica
+  semester: 2
+  area: matematica
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - COE
+  equivalencia: Equivalente a MEC (Metodologia Científica, 80 h/a)
+  ementa: Método científico, tipos de pesquisa, normatização técnica (ABNT), revisão bibliográfica e estruturação de projetos acadêmicos.
+- code: IT3
+  name: Língua Inglesa III
+  semester: 3
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - IT2
+  equivalencia: Equivalente a IT3 (40 h/a)
+  ementa: Comunicação técnica avançada em inglês para ambientes globais de desenvolvimento de software, documentação e apresentações.
+- code: POO
+  name: Programação Orientada a Objetos
+  semester: 3
+  area: programacao
+  credits: 5
+  ha: 100
+  hr: 75
+  prereqs:
+  - PIM
+  equivalencia: Equivalente a POO (120 h/a)
+  ementa: 'Paradigma orientado a objetos: classes, objetos, abstração, encapsulamento, herança, polimorfismo, interfaces, tratamento de exceções e boas práticas de codificação.'
+- code: EPA
+  name: Estatística e Probabilidade Aplicada
+  semester: 3
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - CA1
+  - MAD
+  equivalencia: Equivalente a EPA (80 h/a)
+  ementa: Estatística descritiva, elementos de probabilidade, variáveis aleatórias, distribuições discretas e contínuas, inferência, testes de hipóteses e análise de dados aplicada a software.
+- code: BDD
+  name: Banco de Dados
+  semester: 3
+  area: banco
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - PIM
+  - MAD
+  equivalencia: Equivalente a BD1 (Banco de Dados I, 80 h/a)
+  ementa: Fundamentos de sistemas gerenciadores de bancos de dados, modelagem conceitual (DER), modelo relacional, álgebra relacional e linguagem SQL para definição e consulta de dados.
+- code: ENR
+  name: Engenharia de Requisitos
+  semester: 3
+  area: engenharia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PDS
+  equivalencia: Equivalente a ENR (80 h/a)
+  ementa: Requisitos de Software. Processo da Engenharia de Requisitos. Caso de Uso. Técnicas de Elicitação de Requisitos. Análise e modelagem conceitual de sistemas. Especificação, verificação, validação, gerência e reutilização de requisitos. Ferramentas.
+- code: CA2
+  name: Cálculo II
+  semester: 3
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - CA1
+  equivalencia: Componente novo na Matriz 2026.1 (80 h/a)
+  ementa: Técnicas de integração, séries, funções de várias variáveis, derivadas parciais e aplicações matemáticas à modelagem computacional.
+- code: EMI
+  name: Empreendedorismo e Inovação
+  semester: 3
+  area: engenharia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PDS
+  equivalencia: Equivalente a EMI (80 h/a)
+  ementa: Cultura empreendedora, ideação de produtos de software, modelos de negócios inovadores, propriedade intelectual e oportunidades no setor de TDIC.
+- code: AED
+  name: Algoritmos e Estruturas de Dados
+  semester: 4
+  area: programacao
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - POO
+  equivalencia: Equivalente a AED (120 h/a)
+  ementa: Análise de complexidade de algoritmos, listas, pilhas, filas, árvores, tabelas hash, grafos, algoritmos de busca e ordenação.
+- code: PBD
+  name: Projeto de Banco de Dados
+  semester: 4
+  area: banco
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - BDD
+  equivalencia: Equivalente a BD2 (Banco de Dados II, 80 h/a)
+  ementa: Projeto lógico e físico, normalização, indexação, otimização de consultas, controle de concorrência, transações, procedimentos armazenados e bancos não relacionais.
+- code: PIN
+  name: Programação para Internet
+  semester: 4
+  area: programacao
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - POO
+  equivalencia: Equivalente a DEW (Desenvolvimento WEB, 120 h/a)
+  ementa: Arquitetura cliente-servidor na web, desenvolvimento front-end e back-end, APIs, persistência em aplicações web e boas práticas de programação para internet.
+- code: APS
+  name: Análise e Projeto de Software
+  semester: 4
+  area: engenharia
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - POO
+  - ENR
+  equivalencia: Equivalente a PJS (Projeto de Software, 80 h/a)
+  ementa: Introdução aos conceitos fundamentais de projeto de software. Modelos de projeto. Padrões de projeto de software. Notações de projeto (UML). Aplicação de métodos, estratégias e ferramentas de projeto.
+- code: IHC
+  name: Interação Humano-Computador
+  semester: 4
+  area: engenharia
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - POO
+  equivalencia: Equivalente a IHC (80 h/a)
+  ementa: Usabilidade, acessibilidade, ergonomia de interfaces, prototipação centrada no usuário e métodos de avaliação de experiência de uso em sistemas interativos.
+- code: OAC
+  name: Organização e Arquitetura de Computadores
+  semester: 4
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PIM
+  equivalencia: Equivalente a OAC (80 h/a)
+  ementa: Representação de dados, sistemas digitais básicos, organização de CPU, hierarquia de memória, barramentos, entrada/saída e conjunto de instruções.
+- code: SOP
+  name: Sistemas Operacionais
+  semester: 5
+  area: redes
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - AED
+  equivalencia: Equivalente a SOP (80 h/a)
+  ementa: Gerência de processos e threads, escalonamento, concorrência e sincronização, gerência de memória, sistemas de arquivos e virtualização.
+- code: AES
+  name: Arquitetura de Software
+  semester: 5
+  area: engenharia
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - APS
+  equivalencia: Equivalente a AQS (80 h/a)
+  ementa: Estilos e padrões arquiteturais, atributos de qualidade, documentação arquitetural, microsserviços, integração de sistemas e avaliação de arquiteturas.
+- code: PDM
+  name: Programação para Dispositivos Móveis
+  semester: 5
+  area: programacao
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - PIN
+  equivalencia: Equivalente a PDM (120 h/a)
+  ementa: Desenvolvimento de aplicações para dispositivos móveis, ciclo de vida móvel, interfaces responsivas, consumo de serviços remotos e persistência local.
+- code: RED
+  name: Redes de Computadores
+  semester: 5
+  area: redes
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - OAC
+  equivalencia: Equivalente a RC1 (Redes de Computadores I, 80 h/a)
+  ementa: Arquitetura de redes em camadas (OSI e TCP/IP), protocolos de aplicação, transporte, rede e enlace, endereçamento e roteamento.
+- code: QLD
+  name: Qualidade de Software
+  semester: 5
+  area: engenharia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - APS
+  equivalencia: Equivalente a QLS (80 h/a)
+  ementa: Qualidade de produto e de processo de software, normas ISO/IEC, métricas de qualidade, modelos CMMI e MPS.BR, revisões e garantia da qualidade.
+- code: GPS
+  name: Gerência de Projetos de Software
+  semester: 5
+  area: engenharia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PDS
+  - APS
+  equivalencia: Equivalente a GPS (80 h/a)
+  ementa: Planejamento e controle de projetos (PMBOK e ágil), técnicas de estimativa de tamanho, esforço e custo, gestão de riscos, cronograma e planos de desenvolvimento.
+- code: ECO
+  name: Economia para Engenharia de Software
+  semester: 6
+  area: engenharia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - GPS
+  equivalencia: Equivalente a EES (80 h/a)
+  ementa: Viabilidade econômico-financeira de projetos de software, análise de custos, retorno sobre investimento (ROI), precificação e gestão econômica em TI.
+- code: GCM
+  name: Gerência de Configuração e Mudança
+  semester: 6
+  area: engenharia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - AES
+  equivalencia: Equivalente a GCM (80 h/a)
+  ementa: Controle de versão, gestão de mudanças, automação de builds, integração contínua (CI), entrega contínua (CD) e rastreabilidade de artefatos.
+- code: SDI
+  name: Sistemas Paralelos e Distribuídos
+  semester: 6
+  area: redes
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - SOP
+  - RED
+  equivalencia: Equivalente a SPD (80 h/a)
+  ementa: Comunicação entre processos distribuídos, sincronização, consistência, tolerância a falhas, programação paralela e arquiteturas distribuídas.
+- code: ISI
+  name: Infraestrutura de TI para Sistemas na Internet
+  semester: 6
+  area: redes
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - RED
+  equivalencia: Componente novo na Matriz 2026.1 (80 h/a)
+  ementa: Infraestrutura de servidores, contêineres, computação em nuvem, provisionamento, monitoramento e implantação de sistemas em produção na internet.
+- code: SAS
+  name: Segurança e Auditoria de Sistemas
+  semester: 6
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - RED
+  equivalencia: Equivalente a SAS (80 h/a) — Quadro 13 indica pré-requisito RED (Quadro 7 cita SDI)
+  ementa: Princípios de segurança da informação, criptografia aplicada, vulnerabilidades em software e redes, desenvolvimento seguro e auditoria de sistemas.
+- code: VVS
+  name: Verificação e Validação de Software
+  semester: 6
+  area: engenharia
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - APS
+  equivalencia: Equivalente a VVS (120 h/a)
+  ementa: Planejamento formal de testes, testes unitários, integração, sistema e aceitação, inspeções, cobertura, automação de testes e depuração.
+- code: TC1
+  name: Metodologia de Pesquisa I
+  semester: 7
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - MCT
+  equivalencia: Equivalente a TC1 (120 h/a)
+  ementa: 'Elaboração do projeto de Trabalho de Conclusão de Curso (TCC): delimitação de problema, revisão sistemática, definição metodológica e cronograma sob orientação docente.'
+- code: IAC
+  name: Inteligência Artificial e Computacional
+  semester: 7
+  area: ia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - AED
+  equivalencia: Equivalente a ISI (Introdução aos Sistemas Inteligentes, 80 h/a)
+  ementa: Fundamentos de Inteligência Artificial, busca heurística, representação de conhecimento, aprendizado computacional e aplicações em sistemas de software.
+- code: OP1
+  name: Optativa I
+  semester: 7
+  area: optativa
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  equivalencia: Escolha livre dentre os 14 componentes do Quadro 11
+  ementa: Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo para verificar pré-requisitos específicos).
+- code: OP2
+  name: Optativa II
+  semester: 7
+  area: optativa
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  equivalencia: Escolha livre dentre os 14 componentes do Quadro 11
+  ementa: Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo para verificar pré-requisitos específicos).
+- code: OP3
+  name: Optativa III
+  semester: 7
+  area: optativa
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  equivalencia: Escolha livre dentre os 14 componentes do Quadro 11
+  ementa: Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo para verificar pré-requisitos específicos).
+- code: OP4
+  name: Optativa IV
+  semester: 7
+  area: optativa
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  equivalencia: Escolha livre dentre os 14 componentes do Quadro 11
+  ementa: Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo para verificar pré-requisitos específicos).
+- code: TC2
+  name: Metodologia de Pesquisa II
+  semester: 8
+  area: matematica
+  credits: 4
+  ha: 80
+  hr: 60
+  prereqs:
+  - TC1
+  equivalencia: Equivalente a TC2 (80 h/a)
+  ementa: Desenvolvimento, redação e defesa do Trabalho de Conclusão de Curso (monografia ou artigo científico) perante banca examinadora de 3 docentes (1 externo ao curso).
+- code: OP5
+  name: Optativa V
+  semester: 8
+  area: optativa
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  equivalencia: Escolha livre dentre os 14 componentes do Quadro 11
+  ementa: Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo).
+- code: OP6
+  name: Optativa VI
+  semester: 8
+  area: optativa
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  equivalencia: Escolha livre dentre os 14 componentes do Quadro 11
+  ementa: Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo).
+- code: OP7
+  name: Optativa VII
+  semester: 8
+  area: optativa
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  equivalencia: Escolha livre dentre os 14 componentes do Quadro 11
+  ementa: Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo).
+- code: OP8
+  name: Optativa VIII
+  semester: 8
+  area: optativa
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  equivalencia: Escolha livre dentre os 14 componentes do Quadro 11
+  ementa: Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo).
+- code: OP9
+  name: Optativa IX
+  semester: 8
+  area: optativa
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  equivalencia: Escolha livre dentre os 14 componentes do Quadro 11
+  ementa: Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo).
+electives:
+- code: LIB
+  name: Libras
+  area: matematica
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  equivalencia: LIB (80 h/a)
+- code: TAP1
+  name: Tópicos Avançados em Programação I
+  area: programacao
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - POO
+  equivalencia: TAP1 (80 h/a)
+- code: TAP2
+  name: Tópicos Avançados em Programação II
+  area: programacao
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - POO
+  equivalencia: TAP2 (80 h/a)
+- code: TABD
+  name: Tópicos Avançados em Banco de Dados
+  area: banco
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PBD
+  equivalencia: TAB1 (80 h/a)
+- code: FIS
+  name: Física de Circuitos Elétricos
+  area: matematica
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - CA2
+  - ALG
+  equivalencia: Nova (2026.1)
+- code: CAN
+  name: Cálculo Numérico
+  area: matematica
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - CA2
+  - ALG
+  equivalencia: Nova (2026.1)
+- code: TAR
+  name: Tópicos Avançados em Redes de Computadores
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - SDI
+  equivalencia: TAR1 (80 h/a)
+- code: TISI
+  name: Tópicos Avançados em Infraestrutura de TI para Sistemas na Internet
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - ISI
+  equivalencia: Nova (2026.1)
+- code: TAI
+  name: Tópicos Avançados em IHC
+  area: engenharia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - IHC
+  equivalencia: TAI1 (80 h/a)
+- code: TACI
+  name: Tópicos Avançados em Computação Inteligente
+  area: ia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - IAC
+  equivalencia: Nova (2026.1)
+- code: ETCC
+  name: 'Elaboração de TCC: texto, ABNT e formatação'
+  area: matematica
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - MCT
+  equivalencia: Nova (2026.1)
+- code: CFS
+  name: Computação Física
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - SDI
+  equivalencia: Nova (2026.1)
+- code: AMA
+  name: Aprendizagem de Máquina
+  area: ia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - IAC
+  equivalencia: Nova (2026.1)
+- code: PPS
+  name: Padrões de Projeto de Software OO
+  area: engenharia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - POO
+  equivalencia: PPS (obrigatória 2019 -> eletiva 2026)

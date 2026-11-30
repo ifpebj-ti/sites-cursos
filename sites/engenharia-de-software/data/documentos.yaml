@@ -1,0 +1,35 @@
+# Documentos do curso. Se o campo `arquivo` ficar vazio, o cartão é exibido como "em atualização".
+documentos:
+  - titulo: "Projeto Pedagógico do Curso (PPC)"
+    descricao: >-
+      Projeto Pedagógico reformulado: histórico, justificativa, objetivos, matriz de 8 semestres,
+      ementário das 51 disciplinas, perfil do corpo docente e infraestrutura.
+    ato: "Resolução CONSUP/IFPE nº 368/2026"
+    arquivo: "documentos/resolucao-consup-368-2026-ppc-engenharia-de-software.pdf"
+    destaque: true
+    tipo: "PDF"
+    tamanho: "21 MB"
+  - titulo: "Regulamento do Trabalho de Conclusão de Curso (TCC)"
+    descricao: >-
+      Normatiza o TCC I e II (Metodologia de Pesquisa I e II), com elaboração de monografia ou
+      artigo científico, orientação e bancas examinadoras.
+    ato: "Resolução CONSUP/IFPE nº 195/2023"
+    arquivo: ""
+  - titulo: "Regulamento de Atividades Complementares"
+    descricao: >-
+      Define a tabela de pontuação e os critérios para validação das 200 horas de atividades
+      complementares exigidas na matriz curricular.
+    ato: "Resolução CONSUP/IFPE nº 080/2012"
+    arquivo: ""
+  - titulo: "Diretrizes da Curricularização da Extensão"
+    descricao: >-
+      Estabelece as regras para o cumprimento das 320 horas de práticas curriculares de extensão
+      vinculadas a projetos com a comunidade e o setor produtivo.
+    ato: "Resolução CONSUP/IFPE nº 105/2021 e IN Conjunta nº 01/2025 PROEXT/PRODEN"
+    arquivo: ""
+  - titulo: "Organização Acadêmica Institucional (OAI)"
+    descricao: >-
+      Normatiza o regime de créditos, avaliações, sistema de notas (média 7,0 para aprovação direta
+      e 6,0 após exame final), requerimentos e frequência mínima de 75%.
+    ato: "Resolução CONSUP/IFPE nº 320/2026"
+    arquivo: ""

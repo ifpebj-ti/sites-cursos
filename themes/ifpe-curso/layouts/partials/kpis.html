@@ -1,0 +1,16 @@
+{{- $curso := site.Data.curso -}}
+{{- with $curso }}
+<section class="kpi-band" aria-label="Indicadores do curso">
+  <div class="container">
+    <div class="kpi-grid">
+      {{- range .kpis }}
+      <article class="kpi">
+        <span class="kpi__label">{{ .rotulo }}</span>
+        <strong class="kpi__value">{{ .valor }}</strong>
+        <span class="kpi__detail">{{ .detalhe }}</span>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}

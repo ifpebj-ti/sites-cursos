@@ -1,0 +1,26 @@
+{{- $curso := site.Data.curso -}}
+{{- if $curso -}}
+{{- $dados := dict
+  "@context" "https://schema.org"
+  "@type" "Course"
+  "name" $curso.curso.nome
+  "description" (site.Params.descricao | default $curso.site.descricao)
+  "url" site.Home.Permalink
+  "inLanguage" "pt-BR"
+  "educationalCredentialAwarded" $curso.curso.grau
+  "educationalLevel" $curso.curso.nivel
+  "timeRequired" (printf "PT%sH" (replace $curso.curso.carga_hr "." ""))
+  "provider" (dict
+    "@type" "CollegeOrUniversity"
+    "name" "Instituto Federal de Pernambuco — Campus Belo Jardim"
+    "url" "https://portal.ifpe.edu.br/belojardim/cursos/"
+    "parentOrganization" (dict "@type" "CollegeOrUniversity" "name" "Instituto Federal de Pernambuco")
+  )
+  "hasCourseInstance" (slice (dict
+    "@type" "CourseInstance"
+    "courseMode" "onsite"
+    "location" (dict "@type" "Place" "name" "IFPE Campus Belo Jardim" "address" $curso.curso.endereco)
+  ))
+-}}
+<script type="application/ld+json">{{ $dados | jsonify | safeJS }}</script>
+{{- end -}}

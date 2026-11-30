@@ -1,0 +1,35 @@
+# Documentos do curso. Se o campo `arquivo` ficar vazio, o cartão é exibido como "em atualização".
+documentos:
+  - titulo: "Projeto Pedagógico do Curso (PPC)"
+    descricao: >-
+      Documento principal do curso: justificativa, objetivos, perfil do egresso, matriz curricular,
+      ementário completo, corpo docente, infraestrutura e avaliação.
+    ato: "Resolução CONSUP/IFPE nº 379/2026"
+    arquivo: "documentos/resolucao-consup-379-2026-ppc-ads.pdf"
+    destaque: true
+    tipo: "PDF"
+    tamanho: "20 MB"
+  - titulo: "Regulamento do Trabalho de Conclusão de Curso (TCC)"
+    descricao: >-
+      Normatiza elaboração, orientação, prazos, bancas examinadoras e depósito do TCC, na forma de
+      monografia, artigo científico ou produto tecnológico.
+    ato: "Resolução CONSUP/IFPE nº 195/2023"
+    arquivo: ""
+  - titulo: "Regulamento de Atividades Complementares"
+    descricao: >-
+      Define a tabela de pontuação, as categorias e os procedimentos para validação das 225 horas
+      de atividades complementares (ensino, pesquisa, extensão e cursos).
+    ato: "Resolução CONSUP/IFPE nº 080/2012"
+    arquivo: ""
+  - titulo: "Diretrizes da Curricularização da Extensão"
+    descricao: >-
+      Normatiza a inserção dos discentes em ações extensionistas vinculadas aos Arranjos Produtivos
+      Locais para o cumprimento das 225 horas de práticas curriculares de extensão.
+    ato: "Resolução CONSUP/IFPE nº 105/2021 e IN Conjunta nº 01/2025 PROEXT/PRODEN"
+    arquivo: ""
+  - titulo: "Organização Acadêmica Institucional (OAI)"
+    descricao: >-
+      Regulamenta direitos e deveres dos estudantes, matrícula, trancamento, sistema de notas,
+      frequência mínima de 75% e exames finais.
+    ato: "Resolução CONSUP/IFPE nº 320/2026"
+    arquivo: ""

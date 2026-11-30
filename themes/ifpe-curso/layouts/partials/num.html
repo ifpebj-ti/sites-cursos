@@ -1,0 +1,11 @@
+{{- $s := printf "%v" . -}}
+{{- if strings.Contains $s "." -}}
+  {{- replace $s "." "," -}}
+{{- else -}}
+  {{- if gt (len $s) 3 -}}
+    {{- $i := sub (len $s) 3 -}}
+    {{- printf "%s.%s" (substr $s 0 $i) (substr $s $i) -}}
+  {{- else -}}
+    {{- $s -}}
+  {{- end -}}
+{{- end -}}

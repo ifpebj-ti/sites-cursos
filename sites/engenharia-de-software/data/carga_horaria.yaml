@@ -1,0 +1,37 @@
+# Quadro de integralização da carga horária (fonte: PPC / Resolução CONSUP/IFPE nº 368/2026).
+linhas:
+  - nucleo: "Conteúdos básicos"
+    quantidade: "15"
+    ha: "1.100"
+    hr: "825"
+    percentual: "25,7%"
+  - nucleo: "Conteúdos específicos"
+    quantidade: "18"
+    ha: "1.200"
+    hr: "900"
+    percentual: "28,1%"
+  - nucleo: "Conteúdos profissionalizantes"
+    quantidade: "18"
+    ha: "1.280"
+    hr: "960"
+    percentual: "30,0%"
+  - nucleo: "Práticas curriculares de extensão"
+    quantidade: "—"
+    ha: "422"
+    hr: "320"
+    percentual: "10,0%"
+  - nucleo: "Atividades complementares"
+    quantidade: "—"
+    ha: "266"
+    hr: "200"
+    percentual: "6,2%"
+total:
+  nucleo: "Carga horária total"
+  quantidade: "51"
+  ha: "4.268"
+  hr: "3.205"
+  percentual: "100%"
+nota: >-
+  Os 51 componentes curriculares somam 3.580 horas-aula (2.685 h/r), incluindo as 9 optativas.
+  A hora-aula tem 45 minutos e o semestre letivo é de 20 semanas. A extensão e as atividades
+  complementares completam a carga horária total de 4.268 h/a (3.205 h/r).

@@ -1,0 +1,22 @@
+# Saídas de build e artefatos locais
+public/
+.build/
+.serve/
+.shots/
+.scratch/
+resources/_gen/
+.hugo_build.lock
+
+# Dependências de ferramentas auxiliares
+node_modules/
+package-lock.json
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Caches do Hugo em cada site
+**/resources/
+
+# PDFs originais usados como fonte (as cópias publicadas ficam em sites/*/static/documentos)
+/*.pdf

@@ -1,0 +1,59 @@
+{{- $curso := site.Data.curso -}}
+{{- $inicio := site.Home.RelPermalink -}}
+{{- $logo := "img/logo-ifpe.png" | relURL -}}
+<header class="site-header">
+  <div class="ifpe-bar">
+    <div class="container ifpe-bar__inner">
+      <span class="ifpe-bar__title">Campus Belo Jardim <span class="ifpe-bar__campus">· Agreste Central de Pernambuco</span></span>
+      <div class="ifpe-bar__links">
+        {{- if $curso }}
+          {{- with $curso.campus }}
+          <a href="{{ .cursos_url }}">Portal do campus</a>
+          <a href="{{ .editais_url }}">Editais do IFPE</a>
+          {{- end }}
+        {{- else }}
+          <a href="https://portal.ifpe.edu.br/belojardim/cursos/">Portal do campus</a>
+          <a href="https://portal.ifpe.edu.br/belojardim/editais/">Editais do IFPE</a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+
+  <div class="site-head">
+    <div class="container site-head__inner">
+      <div class="site-brand">
+        <a class="ifpe-logo-link" href="{{ $inicio }}" aria-label="IFPE — Instituto Federal de Pernambuco — página inicial">
+          <img class="ifpe-logo" src="{{ $logo }}" alt="IFPE — Instituto Federal de Pernambuco" width="569" height="117">
+        </a>
+        <span class="site-brand__divider" aria-hidden="true"></span>
+        <div class="site-id">
+          {{- if $curso }}
+          <span class="eyebrow">{{ $curso.curso.nivel }} · Eixo {{ $curso.curso.eixo }}</span>
+          <a class="site-name" href="{{ $inicio }}">{{ $curso.curso.nome_curto }}</a>
+          <span class="site-resolution">{{ $curso.curso.resolucao_curta }} · Matriz {{ $curso.curso.matriz }}</span>
+          {{- else }}
+          <span class="eyebrow">Ensino público, gratuito e de qualidade</span>
+          <a class="site-name" href="{{ $inicio }}">Cursos de Tecnologia do Agreste</a>
+          <span class="site-resolution">Análise e Desenvolvimento de Sistemas · Engenharia de Software</span>
+          {{- end }}
+        </div>
+      </div>
+
+      {{- if $curso }}
+      <nav class="site-nav" aria-label="Navegação principal">
+        <ul class="site-nav__list">
+          {{- $current := .RelPermalink -}}
+          {{- $isHome := .IsHome -}}
+          {{- range $curso.nav }}
+          {{- $url := cond (eq .url "") $inicio (relURL .url) -}}
+          {{- $active := or (and $isHome (eq .url "")) (and (ne .url "") (hasPrefix $current $url)) }}
+          <li>
+            <a href="{{ $url }}"{{ if $active }} aria-current="page"{{ end }}>{{ .label }}</a>
+          </li>
+          {{- end }}
+        </ul>
+      </nav>
+      {{- end }}
+    </div>
+  </div>
+</header>

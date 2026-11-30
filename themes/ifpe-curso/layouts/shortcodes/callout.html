@@ -1,0 +1,6 @@
+{{- $tipo := .Get "tipo" | default "info" -}}
+{{- $titulo := .Get "titulo" -}}
+<div class="callout callout--{{ $tipo }}">
+  {{- with $titulo }}<p class="callout__title">{{ . }}</p>{{ end }}
+  {{ .Inner | markdownify }}
+</div>

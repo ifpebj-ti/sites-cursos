@@ -1,0 +1,19 @@
+baseURL = "https://ifpebj-ti.github.io/sites-cursos/"
+title = "Cursos de Tecnologia · IFPE Campus Belo Jardim"
+languageCode = "pt-BR"
+defaultContentLanguage = "pt-br"
+themesDir = "../../themes"
+theme = "ifpe-curso"
+enableRobotsTXT = true
+timeZone = "America/Recife"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  descricao = "Portais dos cursos de Análise e Desenvolvimento de Sistemas e Engenharia de Software do IFPE Campus Belo Jardim."
+  repo = "https://github.com/ifpebj-ti/sites-cursos"
+  og_image = "img/og-portal.png"
+
+[languages]
+  [languages.pt-br]
+    languageName = "Português (Brasil)"
+    weight = 1

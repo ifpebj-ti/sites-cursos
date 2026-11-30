@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    {{ partial "head.html" . }}
+  </head>
+  <body class="kind-{{ .Kind }}{{ with .Type }} type-{{ . }}{{ end }}">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+    {{ partial "header.html" . }}
+    <main id="conteudo" tabindex="-1">
+      {{ block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+    {{- $js := resources.Get "js/portal.js" | minify | fingerprint }}
+    <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+    <script>
+      (function () {
+        document.documentElement.classList.add("js");
+      })();
+    </script>
+    {{ block "scripts" . }}{{ end }}
+  </body>
+</html>

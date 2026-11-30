@@ -1,0 +1,82 @@
+{{ define "main" }}
+{{- $portal := site.Data.portal -}}
+<section class="hero hero--portal">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <span class="eyebrow">IFPE Campus Belo Jardim · Ensino público, gratuito e de qualidade</span>
+      <h1>{{ $portal.titulo }}</h1>
+      <p class="hero__lede">{{ $portal.subtitulo }}</p>
+      <ul class="badge-row">
+        <li class="badge badge--strong">2 cursos superiores</li>
+        <li class="badge">Matrizes interativas</li>
+        <li class="badge">Documentos e editais</li>
+      </ul>
+    </div>
+    <aside class="hero__panel" aria-label="O que você encontra nos portais">
+      <span class="eyebrow">Nos portais dos cursos</span>
+      <dl class="facts">
+        <div><dt>Matriz</dt><dd>Componentes, pré-requisitos, áreas e simulação de optativas</dd></div>
+        <div><dt>Formação</dt><dd>Perfil do egresso, competências e campos de atuação</dd></div>
+        <div><dt>Gestão</dt><dd>Coordenação, NDE, colegiado, laboratórios e biblioteca</dd></div>
+        <div><dt>Documentos</dt><dd>PPC, regulamentos, legislação e editais oficiais</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="portal-grid">
+      {{- range $portal.cursos }}
+      <a class="portal-card" href="{{ .url | relURL }}">
+        <span class="eyebrow">{{ .tipo }}</span>
+        <h2>{{ .nome }}</h2>
+        <p>{{ .resumo }}</p>
+        <ul class="badge-row" aria-label="Resumo do curso">
+          {{- range .tags }}<li class="badge">{{ . }}</li>{{ end }}
+        </ul>
+        <dl class="portal-card__facts">
+          {{- range .indicadores }}
+          <div><dt>{{ .rotulo }}</dt><dd>{{ .valor }}</dd></div>
+          {{- end }}
+        </dl>
+        <span class="arrow-link">Acessar o portal do curso {{ partial "icon.html" "arrow-right" }}</span>
+      </a>
+      {{- end }}
+    </div>
+    <p class="data-note">{{ $portal.nota }}</p>
+  </div>
+</section>
+
+<section class="section section--alt">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Sobre o campus</span>
+        <h2>Um polo de formação tecnológica no <strong>Agreste</strong></h2>
+      </div>
+    </div>
+    <div class="home-intro page-body">
+      <div>
+        <p>
+          O IFPE Campus Belo Jardim integra a Rede Federal de Educação Profissional, Científica e
+          Tecnológica e oferta formação técnica e superior voltada aos arranjos produtivos locais.
+          Os cursos de Tecnologia da Informação consolidam uma trajetória de mais de uma década na
+          região, com laboratórios, projetos de extensão, iniciação científica e parcerias com o
+          setor produtivo.
+        </p>
+        <p>
+          Cada portal reúne a matriz curricular interativa, o perfil profissional, documentos oficiais,
+          informações sobre gestão e infraestrutura e os editais de ingresso e permanência.
+        </p>
+      </div>
+      <aside class="callout callout--info">
+        <span class="callout__label">Endereço do campus</span>
+        <p>Av. Sebastião Rodrigues da Costa, s/n<br>Bairro São Pedro · Belo Jardim – PE</p>
+        <p class="small">Telefone: (81) 3726-8700</p>
+        <p><a href="https://portal.ifpe.edu.br/belojardim/cursos/">Página oficial do campus</a></p>
+      </aside>
+    </div>
+  </div>
+</section>
+{{ end }}

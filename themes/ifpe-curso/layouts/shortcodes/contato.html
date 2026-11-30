@@ -1,0 +1,17 @@
+{{- $g := site.Data.gestao -}}
+{{- with $g.contato }}
+<section class="data-section" aria-label="Contato da coordenação">
+  <div class="contact-box">
+    <div>
+      <span class="eyebrow">Fale com a coordenação</span>
+      <h2>Atendimento ao estudante</h2>
+      <p>{{ .horario }}</p>
+    </div>
+    <ul class="contact-list">
+      <li>{{ partial "icon.html" "mail" }} <a href="mailto:{{ .email }}">{{ .email }}</a></li>
+      <li>{{ partial "icon.html" "phone" }} <a href="tel:+558137268700">{{ .telefone }}</a></li>
+      <li>{{ partial "icon.html" "map-pin" }} IFPE Campus Belo Jardim · Bloco A</li>
+    </ul>
+  </div>
+</section>
+{{- end }}

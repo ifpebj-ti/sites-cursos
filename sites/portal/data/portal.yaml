@@ -1,0 +1,37 @@
+# Portal de entrada dos dois cursos. Edite títulos, resumos e links aqui.
+titulo: "Cursos de Tecnologia do IFPE Campus Belo Jardim"
+subtitulo: >-
+  Dois portais para conhecer, explorar e acompanhar os cursos superiores de Tecnologia da Informação
+  do campus: Análise e Desenvolvimento de Sistemas e Engenharia de Software.
+cursos:
+  - nome: "Análise e Desenvolvimento de Sistemas"
+    tipo: "Curso Superior de Tecnologia"
+    resumo: >-
+      Formação de tecnólogos para analisar, projetar, desenvolver e manter software, com projetos
+      integradores, gestão de processos e ênfase em inteligência artificial.
+    url: "ads/"
+    tags: ["Presencial", "Noturno", "6 semestres", "30 vagas anuais"]
+    indicadores:
+      - rotulo: "Carga horária"
+        valor: "2.205 h/r"
+      - rotulo: "Matriz"
+        valor: "2027.1"
+      - rotulo: "Ato legal"
+        valor: "CONSUP 379/2026"
+  - nome: "Engenharia de Software"
+    tipo: "Bacharelado"
+    resumo: >-
+      Formação em engenharia de software com ênfase em qualidade na produção, arquitetura, processos,
+      verificação e validação, em oito períodos e com forte base científica.
+    url: "engenharia-de-software/"
+    tags: ["Presencial", "Diurno", "8 semestres", "60 vagas anuais"]
+    indicadores:
+      - rotulo: "Carga horária"
+        valor: "3.205 h/r"
+      - rotulo: "Matriz"
+        valor: "2026.1"
+      - rotulo: "Ato legal"
+        valor: "CONSUP 368/2026"
+nota: >-
+  Os portais são construídos com Hugo e publicados no GitHub Pages. O conteúdo é versionado e pode ser
+  atualizado pela coordenação dos cursos a partir de arquivos Markdown e YAML.

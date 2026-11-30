@@ -1,0 +1,189 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+{{- $carga := site.Data.carga_horaria -}}
+
+<div class="container matrix-intro page-body">
+  {{ .Content }}
+  <p class="print-only">
+    Esta matriz é interativa. Para a versão impressa, use a
+    <a href="{{ "componentes/" | relURL }}">página de componentes curriculares</a>.
+  </p>
+</div>
+
+<section class="matrix-app" data-matriz-app aria-label="Matriz curricular interativa">
+  <div class="container">
+    <div class="matrix-toolbar">
+      <div class="matrix-toolbar__row">
+        <div class="segmented" role="group" aria-label="Modo de visualização da matriz">
+          <button type="button" class="segmented__btn is-active" data-mode="swimlane" aria-pressed="true">
+            Áreas × períodos
+          </button>
+          <button type="button" class="segmented__btn" data-mode="columns" aria-pressed="false">
+            Grade compacta
+          </button>
+        </div>
+
+        <div class="matrix-search">
+          <label class="sr-only" for="matriz-busca">Buscar componente curricular</label>
+          <span class="matrix-search__icon" aria-hidden="true">{{ partial "icon.html" "search" }}</span>
+          <input id="matriz-busca" type="search" placeholder="Buscar por nome, código ou área…" autocomplete="off" spellcheck="false">
+        </div>
+
+        <div class="matrix-toolbar__actions">
+          <button type="button" class="btn btn--ghost btn--sm" data-copy-link>
+            {{ partial "icon.html" "link" }} Copiar link
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" data-clear disabled>
+            {{ partial "icon.html" "x" }} Limpar filtros
+          </button>
+        </div>
+      </div>
+
+      <div class="matrix-toolbar__row matrix-toolbar__row--wrap">
+        <span class="eyebrow">Filtrar por área</span>
+        <div class="filter-chips" id="matriz-filtros" role="group" aria-label="Filtro por área de conhecimento"></div>
+        <span class="matrix-count" id="matriz-contagem" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+
+    <div class="matrix-legend">
+      <div class="legend-row">
+        <span class="legend-item"><span class="legend-swatch legend-swatch--selected"></span> Selecionado</span>
+        <span class="legend-item"><span class="legend-line legend-line--prereq"></span> Pré-requisito direto</span>
+        <span class="legend-item"><span class="legend-line legend-line--indirect"></span> Pré-requisito indireto</span>
+        <span class="legend-item"><span class="legend-line legend-line--unlock"></span> Desbloqueia</span>
+      </div>
+      <label class="checkbox">
+        <input type="checkbox" id="matriz-todas-conexoes">
+        <span>Mostrar todas as conexões</span>
+      </label>
+    </div>
+
+    <p class="matrix-scroll-hint">{{ partial "icon.html" "arrow-right" }} Deslize a matriz para o lado para ver todos os períodos.</p>
+    <div class="matrix-shell" role="region" aria-label="Matriz curricular com rolagem horizontal" tabindex="0">
+      <div class="matrix-canvas" id="matriz-canvas">
+        <svg id="matriz-svg" width="0" height="0" aria-hidden="true" focusable="false">
+          <defs>
+            <marker id="arrow-prereq" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0f62fe"></path>
+            </marker>
+            <marker id="arrow-indirect" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#6929c4"></path>
+            </marker>
+            <marker id="arrow-unlock" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#0e6027"></path>
+            </marker>
+            <marker id="arrow-unlock-indirect" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#198038"></path>
+            </marker>
+          </defs>
+          <g></g>
+        </svg>
+        <div id="matriz-grade"></div>
+      </div>
+    </div>
+
+    <noscript>
+      <style>
+        .matrix-toolbar, .matrix-legend, .matrix-shell, .matrix-hint,
+        .matrix-scroll-hint, .inspector, #matriz-areas, #matriz-optativas { display: none !important; }
+      </style>
+      <p class="callout callout--warn">
+        A matriz interativa precisa de JavaScript. Você pode consultar todos os componentes,
+        pré-requisitos e ementas na <a href="{{ "componentes/" | relURL }}">página de componentes curriculares</a>.
+      </p>
+    </noscript>
+
+    <p class="matrix-hint">
+      {{ partial "icon.html" "info" }}
+      Clique em um componente para destacar a cadeia de pré-requisitos. Use a busca, os filtros por área e a
+      visualização compacta para explorar a matriz. Pressione <kbd>Esc</kbd> para limpar a seleção e
+      <kbd>/</kbd> para buscar.
+    </p>
+
+    <div id="matriz-inspetor" class="inspector" aria-live="polite"></div>
+    <p id="matriz-status" class="sr-only" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-analise">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Análise curricular</span>
+        <h2 id="titulo-analise">Distribuição da <strong>carga horária</strong></h2>
+      </div>
+      <span class="data-note">{{ site.Data.matriz.meta.curso }} · Matriz {{ site.Data.matriz.meta.matriz }}</span>
+    </div>
+    <div class="analytics-grid">
+      <div class="panel">
+        <div class="panel__head">
+          <span class="eyebrow">Carga horária por eixo</span>
+          <h3>Áreas de conhecimento</h3>
+        </div>
+        <div id="matriz-areas" class="bar-list"></div>
+      </div>
+      <div class="panel">
+        <div class="panel__head">
+          <span class="eyebrow">Integralização</span>
+          <h3>Núcleos e componentes</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table data-table--compact">
+            <caption class="sr-only">Quadro de integralização da carga horária</caption>
+            <thead>
+              <tr><th scope="col">Núcleo</th><th scope="col" class="num">Comp.</th><th scope="col" class="num">h/a</th><th scope="col" class="num">h/r</th></tr>
+            </thead>
+            <tbody>
+              {{- range $carga.linhas }}
+              <tr>
+                <th scope="row">{{ .nucleo }}</th>
+                <td class="num">{{ .quantidade }}</td>
+                <td class="num">{{ .ha }}</td>
+                <td class="num">{{ .hr }}</td>
+              </tr>
+              {{- end }}
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">{{ $carga.total.nucleo }}</th>
+                <td class="num">{{ $carga.total.quantidade }}</td>
+                <td class="num">{{ $carga.total.ha }}</td>
+                <td class="num">{{ $carga.total.hr }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="data-note">{{ $carga.nota }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-optativas">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Livre escolha</span>
+        <h2 id="titulo-optativas">Catálogo de <strong>optativas</strong></h2>
+        <p class="section-head__note" id="matriz-slots"></p>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" data-clear-links hidden>Limpar vínculos</button>
+    </div>
+    <div id="matriz-optativas" class="elective-grid" role="group" aria-label="Catálogo de disciplinas optativas"></div>
+    <p class="data-note">
+      Clique em uma optativa para vinculá-la ao slot selecionado (ou ao primeiro slot livre). As optativas
+      vinculadas passam a ser consideradas na cadeia de pré-requisitos da matriz.
+    </p>
+  </div>
+</section>
+
+{{- $matriz := site.Data.matriz -}}
+{{- $dados := dict "meta" $matriz.meta "areas" $matriz.areas "courses" $matriz.courses "electives" $matriz.electives -}}
+<script type="application/json" id="matriz-dados">{{ $dados | jsonify | safeJS }}</script>
+{{ end }}
+
+{{ define "scripts" }}
+{{- $js := resources.Get "js/matriz.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}

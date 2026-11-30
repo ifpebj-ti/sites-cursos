@@ -1,0 +1,60 @@
+# Competências do egresso e campos de atuação.
+competencias:
+  - titulo: "Elicitação e gestão de requisitos complexos"
+    texto: >-
+      Analisar, modelar, especificar, validar e gerenciar requisitos de software em projetos de
+      pequena, média e grande escala.
+  - titulo: "Projeto e arquitetura de software"
+    texto: >-
+      Definir arquiteturas distribuídas, aplicar padrões de projeto e padrões arquiteturais
+      (microsserviços, sistemas orientados a eventos, arquitetura limpa) e modelar soluções com UML.
+  - titulo: "Desenvolvimento e programação de alta qualidade"
+    texto: >-
+      Codificar sistemas eficientes para web, dispositivos móveis, ambientes distribuídos e nuvem,
+      com múltiplas linguagens e frameworks modernos.
+  - titulo: "Garantia da qualidade, verificação e validação"
+    texto: >-
+      Planejar e executar testes unitários, de integração, funcionais, de carga e de segurança,
+      revisões de código, inspeções e automação de testes.
+  - titulo: "Gerência de projetos e processos de software"
+    texto: >-
+      Liderar equipes multidisciplinares com metodologias ágeis e tradicionais, implementando
+      programas de melhoria baseados em CMMI, MPS.BR e ISO/IEC 12207.
+  - titulo: "Inteligência artificial e aprendizado de máquina"
+    texto: >-
+      Incorporar modelos estatísticos, algoritmos de aprendizado de máquina e inteligência
+      computacional em sistemas de apoio à decisão, automação industrial e aplicações inteligentes.
+  - titulo: "Gerência de configuração, DevOps e infraestrutura"
+    texto: >-
+      Automatizar pipelines de integração e entrega contínuas (CI/CD), administrar containers e
+      orquestração em nuvem e garantir a gerência de mudança e versão de artefatos.
+  - titulo: "Engenharia econômica e empreendedorismo"
+    texto: >-
+      Realizar análises de viabilidade técnico-econômica de projetos de TI, gerir custos e prazos e
+      identificar oportunidades de negócios para startups e produtos de base tecnológica.
+
+atuacao:
+  - titulo: "Empresas e indústrias de software"
+    texto: >-
+      Engenharia de software, arquitetura, DevOps/SRE, liderança técnica, gerência de projetos de TI
+      e engenharia de qualidade e testes, no Brasil e no exterior.
+  - titulo: "Complexo industrial do Agreste"
+    texto: >-
+      Inserção nos polos industriais de Belo Jardim, Caruaru e região: acumuladores elétricos,
+      agropecuária, agroindústria e automação, com sistemas embarcados, IoT e gestão industrial.
+  - titulo: "Ecossistemas de inovação e parcerias"
+    texto: >-
+      Atuação em polos tecnológicos e empresas parceiras, com projetos de P&D em inteligência de
+      negócios e desenvolvimento ágil.
+  - titulo: "Órgãos públicos e centros de pesquisa"
+    texto: >-
+      Planejamento, auditoria e gestão de infraestruturas de sistemas em instituições governamentais
+      e de pesquisa científica.
+  - titulo: "Consultoria e atuação autônoma"
+    texto: >-
+      Serviços de arquitetura de software, auditoria de processos, mentoria ágil e desenvolvimento
+      sob encomenda.
+  - titulo: "Docência e pós-graduação"
+    texto: >-
+      Atuação no ensino superior e técnico, com ingresso em programas de especialização, mestrado e
+      doutorado em Ciência da Computação e Engenharia de Software.

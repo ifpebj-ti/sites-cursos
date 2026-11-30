@@ -1,0 +1,108 @@
+# Dados institucionais do curso — edite aqui textos, indicadores e links.
+site:
+  titulo: ADS · IFPE Campus Belo Jardim
+  descricao: 'Portal do Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas do IFPE Campus Belo Jardim: matriz curricular interativa, perfil do egresso, informações básicas, documentos, gestão, infraestrutura e editais.'
+  atualizado_em: '2026-11-30'
+  repo: https://github.com/ifpebj-ti/sites-cursos
+curso:
+  nome: Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
+  nome_curto: Análise e Desenvolvimento de Sistemas
+  sigla: ADS
+  nivel: Graduação tecnológica
+  grau: Tecnólogo
+  eixo: Informação e Comunicação
+  modalidade: Presencial
+  turno: Noturno
+  carga_hr: '2.205'
+  carga_ha: '2.940'
+  duracao: 6 semestres
+  duracao_min: 3 anos
+  duracao_max: 6 anos
+  vagas: 30 vagas anuais
+  vagas_detalhe: entrada única no primeiro semestre letivo
+  resolucao: Resolução CONSUP/IFPE nº 379, de 18 de novembro de 2026
+  resolucao_curta: CONSUP/IFPE nº 379/2026
+  processo: 23297.011071/2026-94
+  matriz: '2027.1'
+  componentes: '37'
+  componentes_detalhe: 35 obrigatórios + 2 optativos
+  coordenacao:
+    nome: Prof. Dr. Hitalo Oliveira da Silva
+    email: coord.ads@belojardim.ifpe.edu.br
+    telefone: (81) 3726-8700
+    sala: Bloco A — Sala da Coordenação (12,23 m²)
+  endereco: Av. Sebastião Rodrigues da Costa, s/n — Bairro São Pedro, Belo Jardim – PE
+campus:
+  nome: IFPE Campus Belo Jardim
+  endereco: Av. Sebastião Rodrigues da Costa, s/n — Bairro São Pedro, Belo Jardim – PE
+  telefone: (81) 3726-8700
+  cursos_url: https://portal.ifpe.edu.br/belojardim/cursos/
+  editais_url: https://portal.ifpe.edu.br/belojardim/editais/
+  pagina_ifpe: https://portal.ifpe.edu.br/belojardim/curso/tecnologia-em-analise-e-desenvolvimento-de-sistemas/
+kpis:
+- rotulo: Carga horária total
+  valor: 2.205 h/r
+  detalhe: 2.940 horas-aula de 45 minutos
+- rotulo: Duração do curso
+  valor: 6 semestres
+  detalhe: Mínimo de 3 anos · máximo de 6 anos
+- rotulo: Oferta de vagas
+  valor: 30 vagas
+  detalhe: Entrada única anual · turno noturno
+- rotulo: Componentes curriculares
+  valor: '37'
+  detalhe: 35 obrigatórios + 2 optativos
+destaques:
+- icone: sparkles
+  titulo: Formação em Inteligência Artificial
+  texto: Inteligência Computacional no 5º período, com optativas de Aprendizagem de Máquina e Tópicos Avançados em IA Generativa, além de ética e governança de algoritmos.
+- icone: layers
+  titulo: Projetos integradores
+  texto: Dois projetos integradores articulam programação, banco de dados, engenharia de software e implantação em nuvem, aproximando a formação de problemas reais.
+- icone: cpu
+  titulo: Laboratórios e prototipagem
+  texto: Laboratórios de informática, inovação, maker e inclusão digital, com notebooks, impressoras 3D, CNC e kits de automação para práticas de IoT e computação física.
+- icone: handshake
+  titulo: Extensão e arranjos produtivos
+  texto: Práticas curriculares de extensão e projetos voltados ao Agreste Pernambucano, com inclusão digital, automação, sistemas de gestão e soluções para a indústria regional.
+nav:
+- label: Início
+  url: ''
+  icone: home
+  descricao: Visão geral do curso, indicadores e caminhos rápidos pelo portal.
+- label: O curso
+  url: sobre/
+  icone: compass
+  descricao: Descrição, histórico, objetivos e destaques da formação.
+- label: Matriz curricular
+  url: matriz/
+  icone: grid
+  descricao: 'Matriz interativa: componentes, pré-requisitos, áreas e optativas.'
+- label: Perfil profissional
+  url: perfil/
+  icone: user
+  descricao: O que o egresso sabe fazer e onde pode atuar.
+- label: Informações básicas
+  url: informacoes-basicas/
+  icone: info
+  descricao: Titulação, carga horária, vagas, prazos e formas de ingresso.
+- label: Docentes
+  url: docentes/
+  icone: users
+  descricao: Corpo docente, titulações, regimes de trabalho e áreas de atuação.
+- label: Documentos
+  url: documentos/
+  icone: file
+  descricao: PPC, regulamentos de TCC, extensão, atividades complementares e OAI.
+- label: Legislação
+  url: aspectos-legais/
+  icone: scale
+  descricao: Leis, diretrizes nacionais e resoluções internas do IFPE.
+- label: Gestão e estrutura
+  url: gestao-e-estrutura/
+  icone: building
+  descricao: Coordenação, NDE, colegiado, laboratórios, biblioteca e acessibilidade.
+- label: Editais
+  url: editais/
+  icone: calendar
+  descricao: Ingresso, monitoria, pesquisa, extensão e assistência estudantil.

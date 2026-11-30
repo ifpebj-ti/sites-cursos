@@ -1,0 +1,11 @@
+name = "ifpe-curso"
+license = "MIT"
+licenselink = ""
+description = "Tema Hugo para os portais dos cursos do IFPE Campus Belo Jardim."
+homepage = "https://github.com/ifpebj-ti/sites-cursos"
+tags = ["hugo", "education", "ifpe", "github-pages"]
+features = ["matriz curricular interativa", "acessibilidade", "responsivo"]
+min_version = "0.120.0"
+
+[author]
+  name = "IFPE Campus Belo Jardim"

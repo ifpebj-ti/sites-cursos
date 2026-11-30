@@ -1,0 +1,2164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="carbon">
+  <title>Bacharelado em Engenharia de Software — IFPE Campus Belo Jardim (PPC 2026.1)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Carbon) */
+      --background: #ffffff;
+      --surface-container-low: #f4f4f4;
+      --surface-container: #f4f4f4;
+      --surface-container-high: #e0e0e0;
+
+      /* Ink */
+      --on-surface: #161616;
+      --on-surface-variant: #525252;
+
+      /* Rules */
+      --outline: #8d8d8d;
+      --outline-variant: #e0e0e0;
+
+      /* Accents */
+      --primary: #0f62fe;
+      --primary-hover: #0353e9;
+      --on-primary: #ffffff;
+      --primary-container: #d0e2ff;
+      --on-primary-container: #161616;
+      --secondary: #6f6f6f;
+      --tertiary: #198038;
+      --tertiary-container: #defbe6;
+      --error: #da1e28;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f62fe;
+      --data-2: #6929c4;
+      --data-2-container: #f6f2ff;
+      --data-3: #005d5d;
+      --data-4: #9f1853;
+      --data-context: #8d8d8d;
+
+      /* Knowledge Area indicator tokens */
+      --area-eng: #0f62fe;
+      --area-prog: #6929c4;
+      --area-bd: #005d5d;
+      --area-redes: #9f1853;
+      --area-ia: #0e6027;
+      --area-mat: #525252;
+      --area-opt: #8a3800;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans', sans-serif;
+      --font-body: 'IBM Plex Sans', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.25rem;
+      --rounded-full: 0.75rem;
+
+      /* Style effects */
+      --shadow-1: 0 2px 6px rgb(0 0 0 / 0.1);
+      --shadow-2: 0 4px 12px rgb(0 0 0 / 0.12);
+      --rule: 1px solid var(--outline-variant);
+      --field-rule: 1px solid var(--outline);
+      --indicator: 2px solid var(--primary);
+      --indicator-strong: 3px solid var(--primary);
+
+      /* Semantic */
+      --positive: #198038;
+      --warning: #8a3800;
+      --focus: #0f62fe;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1360px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .label-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    .headline-display {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0;
+      margin: 0;
+    }
+    .headline-display strong {
+      font-weight: 600;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 300;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .section-title strong {
+      font-weight: 600;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .prose {
+      max-width: 68ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Portal Header */
+    .portal-header {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .header-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded-full);
+      padding: 0 var(--space-sm);
+      height: 24px;
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+      font-weight: 500;
+    }
+    .header-lede {
+      color: var(--on-surface-variant);
+      max-width: 78ch;
+      margin: 0;
+      font-size: var(--subhead-size);
+      font-weight: 400;
+    }
+    .portal-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      border-top: var(--rule);
+      padding-top: var(--space-sm);
+    }
+    .nav-tab {
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .nav-tab:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .nav-tab.is-active {
+      color: var(--on-surface);
+      font-weight: 600;
+      border-bottom: var(--indicator);
+    }
+
+    /* KPI Summary Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      border-bottom: 2px solid transparent;
+    }
+    .kpi-tile.is-primary {
+      border-bottom: var(--indicator);
+    }
+    .kpi-value {
+      font-family: var(--font-label);
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      color: var(--on-surface);
+    }
+    .kpi-helper {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section Header */
+    .section-block {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-head {
+      border-bottom: var(--rule);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .section-head-left {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Matrix Controls */
+    .matrix-controls {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .controls-top-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) auto auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      font-family: var(--font-label);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .carbon-input {
+      height: 44px;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      border-radius: 0;
+      width: 100%;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .carbon-input:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: -2px;
+    }
+    .carbon-select {
+      height: 44px;
+      background: var(--background);
+      border: 0;
+      border-bottom: var(--field-rule);
+      padding: 0 var(--space-xl) 0 var(--space-md);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    .btn-carbon {
+      height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: 0;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: 0 var(--space-md);
+    }
+    .btn-ghost:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-carbon:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Area Filter Bar */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .area-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left-width: 4px;
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      border-radius: 0;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .area-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .area-btn.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+    .area-btn[data-area="all"] { border-left-color: var(--on-surface); }
+    .area-btn[data-area="engenharia"] { border-left-color: var(--area-eng); }
+    .area-btn[data-area="programacao"] { border-left-color: var(--area-prog); }
+    .area-btn[data-area="banco"] { border-left-color: var(--area-bd); }
+    .area-btn[data-area="redes"] { border-left-color: var(--area-redes); }
+    .area-btn[data-area="ia"] { border-left-color: var(--area-ia); }
+    .area-btn[data-area="matematica"] { border-left-color: var(--area-mat); }
+    .area-btn[data-area="optativa"] { border-left-color: var(--area-opt); }
+
+    .count-mono {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Legend & Status Bar */
+    .matrix-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+    }
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .swatch-selected { background: var(--primary); }
+    .swatch-prereq { background: var(--tertiary); }
+    .swatch-unlock { background: var(--data-2); }
+
+    /* Interactive 8-Period Graphical Matrix */
+    .matrix-scroll-shell {
+      position: relative;
+      overflow-x: auto;
+      border: var(--rule);
+      background: var(--background);
+      padding: var(--space-md);
+    }
+    .matrix-canvas {
+      position: relative;
+      min-width: 1180px;
+    }
+    .matrix-svg-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .edge-prereq {
+      fill: none;
+      stroke: var(--tertiary);
+      stroke-width: 2;
+      stroke-linecap: square;
+    }
+    .edge-unlock {
+      fill: none;
+      stroke: var(--data-2);
+      stroke-width: 2;
+      stroke-dasharray: 5 3;
+      stroke-linecap: square;
+    }
+    .edge-dim {
+      opacity: 0.25;
+    }
+    .periods-grid {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: start;
+    }
+    .period-col {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .period-head {
+      background: var(--surface-container);
+      border-top: var(--indicator);
+      padding: var(--space-sm);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .period-head-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+    }
+    .period-head-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .period-cards {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Course Node Card */
+    .course-card {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-left-width: 4px;
+      padding: var(--space-sm);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      border-radius: 0;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .course-card:hover {
+      background: var(--surface-container-high);
+    }
+    .course-card[data-area="engenharia"] { border-left-color: var(--area-eng); }
+    .course-card[data-area="programacao"] { border-left-color: var(--area-prog); }
+    .course-card[data-area="banco"] { border-left-color: var(--area-bd); }
+    .course-card[data-area="redes"] { border-left-color: var(--area-redes); }
+    .course-card[data-area="ia"] { border-left-color: var(--area-ia); }
+    .course-card[data-area="matematica"] { border-left-color: var(--area-mat); }
+    .course-card[data-area="optativa"] { border-left-color: var(--area-opt); }
+
+    .course-card.is-dimmed {
+      opacity: 0.25;
+    }
+    .course-card.is-selected {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      outline: 2px solid var(--primary);
+      outline-offset: -2px;
+      opacity: 1;
+    }
+    .course-card.is-prereq {
+      background: var(--tertiary-container);
+      outline: 2px solid var(--tertiary);
+      outline-offset: -2px;
+      opacity: 1;
+    }
+    .course-card.is-unlock {
+      background: var(--data-2-container);
+      outline: 2px solid var(--data-2);
+      outline-offset: -2px;
+      opacity: 1;
+    }
+
+    .course-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .course-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .course-hours {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .course-name {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      line-height: 1.3;
+    }
+    .course-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-top: var(--space-xs);
+    }
+    .course-area-tag {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+    }
+    .course-rel-badge {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    /* Course Detail Inspector Panel */
+    .inspector-panel {
+      background: var(--surface-container);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .inspector-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .inspector-pill {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .chain-box {
+      background: var(--background);
+      border: var(--rule);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .course-jump-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: 0;
+    }
+    .course-jump-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+    .course-jump-btn.prereq-chip {
+      border-left: 3px solid var(--tertiary);
+    }
+    .course-jump-btn.unlock-chip {
+      border-left: 3px solid var(--data-2);
+    }
+
+    /* Data Tables (Carbon) */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--rule);
+    }
+    .carbon-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+    .carbon-table th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      font-weight: 600;
+      border-bottom: var(--rule);
+      white-space: nowrap;
+    }
+    .carbon-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule);
+      vertical-align: top;
+    }
+    .carbon-table tbody tr:nth-child(even) {
+      background: var(--surface-container);
+    }
+    .carbon-table tbody tr.is-highlighted {
+      background: var(--primary-container);
+    }
+    .num-cell {
+      font-family: var(--font-label);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    /* Two-column Asymmetric Content Grids */
+    .split-8-4 {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-6-6 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .layer-card {
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .layer-card .inner-layer {
+      background: var(--surface-container-high);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .clean-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .clean-list li {
+      padding-top: var(--space-sm);
+      border-top: var(--rule);
+      display: grid;
+      gap: 2px;
+    }
+    .clean-list li:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    /* Nucleos Visualization */
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      gap: 2px;
+      background: var(--background);
+    }
+    .bar-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-primary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .seg-basico { background: var(--data-context); color: var(--on-surface); }
+    .seg-especifico { background: var(--data-1); }
+    .seg-prof { background: var(--data-2); }
+    .seg-ext { background: var(--data-3); }
+    .seg-comp { background: var(--data-4); }
+
+    /* Two-axis Diagram (Figura 1) */
+    .model-axes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .axis-box {
+      background: var(--background);
+      border: var(--rule);
+      border-top: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .axis-box.is-y {
+      border-top-color: var(--data-2);
+    }
+
+    /* Footer */
+    .portal-footer {
+      border-top: var(--rule);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .controls-top-row {
+        grid-template-columns: 1fr;
+      }
+      .inspector-grid,
+      .split-8-4,
+      .split-6-6,
+      .model-axes {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .portal-nav {
+        gap: 0;
+      }
+      .nav-tab {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 0.8125rem;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- PORTAL HEADER -->
+    <header class="portal-header">
+      <div class="header-meta-row">
+        <span class="label-mono">IFPE · Campus Belo Jardim · Resolução CONSUP/IFPE Nº 368, de 08/10/2026</span>
+        <span class="status-tag">
+          <i data-lucide="check-circle-2" width="14" height="14" aria-hidden="true"></i>
+          Matriz Curricular 2026.1 · Reconhecido MEC (CC 4)
+        </span>
+      </div>
+      <h1 class="headline-display">Bacharelado em <strong>Engenharia de Software</strong></h1>
+      <p class="header-lede">
+        Guia curricular interativo e síntese do Projeto Pedagógico do Curso (PPC) — formação presencial e gratuita no Agreste Pernambucano com ênfase em Qualidade na Produção de Software, processos organizacionais, arquitetura e desenvolvimento de sistemas.
+      </p>
+      <nav class="portal-nav" aria-label="Navegação por seções do curso">
+        <button type="button" class="nav-tab is-active" onclick="jumpToSection('sec-matriz', this)">Matriz Curricular Gráfica</button>
+        <button type="button" class="nav-tab" onclick="jumpToSection('sec-optativas', this)">Optativas (14)</button>
+        <button type="button" class="nav-tab" onclick="jumpToSection('sec-apresentacao', this)">Objetivos e Modelo</button>
+        <button type="button" class="nav-tab" onclick="jumpToSection('sec-perfil', this)">Perfil e Competências</button>
+        <button type="button" class="nav-tab" onclick="jumpToSection('sec-nucleos', this)">Núcleos, Extensão e TCC</button>
+        <button type="button" class="nav-tab" onclick="jumpToSection('sec-campus', this)">Acesso, Campus e NDE</button>
+      </nav>
+    </header>
+
+    <!-- KPI HERO STRIP -->
+    <section aria-label="Indicadores principais do curso">
+      <div class="kpi-grid">
+        <div class="kpi-tile is-primary">
+          <span class="label-mono">Carga Horária Total</span>
+          <div class="kpi-value">3.205 h/r</div>
+          <p class="kpi-helper">2.685 h/r disciplinas + 320 h/r extensão + 200 h/r complementares (4.268 h/a)</p>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-mono">Duração e Regime</span>
+          <div class="kpi-value">8 semestres</div>
+          <p class="kpi-helper">Mínimo 4 anos · Máximo 8 anos (16 sem.) · 20 semanas letivas/semestre</p>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-mono">Oferta Anual de Vagas</span>
+          <div class="kpi-value">60 vagas</div>
+          <p class="kpi-helper">30 vagas por semestre · Turno Diurno · Modalidade Presencial</p>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-mono">Avaliação Externa MEC</span>
+          <div class="kpi-value">Conceito 4</div>
+          <p class="kpi-helper">Curso Reconhecido · Nota máxima em TCC, NDE, Coordenação e Acervo</p>
+        </div>
+        <div class="kpi-tile">
+          <span class="label-mono">Estrutura Exclusiva</span>
+          <div class="kpi-value">2.321 m²</div>
+          <p class="kpi-helper">Bloco de Engenharia (7 laboratórios) + 928 m² no Centro Tecnológico</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: INTERACTIVE 8-PERIOD CURRICULUM MATRIX -->
+    <section id="sec-matriz" class="section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="label-mono">Organização Curricular · 51 Componentes (2.685 h/r)</span>
+          <h2 class="section-title">Matriz Curricular <strong>Gráfica e Interativa</strong> (1º ao 8º Período)</h2>
+        </div>
+        <span class="count-mono" id="matrix-filter-summary">Exibindo 51 componentes · 3.580 h/a (2.685 h/r)</span>
+      </div>
+
+      <div class="matrix-controls">
+        <div class="controls-top-row">
+          <div class="field-group">
+            <label for="course-search" class="field-label">Buscar componente curricular ou código</label>
+            <input id="course-search" type="search" class="carbon-input" placeholder="Ex.: POO, Engenharia de Requisitos, Banco de Dados..." oninput="handleSearchInput(this.value)">
+          </div>
+          <div class="field-group">
+            <label for="chain-mode" class="field-label">Alcance dos pré-requisitos</label>
+            <select id="chain-mode" class="carbon-select" onchange="handleChainModeChange(this.value)">
+              <option value="full">Cadeia completa (diretos e indiretos)</option>
+              <option value="direct">Somente conexões diretas</option>
+            </select>
+          </div>
+          <button type="button" class="btn-carbon btn-secondary" id="clear-selection-btn" onclick="clearCourseSelection()" disabled>
+            <i data-lucide="x" width="16" height="16" aria-hidden="true"></i>
+            Limpar seleção
+          </button>
+        </div>
+
+        <div class="field-group">
+          <span class="field-label">Filtrar por área de conhecimento</span>
+          <div class="filter-pills" id="area-filter-bar" role="group" aria-label="Filtro por área de conhecimento">
+            <button type="button" class="area-btn is-selected" data-area="all" onclick="setAreaFilter('all')">
+              Todas as Áreas <span class="count-mono">(51)</span>
+            </button>
+            <button type="button" class="area-btn" data-area="engenharia" onclick="setAreaFilter('engenharia')">
+              Engenharia e Qualidade de Software <span class="count-mono">(12)</span>
+            </button>
+            <button type="button" class="area-btn" data-area="programacao" onclick="setAreaFilter('programacao')">
+              Programação e Desenvolvimento <span class="count-mono">(6)</span>
+            </button>
+            <button type="button" class="area-btn" data-area="banco" onclick="setAreaFilter('banco')">
+              Banco de Dados <span class="count-mono">(2)</span>
+            </button>
+            <button type="button" class="area-btn" data-area="redes" onclick="setAreaFilter('redes')">
+              Redes e Infraestrutura <span class="count-mono">(6)</span>
+            </button>
+            <button type="button" class="area-btn" data-area="ia" onclick="setAreaFilter('ia')">
+              Inteligência Artificial <span class="count-mono">(1)</span>
+            </button>
+            <button type="button" class="area-btn" data-area="matematica" onclick="setAreaFilter('matematica')">
+              Matemática e Fundamentos <span class="count-mono">(15)</span>
+            </button>
+            <button type="button" class="area-btn" data-area="optativa" onclick="setAreaFilter('optativa')">
+              Optativas / Livre Escolha <span class="count-mono">(9)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="matrix-status-bar">
+          <div class="legend-row" aria-label="Legenda de seleção e pré-requisitos">
+            <span class="legend-item"><span class="swatch swatch-selected"></span> Componente selecionado</span>
+            <span class="legend-item"><span class="swatch swatch-prereq"></span> Pré-requisito (linha contínua)</span>
+            <span class="legend-item"><span class="swatch swatch-unlock"></span> Desbloqueia / Dependente (linha tracejada)</span>
+          </div>
+          <span class="count-mono" id="selection-hint">Clique em qualquer card para rastrear pré-requisitos e ver a ementa.</span>
+        </div>
+      </div>
+
+      <!-- 8-Period Scrollable Canvas with SVG Graph Overlay -->
+      <div class="matrix-scroll-shell" id="matrix-scroll-shell">
+        <div class="matrix-canvas" id="matrix-canvas">
+          <svg class="matrix-svg-overlay" id="prereq-svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <marker id="arrow-prereq" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--tertiary)"></path>
+              </marker>
+              <marker id="arrow-unlock" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--data-2)"></path>
+              </marker>
+            </defs>
+            <g id="prereq-edges-layer"></g>
+          </svg>
+          <div class="periods-grid" id="periods-grid"></div>
+        </div>
+      </div>
+
+      <!-- Adjacent Detail Inspector -->
+      <div class="inspector-panel" id="inspector-panel" aria-live="polite">
+        <div class="inspector-grid">
+          <div class="field-group" style="gap: var(--space-sm);">
+            <span class="label-mono" id="insp-kicker">Inspetor de Componente Curricular</span>
+            <h3 class="subhead" id="insp-title">Selecione um componente na matriz acima</h3>
+            <div class="inspector-meta-strip" id="insp-meta">
+              <span class="inspector-pill">Clique em qualquer disciplina do 1º ao 8º período</span>
+            </div>
+            <p class="prose" id="insp-ementa">
+              Ao clicar em um componente, o fluxograma traça automaticamente todos os pré-requisitos anteriores e as disciplinas posteriores desbloqueadas, além de exibir carga horária (h/a e h/r), equivalência com a matriz de 2019 e ementa oficial do PPC quando disponível.
+            </p>
+            <p class="count-mono" id="insp-equiv"></p>
+          </div>
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="chain-box">
+              <span class="label-mono">Pré-requisitos necessários</span>
+              <div class="chip-list" id="insp-prereqs">
+                <span class="count-mono">Nenhum componente selecionado.</span>
+              </div>
+            </div>
+            <div class="chain-box">
+              <span class="label-mono">Componentes que desbloqueia</span>
+              <div class="chip-list" id="insp-unlocks">
+                <span class="count-mono">Nenhum componente selecionado.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: ELECTIVES CATALOG (QUADRO 11) -->
+    <section id="sec-optativas" class="section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="label-mono">Quadro 11 · Integralização mínima de 9 optativas (405 h/r)</span>
+          <h2 class="section-title">Catálogo de <strong>Componentes Optativos</strong> (7º e 8º Períodos)</h2>
+        </div>
+        <span class="count-mono">14 disciplinas ofertadas · 3 créditos (60 h/a · 45 h/r) cada</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="carbon-table" id="optativas-table">
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Componente Curricular Optativo</th>
+              <th>Área Relacionada</th>
+              <th class="num-cell">Créd.</th>
+              <th class="num-cell">h/a</th>
+              <th class="num-cell">h/r</th>
+              <th>Pré-requisito(s)</th>
+              <th>Equivalência 2019</th>
+            </tr>
+          </thead>
+          <tbody id="optativas-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: APRESENTAÇÃO, OBJETIVOS & MODELO BIDIMENSIONAL -->
+    <section id="sec-apresentacao" class="section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="label-mono">Capítulo I · Organização Didático-Pedagógica</span>
+          <h2 class="section-title">Objetivos do Curso e <strong>Concepção Curricular</strong></h2>
+        </div>
+      </div>
+
+      <div class="split-8-4">
+        <div class="layer-card">
+          <div class="field-group">
+            <span class="label-mono">1.4.1 Objetivo Geral</span>
+            <h3 class="subhead">Ênfase em Qualidade na Produção de Software</h3>
+          </div>
+          <p class="prose">
+            Formar profissionais com sólida base de Engenharia de Software, com ênfase em <strong>Qualidade na Produção de Software</strong>, abrangendo desenvolvimento, implantação e gerenciamento de projetos e conhecimento para uso em processos organizacionais, infraestrutura e manutenção de software, qualificados para atuar de forma ética, reflexiva e socialmente responsável frente aos desafios socioeconômicos e tecnológicos do mundo contemporâneo.
+          </p>
+
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <span class="label-mono">Figura 1 · Modelo de Construção do PPC</span>
+            <h3 class="subhead">Duas Dimensões Complementares do Engenheiro de Software</h3>
+          </div>
+          <div class="model-axes">
+            <div class="axis-box">
+              <span class="label-mono">Eixo X · Processo e Gestão</span>
+              <p class="prose" style="font-size: 0.875rem;">
+                Baseado nas áreas de conhecimento do <strong>SWEBOK</strong> (requisitos, projeto, codificação, testes, manutenção) e do <strong>PMBOK</strong> (gerência de projetos), integrando melhoria e qualidade de processos pelos modelos <strong>CMMI</strong> e <strong>MPS.BR</strong>.
+              </p>
+            </div>
+            <div class="axis-box is-y">
+              <span class="label-mono">Eixo Y · Abstração e Tecnologia</span>
+              <p class="prose" style="font-size: 0.875rem;">
+                Focado na fundamentação em Ciência da Computação, programação de computadores e domínio do ferramental de construção de software (SGBDs, frameworks, IDEs, sistemas distribuídos, nuvem e segurança).
+              </p>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-top: var(--space-sm);">
+            <span class="label-mono">1.4.2 Objetivos Específicos (Síntese)</span>
+            <ul class="clean-list">
+              <li><strong>Atuação Crítica e Empreendedora:</strong> Estimular questionamento, inovação, criatividade e autonomia para formar empreendedores da indústria de TDIC.</li>
+              <li><strong>Tríade Ensino, Pesquisa e Extensão:</strong> Fomentar habilidades de pesquisa com rigor científico em diálogo constante com a sociedade e a indústria regional.</li>
+              <li><strong>Ética e Responsabilidade Socioambiental:</strong> Conduzir à postura ética, humanística e sustentável, preparando o egresso para atuar em todo o país ou seguir para pós-graduação.</li>
+            </ul>
+          </div>
+        </div>
+
+        <aside class="layer-card" aria-label="Ficha Técnica do Curso">
+          <span class="label-mono">Identificação Oficial (PPC 2026)</span>
+          <ul class="clean-list">
+            <li>
+              <span class="label-mono">Ato Normativo</span>
+              <strong>Resolução CONSUP/IFPE Nº 368/2026</strong>
+              <span class="count-mono">08/10/2026 · Proc. 23297.018947/2024-72</span>
+            </li>
+            <li>
+              <span class="label-mono">Instituição / Campus</span>
+              <span>IFPE — Campus Belo Jardim (Autarquia Federal)</span>
+            </li>
+            <li>
+              <span class="label-mono">Titulação Conferida</span>
+              <span>Bacharel em Engenharia de Software</span>
+            </li>
+            <li>
+              <span class="label-mono">Área de Conhecimento</span>
+              <span>Exatas · Eixo Informação e Comunicação</span>
+            </li>
+            <li>
+              <span class="label-mono">Duração da Hora-Aula</span>
+              <span class="count-mono">45 minutos (20 semanas/semestre)</span>
+            </li>
+            <li>
+              <span class="label-mono">Início e Reformulação</span>
+              <span class="count-mono">Implantado em 2019.2 · Reformulação Integral 2026.1</span>
+            </li>
+            <li>
+              <span class="label-mono">Coordenação do Curso</span>
+              <span>Prof. João Almeida e Silva (CCES)</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 4: PERFIL DO EGRESSO E COMPETÊNCIAS -->
+    <section id="sec-perfil" class="section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="label-mono">1.7 & 1.8 · Resolução CNE/CES nº 5/2016 e CBO</span>
+          <h2 class="section-title">Perfil Profissional do Egresso e <strong>Competências</strong></h2>
+        </div>
+      </div>
+
+      <div class="split-6-6">
+        <div class="layer-card">
+          <span class="label-mono">1.7 Perfil Profissional de Conclusão</span>
+          <p class="prose">
+            O Bacharel em Engenharia de Software pelo IFPE Campus Belo Jardim possui formação generalista, holística, humanista e crítica. Está apto a pesquisar, desenvolver, adaptar e utilizar novas tecnologias, contribuindo para a inovação no setor produtivo e superando desafios éticos, sociais, econômicos e ambientais.
+          </p>
+          <p class="prose">
+            Além da atuação direta na indústria de software (desenvolvimento, arquitetura, requisitos, testes e gestão), o egresso pode atuar como consultor empresarial, administrativo e gerencial, lecionar em instituições de ensino técnico ou superior, e prosseguir estudos em pós-graduação <em>stricto</em> ou <em>lato sensu</em>.
+          </p>
+          <div class="inner-layer">
+            <span class="label-mono">Contexto Regional (Agreste Pernambucano)</span>
+            <p class="prose" style="font-size: 0.875rem;">
+              O curso consolida a verticalização do eixo de TDIC no Campus Belo Jardim (que oferta há mais de uma década o Técnico em Informática para Internet), suprindo demandas do arranjo produtivo local e do polo tecnológico do interior pernambucano.
+            </p>
+          </div>
+        </div>
+
+        <div class="layer-card">
+          <span class="label-mono">1.8 Competências Técnicas e Profissionais</span>
+          <ul class="clean-list">
+            <li><strong>Engenharia de Requisitos:</strong> Elicitar, analisar, modelar, especificar, validar e gerenciar requisitos de software alinhados ao negócio.</li>
+            <li><strong>Arquitetura e Projeto:</strong> Projetar software (arquitetura e projeto detalhado) com padrões, modelos arquiteturais e avaliação de qualidade.</li>
+            <li><strong>Construção e Evolução:</strong> Programar com qualidade em equipes multidisciplinares e manter sistemas para evolução qualitativa contínua.</li>
+            <li><strong>Verificação, Validação e Qualidade:</strong> Planejar e executar testes, revisões, inspeções e customizar processos de melhoria (CMMI/MPS.BR).</li>
+            <li><strong>Gestão e Impacto Social:</strong> Gerenciar projetos de software, selecionar tecnologias apropriadas e compreender os impactos humanos e sociais da computação.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: NÚCLEOS CURRICULARES, EXTENSÃO, ESTÁGIO & TCC -->
+    <section id="sec-nucleos" class="section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="label-mono">Quadro 1 · Estrutura de Integralização (3.205 h/r)</span>
+          <h2 class="section-title">Núcleos Curriculares, <strong>Extensão</strong>, Estágio e TCC</h2>
+        </div>
+      </div>
+
+      <div class="layer-card">
+        <span class="label-mono">Proporção da Carga Horária Total (3.205 horas-relógio)</span>
+        <div class="stacked-bar" role="img" aria-label="Gráfico de barras proporcional da carga horária total: Básicos 25,7%, Específicos 28,1%, Profissionalizantes 30,0%, Extensão 10,0%, Complementares 6,2%">
+          <div class="bar-seg seg-basico" style="width: 25.74%;" title="Conteúdos Básicos: 825 h/r">825h</div>
+          <div class="bar-seg seg-especifico" style="width: 28.08%;" title="Conteúdos Específicos: 900 h/r">900h</div>
+          <div class="bar-seg seg-prof" style="width: 29.95%;" title="Conteúdos Profissionalizantes: 960 h/r">960h</div>
+          <div class="bar-seg seg-ext" style="width: 9.99%;" title="Práticas Curriculares de Extensão: 320 h/r">320h</div>
+          <div class="bar-seg seg-comp" style="width: 6.24%;" title="Atividades Complementares: 200 h/r">200h</div>
+        </div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch seg-basico"></span> Básicos (825 h/r)</span>
+          <span class="legend-item"><span class="swatch seg-especifico"></span> Específicos (900 h/r)</span>
+          <span class="legend-item"><span class="swatch seg-prof"></span> Profissionalizantes (960 h/r)</span>
+          <span class="legend-item"><span class="swatch seg-ext"></span> Extensão (320 h/r)</span>
+          <span class="legend-item"><span class="swatch seg-comp"></span> Ativ. Complementares (200 h/r)</span>
+        </div>
+
+        <div class="table-wrap">
+          <table class="carbon-table">
+            <thead>
+              <tr>
+                <th>Núcleo / Atividade</th>
+                <th>Grupo de Componentes</th>
+                <th class="num-cell">Componentes</th>
+                <th class="num-cell">% (sobre comp.)</th>
+                <th class="num-cell">Total (h/a)</th>
+                <th class="num-cell">Total (h/r)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="3"><strong>Conteúdos Básicos</strong></td>
+                <td>Matemática</td>
+                <td class="num-cell">7</td>
+                <td class="num-cell">15,08%</td>
+                <td class="num-cell">540</td>
+                <td class="num-cell">405</td>
+              </tr>
+              <tr>
+                <td>Humanidades</td>
+                <td class="num-cell">5</td>
+                <td class="num-cell">9,49%</td>
+                <td class="num-cell">340</td>
+                <td class="num-cell">255</td>
+              </tr>
+              <tr>
+                <td>Metodologia Científica e Tecnológica</td>
+                <td class="num-cell">3</td>
+                <td class="num-cell">6,14%</td>
+                <td class="num-cell">220</td>
+                <td class="num-cell">165</td>
+              </tr>
+              <tr>
+                <td rowspan="2"><strong>Conteúdos Específicos</strong></td>
+                <td>Engenharia de Software</td>
+                <td class="num-cell">10</td>
+                <td class="num-cell">17,31%</td>
+                <td class="num-cell">620</td>
+                <td class="num-cell">465</td>
+              </tr>
+              <tr>
+                <td>Ciência da Computação</td>
+                <td class="num-cell">8</td>
+                <td class="num-cell">16,20%</td>
+                <td class="num-cell">580</td>
+                <td class="num-cell">435</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><strong>Conteúdos Profissionalizantes</strong></td>
+                <td>Programação</td>
+                <td class="num-cell">8</td>
+                <td class="num-cell">18,99%</td>
+                <td class="num-cell">680</td>
+                <td class="num-cell">510</td>
+              </tr>
+              <tr>
+                <td>Gestão</td>
+                <td class="num-cell">1</td>
+                <td class="num-cell">1,67%</td>
+                <td class="num-cell">60</td>
+                <td class="num-cell">45</td>
+              </tr>
+              <tr>
+                <td>Optativas Específicas</td>
+                <td class="num-cell">9</td>
+                <td class="num-cell">15,08%</td>
+                <td class="num-cell">538</td>
+                <td class="num-cell">405</td>
+              </tr>
+              <tr>
+                <td colspan="2"><strong>Subtotal — Componentes Curriculares</strong></td>
+                <td class="num-cell"><strong>51</strong></td>
+                <td class="num-cell"><strong>100,00%</strong></td>
+                <td class="num-cell"><strong>3.580</strong></td>
+                <td class="num-cell"><strong>2.685</strong></td>
+              </tr>
+              <tr>
+                <td colspan="2">Atividades Complementares (Res. CONSUP nº 80/2012)</td>
+                <td class="num-cell">—</td>
+                <td class="num-cell">7,44%</td>
+                <td class="num-cell">266</td>
+                <td class="num-cell">200</td>
+              </tr>
+              <tr>
+                <td colspan="2">Práticas Curriculares de Extensão (Res. CONSUP nº 105/2021)</td>
+                <td class="num-cell">—</td>
+                <td class="num-cell">11,92%</td>
+                <td class="num-cell">422</td>
+                <td class="num-cell">320</td>
+              </tr>
+              <tr>
+                <td colspan="2"><strong>Carga Horária Total do Curso</strong></td>
+                <td class="num-cell"><strong>51</strong></td>
+                <td class="num-cell"><strong>—</strong></td>
+                <td class="num-cell"><strong>4.268</strong></td>
+                <td class="num-cell"><strong>3.205</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-grid-3">
+        <div class="layer-card">
+          <span class="label-mono">1.9.11 Extensão (320 h/r)</span>
+          <h3 class="subhead">Curricularização da Extensão</h3>
+          <p class="prose" style="font-size: 0.875rem;">
+            Articulação direta com a comunidade por meio de projetos de hardware livre e IoT na agropecuária, Realidade Virtual no letramento literário, Jardim Criativo (prototipação digital) e iniciação à programação para a rede pública.
+          </p>
+        </div>
+        <div class="layer-card">
+          <span class="label-mono">1.9.14 Estágio Não Obrigatório</span>
+          <h3 class="subhead">Opcional a partir do 4º Período</h3>
+          <p class="prose" style="font-size: 0.875rem;">
+            Oportuniza vivência prática em empresas, órgãos públicos ou laboratórios do curso (como nos programas Moura Tech e FACEPE), podendo ser aproveitado na carga horária de Atividades Complementares (200 h/r).
+          </p>
+        </div>
+        <div class="layer-card">
+          <span class="label-mono">1.9.15 TCC (7º e 8º Períodos)</span>
+          <h3 class="subhead">Monografia ou Artigo Científico</h3>
+          <p class="prose" style="font-size: 0.875rem;">
+            Regido pela Resolução IFPE nº 195/2023 e apoiado por Metodologia de Pesquisa I e II (TC1 e TC2). Avaliado por banca de 3 docentes (sendo 1 externo ao curso), com tema de livre escolha sob orientação docente.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ACESSO, INFRAESTRUTURA, PARCERIAS & NDE -->
+    <section id="sec-campus" class="section-block">
+      <div class="section-head">
+        <div class="section-head-left">
+          <span class="label-mono">Capítulos II e III · Campus Belo Jardim</span>
+          <h2 class="section-title">Formas de Acesso, <strong>Infraestrutura</strong>, Parcerias e NDE</h2>
+        </div>
+      </div>
+
+      <div class="split-6-6">
+        <div class="layer-card">
+          <span class="label-mono">1.5 Formas de Ingresso (60 vagas/ano · Diurno)</span>
+          <ul class="clean-list">
+            <li><strong>Pré-requisito:</strong> Ensino Médio concluído (voltado a egressos do Ensino Médio e técnicos do eixo Informação e Comunicação).</li>
+            <li><strong>Processos Seletivos (Art. 28 OAI/IFPE):</strong> Exame Vestibular próprio; Sistema de Seleção Unificado (SiSU); aproveitamento da nota do ENEM; ingresso extravestibular (portadores de diploma de graduação e reingresso nos termos de edital).</li>
+          </ul>
+          <span class="label-mono" style="margin-top: var(--space-sm);">1.2 Parcerias Estratégicas e Marcos Recentes</span>
+          <ul class="clean-list">
+            <li><strong>CATI / MCTI (Res. Nº 250/2021):</strong> Credenciamento para P&amp;D e inovação em TICs no âmbito da Lei de Informática (Lei nº 8.248/1991).</li>
+            <li><strong>Moura Tech (IFPE · Grupo Moura · FADE):</strong> Acordo de parceria com formação intensiva em modelo BootCamp (40 discentes em 2022–2023) e inserção no mercado de trabalho.</li>
+            <li><strong>CITech-BJ (FINEP · R$ 4,9 milhões):</strong> Projeto aprovado em parceria com o Grupo Moura para implantação do Centro de Inovação Tecnológica em Belo Jardim.</li>
+            <li><strong>Apoio ao Discente:</strong> Alojamento estudantil, transporte, 3 refeições diárias, acompanhamento pedagógico e bolsas de pesquisa/extensão (PIBEX/FACEPE).</li>
+          </ul>
+        </div>
+
+        <div class="layer-card">
+          <span class="label-mono">Capítulo III · Laboratórios e Instalações (2.321,07 m²)</span>
+          <ul class="clean-list">
+            <li><strong>4 Laboratórios Gerais de Informática:</strong> Lab. Inclusão Digital (58,69 m²), Lab. Informática 01 (71,28 m²), Lab. Informática 02 (77,63 m²) e Lab. Informática 04 (92,23 m²).</li>
+            <li><strong>3 Laboratórios Específicos BES:</strong> Lab. 03 Hardware/Redes (59,73 m²), Lab. 01 de Inovação (116,65 m²) e Lab. 02 de Inovação (116,65 m²), além do Laboratório Maker (Jardim Criativo).</li>
+            <li><strong>Pesquisa e Biblioteca:</strong> Sala de Estudos para Alunos Pesquisadores (36,64 m²), cabines individuais, espaço coletivo e acervo físico/digital com nota máxima no MEC.</li>
+          </ul>
+
+          <span class="label-mono" style="margin-top: var(--space-sm);">2.4 Núcleo Docente Estruturante — NDE (Quadro 18)</span>
+          <div class="table-wrap">
+            <table class="carbon-table">
+              <thead>
+                <tr>
+                  <th>Docente</th>
+                  <th>Titulação</th>
+                  <th>Regime</th>
+                </tr>
+              </thead>
+              <tbody id="nde-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="portal-footer">
+      <strong>Fonte Documental</strong>
+      <span>
+        Anexo da Resolução CONSUP/IFPE Nº 368, de 8 de outubro de 2026 — Reformulação Integral do Projeto Pedagógico do Curso de Bacharelado em Engenharia de Software, IFPE Campus Belo Jardim (Av. Sebastião Rodrigues da Costa, s/n, Bairro São Pedro, Belo Jardim – PE · Processo Administrativo nº 23297.018947/2024-72).
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    const AREA_LABELS = {
+      engenharia: `Eng. e Qualidade`,
+      programacao: `Programação`,
+      banco: `Banco de Dados`,
+      redes: `Redes e Infra`,
+      ia: `Intelig. Artificial`,
+      matematica: `Mat. e Fund.`,
+      optativa: `Optativa`
+    };
+
+    const AREA_FULL_LABELS = {
+      engenharia: `Engenharia e Qualidade de Software`,
+      programacao: `Programação e Desenvolvimento`,
+      banco: `Banco de Dados`,
+      redes: `Redes e Infraestrutura`,
+      ia: `Inteligência Artificial`,
+      matematica: `Matemática e Fundamentos`,
+      optativa: `Optativas / Livre Escolha`
+    };
+
+    const PERIOD_META = [
+      { period: 1, credits: 22, ha: 440, hr: 330 },
+      { period: 2, credits: 26, ha: 520, hr: 390 },
+      { period: 3, credits: 27, ha: 540, hr: 405 },
+      { period: 4, credits: 23, ha: 460, hr: 345 },
+      { period: 5, credits: 22, ha: 440, hr: 330 },
+      { period: 6, credits: 21, ha: 420, hr: 315 },
+      { period: 7, credits: 19, ha: 380, hr: 285 },
+      { period: 8, credits: 19, ha: 380, hr: 285 }
+    ];
+
+    const COURSES = [
+      /* 1º Período */
+      {
+        code: `IT1`, name: `Língua Inglesa I`, period: 1, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [], equiv2019: `Equivalente a IT1 (Língua Inglesa I, 40 h/a)`,
+        ementa: `Formação básica em leitura e compreensão de língua inglesa aplicada ao contexto acadêmico e à documentação técnica de computação e engenharia de software.`
+      },
+      {
+        code: `ENP`, name: `Ética, Normas e Postura Profissional`, period: 1, credits: 2, ha: 40, hr: 30,
+        area: `matematica`, prereqs: [], equiv2019: `Equivalente a ENP (40 h/a)`,
+        ementa: `Postura ética profissional, código de ética da Engenharia de Software (ACM/IEEE), legislação profissional, responsabilidade social e direitos humanos.`
+      },
+      {
+        code: `GEA`, name: `Geometria Analítica`, period: 1, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [], equiv2019: `Equivalente a IGA (Introdução à Geometria Analítica e Álgebra Linear, 120 h/a)`,
+        ementa: `Vetores e suas propriedades. Estudo analítico de reta, planos e circunferências. Problemas de tangência. Estudo das Cônicas: Elipse, Hipérbole e Parábola. Estudo de superfícies e Coordenadas Polares.`
+      },
+      {
+        code: `FPG`, name: `Fundamentos de Programação`, period: 1, credits: 4, ha: 80, hr: 60,
+        area: `programacao`, prereqs: [], equiv2019: `Equivalente a INP (Introdução à Programação, 120 h/a)`,
+        ementa: `Lógica de programação, pensamento computacional, algoritmos básicos, variáveis, estruturas condicionais, laços de repetição e introdução à codificação estruturada.`
+      },
+      {
+        code: `FMA`, name: `Fundamentos Matemáticos`, period: 1, credits: 3, ha: 60, hr: 45,
+        area: `matematica`, prereqs: [], equiv2019: `Componente novo na Matriz 2026.1 (base para Cálculo I e Programação Imperativa)`,
+        ementa: `Revisão e consolidação de álgebra elementar, funções, equações, inequações e raciocínio lógico-matemático aplicado à computação.`
+      },
+      {
+        code: `COE`, name: `Comunicação e Expressão`, period: 1, credits: 3, ha: 60, hr: 45,
+        area: `matematica`, prereqs: [], equiv2019: `Equivalente a COE (80 h/a)`,
+        ementa: `Leitura, interpretação e produção textual acadêmica e técnica; clareza argumentativa na comunicação escrita e oral em projetos de engenharia.`
+      },
+      {
+        code: `IES`, name: `Introdução à Engenharia de Software`, period: 1, credits: 2, ha: 40, hr: 30,
+        area: `engenharia`, prereqs: [], equiv2019: `Equivalente a IES (80 h/a)`,
+        ementa: `Introdução sobre os paradigmas da Engenharia de Software. Princípios gerais do software. Definições de um sistema. Papel do engenheiro de software na produção do sistema. Articulação entre áreas de conhecimento, metodologias e Ciclo de Desenvolvimento de Software.`
+      },
+
+      /* 2º Período */
+      {
+        code: `IT2`, name: `Língua Inglesa II`, period: 2, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [`IT1`], equiv2019: `Equivalente a IT2 (40 h/a)`,
+        ementa: `Aprofundamento em leitura técnica, interpretação de especificações, manuais e artigos científicos em língua inglesa na área de software.`
+      },
+      {
+        code: `CA1`, name: `Cálculo I`, period: 2, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [`FMA`], equiv2019: `Componente novo (integra equivalência com CAI – Cálculo Aplicado à Informática)`,
+        ementa: `Limites, continuidade, derivadas, regras de diferenciação, aplicações de derivação e introdução ao cálculo integral para análise quantitativa.`
+      },
+      {
+        code: `PIM`, name: `Programação Imperativa`, period: 2, credits: 5, ha: 100, hr: 75,
+        area: `programacao`, prereqs: [`FPG`, `FMA`], equiv2019: `Componente novo na Matriz 2026.1 (100 h/a — forte carga prática)`,
+        ementa: `Programação estruturada e modular no paradigma imperativo: funções, vetores, matrizes, ponteiros/referências, registros, alocação de memória e manipulação de arquivos.`
+      },
+      {
+        code: `MAD`, name: `Matemática Discreta`, period: 2, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [], equiv2019: `Equivalente a MTD (Matemática Discreta, 80 h/a)`,
+        ementa: `Introdução à Lógica; Teoria da Dedução; Álgebras de Boole; Números Naturais; Indução; Cálculo Combinatório; Teoria dos Grafos.`
+      },
+      {
+        code: `ALG`, name: `Álgebra Linear`, period: 2, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [`GEA`], equiv2019: `Componente novo na Matriz 2026.1 (desdobramento de IGA)`,
+        ementa: `Sistemas lineares, matrizes, determinantes, espaços vetoriais, transformações lineares, autovalores e autovetores aplicados à computação.`
+      },
+      {
+        code: `PDS`, name: `Processos de Desenvolvimento de Software`, period: 2, credits: 2, ha: 40, hr: 30,
+        area: `engenharia`, prereqs: [`IES`], equiv2019: `Equivalente a PRS (Processo de Software, 80 h/a)`,
+        ementa: `Processo de Software. Modelos Tradicionais de Ciclo de Vida de Desenvolvimento de Software. Métodos Ágeis de Desenvolvimento de Software. Melhoria de processos (relação com qualidade e gestão).`
+      },
+      {
+        code: `MCT`, name: `Metodologia Científica`, period: 2, credits: 3, ha: 60, hr: 45,
+        area: `matematica`, prereqs: [`COE`], equiv2019: `Equivalente a MEC (Metodologia Científica, 80 h/a)`,
+        ementa: `Método científico, tipos de pesquisa, normatização técnica (ABNT), revisão bibliográfica e estruturação de projetos acadêmicos.`
+      },
+
+      /* 3º Período */
+      {
+        code: `IT3`, name: `Língua Inglesa III`, period: 3, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [`IT2`], equiv2019: `Equivalente a IT3 (40 h/a)`,
+        ementa: `Comunicação técnica avançada em inglês para ambientes globais de desenvolvimento de software, documentação e apresentações.`
+      },
+      {
+        code: `POO`, name: `Programação Orientada a Objetos`, period: 3, credits: 5, ha: 100, hr: 75,
+        area: `programacao`, prereqs: [`PIM`], equiv2019: `Equivalente a POO (120 h/a)`,
+        ementa: `Paradigma orientado a objetos: classes, objetos, abstração, encapsulamento, herança, polimorfismo, interfaces, tratamento de exceções e boas práticas de codificação.`
+      },
+      {
+        code: `EPA`, name: `Estatística e Probabilidade Aplicada`, period: 3, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [`CA1`, `MAD`], equiv2019: `Equivalente a EPA (80 h/a)`,
+        ementa: `Estatística descritiva, elementos de probabilidade, variáveis aleatórias, distribuições discretas e contínuas, inferência, testes de hipóteses e análise de dados aplicada a software.`
+      },
+      {
+        code: `BDD`, name: `Banco de Dados`, period: 3, credits: 4, ha: 80, hr: 60,
+        area: `banco`, prereqs: [`PIM`, `MAD`], equiv2019: `Equivalente a BD1 (Banco de Dados I, 80 h/a)`,
+        ementa: `Fundamentos de sistemas gerenciadores de bancos de dados, modelagem conceitual (DER), modelo relacional, álgebra relacional e linguagem SQL para definição e consulta de dados.`
+      },
+      {
+        code: `ENR`, name: `Engenharia de Requisitos`, period: 3, credits: 3, ha: 60, hr: 45,
+        area: `engenharia`, prereqs: [`PDS`], equiv2019: `Equivalente a ENR (80 h/a)`,
+        ementa: `Requisitos de Software. Processo da Engenharia de Requisitos. Caso de Uso. Técnicas de Elicitação de Requisitos. Análise e modelagem conceitual de sistemas. Especificação, verificação, validação, gerência e reutilização de requisitos. Ferramentas.`
+      },
+      {
+        code: `CA2`, name: `Cálculo II`, period: 3, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [`CA1`], equiv2019: `Componente novo na Matriz 2026.1 (80 h/a)`,
+        ementa: `Técnicas de integração, séries, funções de várias variáveis, derivadas parciais e aplicações matemáticas à modelagem computacional.`
+      },
+      {
+        code: `EMI`, name: `Empreendedorismo e Inovação`, period: 3, credits: 3, ha: 60, hr: 45,
+        area: `engenharia`, prereqs: [`PDS`], equiv2019: `Equivalente a EMI (80 h/a)`,
+        ementa: `Cultura empreendedora, ideação de produtos de software, modelos de negócios inovadores, propriedade intelectual e oportunidades no setor de TDIC.`
+      },
+
+      /* 4º Período */
+      {
+        code: `AED`, name: `Algoritmos e Estruturas de Dados`, period: 4, credits: 4, ha: 80, hr: 60,
+        area: `programacao`, prereqs: [`POO`], equiv2019: `Equivalente a AED (120 h/a)`,
+        ementa: `Análise de complexidade de algoritmos, listas, pilhas, filas, árvores, tabelas hash, grafos, algoritmos de busca e ordenação.`
+      },
+      {
+        code: `PBD`, name: `Projeto de Banco de Dados`, period: 4, credits: 4, ha: 80, hr: 60,
+        area: `banco`, prereqs: [`BDD`], equiv2019: `Equivalente a BD2 (Banco de Dados II, 80 h/a)`,
+        ementa: `Projeto lógico e físico, normalização, indexação, otimização de consultas, controle de concorrência, transações, procedimentos armazenados e bancos não relacionais.`
+      },
+      {
+        code: `PIN`, name: `Programação para Internet`, period: 4, credits: 4, ha: 80, hr: 60,
+        area: `programacao`, prereqs: [`POO`], equiv2019: `Equivalente a DEW (Desenvolvimento WEB, 120 h/a)`,
+        ementa: `Arquitetura cliente-servidor na web, desenvolvimento front-end e back-end, APIs, persistência em aplicações web e boas práticas de programação para internet.`
+      },
+      {
+        code: `APS`, name: `Análise e Projeto de Software`, period: 4, credits: 4, ha: 80, hr: 60,
+        area: `engenharia`, prereqs: [`POO`, `ENR`], equiv2019: `Equivalente a PJS (Projeto de Software, 80 h/a)`,
+        ementa: `Introdução aos conceitos fundamentais de projeto de software. Modelos de projeto. Padrões de projeto de software. Notações de projeto (UML). Aplicação de métodos, estratégias e ferramentas de projeto.`
+      },
+      {
+        code: `IHC`, name: `Interação Humano-Computador`, period: 4, credits: 4, ha: 80, hr: 60,
+        area: `engenharia`, prereqs: [`POO`], equiv2019: `Equivalente a IHC (80 h/a)`,
+        ementa: `Usabilidade, acessibilidade, ergonomia de interfaces, prototipação centrada no usuário e métodos de avaliação de experiência de uso em sistemas interativos.`
+      },
+      {
+        code: `OAC`, name: `Organização e Arquitetura de Computadores`, period: 4, credits: 3, ha: 60, hr: 45,
+        area: `redes`, prereqs: [`PIM`], equiv2019: `Equivalente a OAC (80 h/a)`,
+        ementa: `Representação de dados, sistemas digitais básicos, organização de CPU, hierarquia de memória, barramentos, entrada/saída e conjunto de instruções.`
+      },
+
+      /* 5º Período */
+      {
+        code: `SOP`, name: `Sistemas Operacionais`, period: 5, credits: 4, ha: 80, hr: 60,
+        area: `redes`, prereqs: [`AED`], equiv2019: `Equivalente a SOP (80 h/a)`,
+        ementa: `Gerência de processos e threads, escalonamento, concorrência e sincronização, gerência de memória, sistemas de arquivos e virtualização.`
+      },
+      {
+        code: `AES`, name: `Arquitetura de Software`, period: 5, credits: 4, ha: 80, hr: 60,
+        area: `engenharia`, prereqs: [`APS`], equiv2019: `Equivalente a AQS (80 h/a)`,
+        ementa: `Estilos e padrões arquiteturais, atributos de qualidade, documentação arquitetural, microsserviços, integração de sistemas e avaliação de arquiteturas.`
+      },
+      {
+        code: `PDM`, name: `Programação para Dispositivos Móveis`, period: 5, credits: 4, ha: 80, hr: 60,
+        area: `programacao`, prereqs: [`PIN`], equiv2019: `Equivalente a PDM (120 h/a)`,
+        ementa: `Desenvolvimento de aplicações para dispositivos móveis, ciclo de vida móvel, interfaces responsivas, consumo de serviços remotos e persistência local.`
+      },
+      {
+        code: `RED`, name: `Redes de Computadores`, period: 5, credits: 4, ha: 80, hr: 60,
+        area: `redes`, prereqs: [`OAC`], equiv2019: `Equivalente a RC1 (Redes de Computadores I, 80 h/a)`,
+        ementa: `Arquitetura de redes em camadas (OSI e TCP/IP), protocolos de aplicação, transporte, rede e enlace, endereçamento e roteamento.`
+      },
+      {
+        code: `QLD`, name: `Qualidade de Software`, period: 5, credits: 3, ha: 60, hr: 45,
+        area: `engenharia`, prereqs: [`APS`], equiv2019: `Equivalente a QLS (80 h/a)`,
+        ementa: `Qualidade de produto e de processo de software, normas ISO/IEC, métricas de qualidade, modelos CMMI e MPS.BR, revisões e garantia da qualidade.`
+      },
+      {
+        code: `GPS`, name: `Gerência de Projetos de Software`, period: 5, credits: 3, ha: 60, hr: 45,
+        area: `engenharia`, prereqs: [`PDS`, `APS`], equiv2019: `Equivalente a GPS (80 h/a)`,
+        ementa: `Planejamento e controle de projetos (PMBOK e ágil), técnicas de estimativa de tamanho, esforço e custo, gestão de riscos, cronograma e planos de desenvolvimento.`
+      },
+
+      /* 6º Período */
+      {
+        code: `ECO`, name: `Economia para Engenharia de Software`, period: 6, credits: 3, ha: 60, hr: 45,
+        area: `engenharia`, prereqs: [`GPS`], equiv2019: `Equivalente a EES (80 h/a)`,
+        ementa: `Viabilidade econômico-financeira de projetos de software, análise de custos, retorno sobre investimento (ROI), precificação e gestão econômica em TI.`
+      },
+      {
+        code: `GCM`, name: `Gerência de Configuração e Mudança`, period: 6, credits: 3, ha: 60, hr: 45,
+        area: `engenharia`, prereqs: [`AES`], equiv2019: `Equivalente a GCM (80 h/a)`,
+        ementa: `Controle de versão, gestão de mudanças, automação de builds, integração contínua (CI), entrega contínua (CD) e rastreabilidade de artefatos.`
+      },
+      {
+        code: `SDI`, name: `Sistemas Paralelos e Distribuídos`, period: 6, credits: 4, ha: 80, hr: 60,
+        area: `redes`, prereqs: [`SOP`, `RED`], equiv2019: `Equivalente a SPD (80 h/a)`,
+        ementa: `Comunicação entre processos distribuídos, sincronização, consistência, tolerância a falhas, programação paralela e arquiteturas distribuídas.`
+      },
+      {
+        code: `ISI`, name: `Infraestrutura de TI para Sistemas na Internet`, period: 6, credits: 4, ha: 80, hr: 60,
+        area: `redes`, prereqs: [`RED`], equiv2019: `Componente novo na Matriz 2026.1 (80 h/a)`,
+        ementa: `Infraestrutura de servidores, contêineres, computação em nuvem, provisionamento, monitoramento e implantação de sistemas em produção na internet.`
+      },
+      {
+        code: `SAS`, name: `Segurança e Auditoria de Sistemas`, period: 6, credits: 3, ha: 60, hr: 45,
+        area: `redes`, prereqs: [`RED`], equiv2019: `Equivalente a SAS (80 h/a) — Quadro 13 indica pré-requisito RED (Quadro 7 cita SDI)`,
+        ementa: `Princípios de segurança da informação, criptografia aplicada, vulnerabilidades em software e redes, desenvolvimento seguro e auditoria de sistemas.`
+      },
+      {
+        code: `VVS`, name: `Verificação e Validação de Software`, period: 6, credits: 4, ha: 80, hr: 60,
+        area: `engenharia`, prereqs: [`APS`], equiv2019: `Equivalente a VVS (120 h/a)`,
+        ementa: `Planejamento formal de testes, testes unitários, integração, sistema e aceitação, inspeções, cobertura, automação de testes e depuração.`
+      },
+
+      /* 7º Período */
+      {
+        code: `TC1`, name: `Metodologia de Pesquisa I`, period: 7, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [`MCT`], equiv2019: `Equivalente a TC1 (120 h/a)`,
+        ementa: `Elaboração do projeto de Trabalho de Conclusão de Curso (TCC): delimitação de problema, revisão sistemática, definição metodológica e cronograma sob orientação docente.`
+      },
+      {
+        code: `IAC`, name: `Inteligência Artificial e Computacional`, period: 7, credits: 3, ha: 60, hr: 45,
+        area: `ia`, prereqs: [`AED`], equiv2019: `Equivalente a ISI (Introdução aos Sistemas Inteligentes, 80 h/a)`,
+        ementa: `Fundamentos de Inteligência Artificial, busca heurística, representação de conhecimento, aprendizado computacional e aplicações em sistemas de software.`
+      },
+      {
+        code: `OP1`, name: `Optativa I`, period: 7, credits: 3, ha: 60, hr: 45,
+        area: `optativa`, prereqs: [], equiv2019: `Escolha livre dentre os 14 componentes do Quadro 11`,
+        ementa: `Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo para verificar pré-requisitos específicos).`
+      },
+      {
+        code: `OP2`, name: `Optativa II`, period: 7, credits: 3, ha: 60, hr: 45,
+        area: `optativa`, prereqs: [], equiv2019: `Escolha livre dentre os 14 componentes do Quadro 11`,
+        ementa: `Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo para verificar pré-requisitos específicos).`
+      },
+      {
+        code: `OP3`, name: `Optativa III`, period: 7, credits: 3, ha: 60, hr: 45,
+        area: `optativa`, prereqs: [], equiv2019: `Escolha livre dentre os 14 componentes do Quadro 11`,
+        ementa: `Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo para verificar pré-requisitos específicos).`
+      },
+      {
+        code: `OP4`, name: `Optativa IV`, period: 7, credits: 3, ha: 60, hr: 45,
+        area: `optativa`, prereqs: [], equiv2019: `Escolha livre dentre os 14 componentes do Quadro 11`,
+        ementa: `Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo para verificar pré-requisitos específicos).`
+      },
+
+      /* 8º Período */
+      {
+        code: `TC2`, name: `Metodologia de Pesquisa II`, period: 8, credits: 4, ha: 80, hr: 60,
+        area: `matematica`, prereqs: [`TC1`], equiv2019: `Equivalente a TC2 (80 h/a)`,
+        ementa: `Desenvolvimento, redação e defesa do Trabalho de Conclusão de Curso (monografia ou artigo científico) perante banca examinadora de 3 docentes (1 externo ao curso).`
+      },
+      {
+        code: `OP5`, name: `Optativa V`, period: 8, credits: 3, ha: 60, hr: 45,
+        area: `optativa`, prereqs: [], equiv2019: `Escolha livre dentre os 14 componentes do Quadro 11`,
+        ementa: `Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo).`
+      },
+      {
+        code: `OP6`, name: `Optativa VI`, period: 8, credits: 3, ha: 60, hr: 45,
+        area: `optativa`, prereqs: [], equiv2019: `Escolha livre dentre os 14 componentes do Quadro 11`,
+        ementa: `Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo).`
+      },
+      {
+        code: `OP7`, name: `Optativa VII`, period: 8, credits: 3, ha: 60, hr: 45,
+        area: `optativa`, prereqs: [], equiv2019: `Escolha livre dentre os 14 componentes do Quadro 11`,
+        ementa: `Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo).`
+      },
+      {
+        code: `OP8`, name: `Optativa VIII`, period: 8, credits: 3, ha: 60, hr: 45,
+        area: `optativa`, prereqs: [], equiv2019: `Escolha livre dentre os 14 componentes do Quadro 11`,
+        ementa: `Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo).`
+      },
+      {
+        code: `OP9`, name: `Optativa IX`, period: 8, credits: 3, ha: 60, hr: 45,
+        area: `optativa`, prereqs: [], equiv2019: `Escolha livre dentre os 14 componentes do Quadro 11`,
+        ementa: `Componente curricular optativo de livre escolha do estudante (ver Catálogo de Optativas na seção abaixo).`
+      }
+    ];
+
+    const ELECTIVES = [
+      { code: `LIB`, name: `Libras`, area: `matematica`, prereqs: [], equiv: `LIB (80 h/a)` },
+      { code: `TAP1`, name: `Tópicos Avançados em Programação I`, area: `programacao`, prereqs: [`POO`], equiv: `TAP1 (80 h/a)` },
+      { code: `TAP2`, name: `Tópicos Avançados em Programação II`, area: `programacao`, prereqs: [`POO`], equiv: `TAP2 (80 h/a)` },
+      { code: `TABD`, name: `Tópicos Avançados em Banco de Dados`, area: `banco`, prereqs: [`PBD`], equiv: `TAB1 (80 h/a)` },
+      { code: `FIS`, name: `Física de Circuitos Elétricos`, area: `matematica`, prereqs: [`CA2`, `ALG`], equiv: `Nova (2026.1)` },
+      { code: `CAN`, name: `Cálculo Numérico`, area: `matematica`, prereqs: [`CA2`, `ALG`], equiv: `Nova (2026.1)` },
+      { code: `TAR`, name: `Tópicos Avançados em Redes de Computadores`, area: `redes`, prereqs: [`SDI`], equiv: `TAR1 (80 h/a)` },
+      { code: `TISI`, name: `Tópicos Avançados em Infraestrutura de TI para Sistemas na Internet`, area: `redes`, prereqs: [`ISI`], equiv: `Nova (2026.1)` },
+      { code: `TAI`, name: `Tópicos Avançados em IHC`, area: `engenharia`, prereqs: [`IHC`], equiv: `TAI1 (80 h/a)` },
+      { code: `TACI`, name: `Tópicos Avançados em Computação Inteligente`, area: `ia`, prereqs: [`IAC`], equiv: `Nova (2026.1)` },
+      { code: `ETCC`, name: `Elaboração de TCC: texto, ABNT e formatação`, area: `matematica`, prereqs: [`MCT`], equiv: `Nova (2026.1)` },
+      { code: `CFS`, name: `Computação Física`, area: `redes`, prereqs: [`SDI`], equiv: `Nova (2026.1)` },
+      { code: `AMA`, name: `Aprendizagem de Máquina`, area: `ia`, prereqs: [`IAC`], equiv: `Nova (2026.1)` },
+      { code: `PPS`, name: `Padrões de Projeto de Software OO`, area: `engenharia`, prereqs: [`POO`], equiv: `PPS (obrigatória 2019 -> eletiva 2026)` }
+    ];
+
+    const NDE_MEMBERS = [
+      { name: `Elton Bezerra Torres`, degree: `Mestre`, regime: `DE` },
+      { name: `Fábio Denilson de Oliveira Feliciano`, degree: `Mestre`, regime: `DE` },
+      { name: `Gilles Paiva Medeiros de Farias`, degree: `Mestre`, regime: `DE` },
+      { name: `Guilherme José de Carvalho Cavalcanti`, degree: `Doutor`, regime: `DE` },
+      { name: `Hitalo Oliveira da Silva`, degree: `Mestre`, regime: `DE` },
+      { name: `Ivonildo Pereira Gomes Neto`, degree: `Mestre`, regime: `40h` },
+      { name: `João Almeida e Silva`, degree: `Mestre`, regime: `DE` },
+      { name: `João Samarone Alves de Lima`, degree: `Doutor`, regime: `DE` },
+      { name: `José Almir Freire de Moura Júnior`, degree: `Mestre`, regime: `DE` },
+      { name: `Josivaldo de França`, degree: `Mestre`, regime: `40h` },
+      { name: `Josival dos Santos Silva`, degree: `Doutor`, regime: `40h` },
+      { name: `Nielso Candido de Oliveira Junior`, degree: `Mestre`, regime: `DE` },
+      { name: `Rogério Leite Araújo`, degree: `Doutor`, regime: `40h` }
+    ];
+
+    /* Lookup maps */
+    const courseByCode = {};
+    const dependentsMap = {};
+    COURSES.forEach((c) => {
+      courseByCode[c.code] = c;
+      dependentsMap[c.code] = [];
+    });
+    COURSES.forEach((c) => {
+      c.prereqs.forEach((p) => {
+        if (dependentsMap[p]) dependentsMap[p].push(c.code);
+      });
+    });
+
+    /* Application state */
+    let activeArea = `all`;
+    let searchQuery = ``;
+    let selectedCode = null;
+    let chainMode = `full`;
+
+    function jumpToSection(sectionId, btnEl) {
+      const target = document.getElementById(sectionId);
+      if (target) target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      document.querySelectorAll(`.nav-tab`).forEach((tab) => tab.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+    }
+
+    function getAncestorGraph(code, mode) {
+      const nodes = new Set();
+      const edges = [];
+      if (!courseByCode[code]) return { nodes, edges };
+
+      if (mode === `direct`) {
+        courseByCode[code].prereqs.forEach((p) => {
+          nodes.add(p);
+          edges.push([p, code]);
+        });
+        return { nodes, edges };
+      }
+
+      const visited = new Set([code]);
+      const queue = [code];
+      while (queue.length > 0) {
+        const curr = queue.shift();
+        const currCourse = courseByCode[curr];
+        if (!currCourse) continue;
+        currCourse.prereqs.forEach((p) => {
+          edges.push([p, curr]);
+          nodes.add(p);
+          if (!visited.has(p)) {
+            visited.add(p);
+            queue.push(p);
+          }
+        });
+      }
+      return { nodes, edges };
+    }
+
+    function getDescendantGraph(code, mode) {
+      const nodes = new Set();
+      const edges = [];
+      if (!dependentsMap[code]) return { nodes, edges };
+
+      if (mode === `direct`) {
+        dependentsMap[code].forEach((d) => {
+          nodes.add(d);
+          edges.push([code, d]);
+        });
+        return { nodes, edges };
+      }
+
+      const visited = new Set([code]);
+      const queue = [code];
+      while (queue.length > 0) {
+        const curr = queue.shift();
+        const deps = dependentsMap[curr] || [];
+        deps.forEach((d) => {
+          edges.push([curr, d]);
+          nodes.add(d);
+          if (!visited.has(d)) {
+            visited.add(d);
+            queue.push(d);
+          }
+        });
+      }
+      return { nodes, edges };
+    }
+
+    function renderMatrixGrid() {
+      const grid = document.getElementById(`periods-grid`);
+      if (!grid) return;
+
+      let html = ``;
+      PERIOD_META.forEach((pMeta) => {
+        const periodCourses = COURSES.filter((c) => c.period === pMeta.period);
+        html += `<div class="period-col">`;
+        html += `<div class="period-head">`;
+        html += `<span class="period-head-title">${pMeta.period}º Período</span>`;
+        html += `<span class="period-head-meta">${pMeta.credits} cr · ${pMeta.hr} h/r</span>`;
+        html += `</div>`;
+        html += `<div class="period-cards">`;
+
+        periodCourses.forEach((c) => {
+          const prereqText = c.prereqs.length > 0 ? `Pré: ${c.prereqs.length}` : `Livre`;
+          html += `<button type="button" class="course-card" id="card-${c.code}" data-code="${c.code}" data-area="${c.area}" onclick="selectCourse('${c.code}')" aria-pressed="false">`;
+          html += `<div class="course-top">`;
+          html += `<span class="course-code">${c.code}</span>`;
+          html += `<span class="course-hours">${c.hr}h/r · ${c.credits}cr</span>`;
+          html += `</div>`;
+          html += `<span class="course-name">${c.name}</span>`;
+          html += `<div class="course-foot">`;
+          html += `<span class="course-area-tag">${AREA_LABELS[c.area]}</span>`;
+          html += `<span class="course-rel-badge">${prereqText}</span>`;
+          html += `</div>`;
+          html += `</button>`;
+        });
+
+        html += `</div></div>`;
+      });
+
+      grid.innerHTML = html;
+    }
+
+    function renderOptativasTable() {
+      const tbody = document.getElementById(`optativas-tbody`);
+      if (!tbody) return;
+      let html = ``;
+      ELECTIVES.forEach((el) => {
+        const prereqHtml = el.prereqs.length === 0
+          ? `<span class="count-mono">Não há</span>`
+          : el.prereqs.map((p) => `<button type="button" class="course-jump-btn prereq-chip" onclick="focusCourseFromTable('${p}')">${p}</button>`).join(` `);
+        html += `<tr data-opt-area="${el.area}">`;
+        html += `<td><span class="course-code">${el.code}</span></td>`;
+        html += `<td><strong>${el.name}</strong></td>`;
+        html += `<td>${AREA_FULL_LABELS[el.area]}</td>`;
+        html += `<td class="num-cell">3</td>`;
+        html += `<td class="num-cell">60</td>`;
+        html += `<td class="num-cell">45</td>`;
+        html += `<td><div class="chip-list">${prereqHtml}</div></td>`;
+        html += `<td><span class="count-mono">${el.equiv}</span></td>`;
+        html += `</tr>`;
+      });
+      tbody.innerHTML = html;
+    }
+
+    function renderNdeTable() {
+      const tbody = document.getElementById(`nde-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = NDE_MEMBERS.map((m) => `
+        <tr>
+          <td>${m.name}</td>
+          <td>${m.degree}</td>
+          <td class="num-cell">${m.regime}</td>
+        </tr>
+      `).join(``);
+    }
+
+    function focusCourseFromTable(code) {
+      selectCourse(code);
+      const matrixSec = document.getElementById(`sec-matriz`);
+      if (matrixSec) matrixSec.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function setAreaFilter(area) {
+      activeArea = area;
+      document.querySelectorAll(`.area-btn`).forEach((btn) => {
+        btn.classList.toggle(`is-selected`, btn.dataset.area === area);
+      });
+      document.querySelectorAll(`#optativas-tbody tr`).forEach((row) => {
+        const match = area === `all` || area === `optativa` || row.dataset.optArea === area;
+        row.classList.toggle(`is-highlighted`, area !== `all` && area !== `optativa` && match);
+      });
+      updateMatrixVisuals();
+    }
+
+    function handleSearchInput(val) {
+      searchQuery = val.trim().toLowerCase();
+      updateMatrixVisuals();
+    }
+
+    function handleChainModeChange(val) {
+      chainMode = val;
+      updateMatrixVisuals();
+      updateInspector();
+    }
+
+    function selectCourse(code) {
+      if (selectedCode === code) {
+        clearCourseSelection();
+        return;
+      }
+      selectedCode = code;
+      updateMatrixVisuals();
+      updateInspector();
+    }
+
+    function clearCourseSelection() {
+      selectedCode = null;
+      updateMatrixVisuals();
+      updateInspector();
+    }
+
+    function matchesFilter(course) {
+      const areaOk = activeArea === `all` || course.area === activeArea;
+      const queryOk = searchQuery === `` ||
+        course.code.toLowerCase().includes(searchQuery) ||
+        course.name.toLowerCase().includes(searchQuery);
+      return areaOk && queryOk;
+    }
+
+    function updateMatrixVisuals() {
+      const clearBtn = document.getElementById(`clear-selection-btn`);
+      if (clearBtn) clearBtn.disabled = !selectedCode;
+
+      const summaryEl = document.getElementById(`matrix-filter-summary`);
+      const hintEl = document.getElementById(`selection-hint`);
+
+      const matching = COURSES.filter(matchesFilter);
+      const sumHa = matching.reduce((acc, c) => acc + c.ha, 0);
+      const sumHr = matching.reduce((acc, c) => acc + c.hr, 0);
+      if (summaryEl) {
+        summaryEl.textContent = `Exibindo ${matching.length} de 51 componentes · ${sumHa} h/a (${sumHr} h/r)`;
+      }
+
+      let prereqInfo = { nodes: new Set(), edges: [] };
+      let unlockInfo = { nodes: new Set(), edges: [] };
+
+      if (selectedCode) {
+        prereqInfo = getAncestorGraph(selectedCode, chainMode);
+        unlockInfo = getDescendantGraph(selectedCode, chainMode);
+        if (hintEl) {
+          hintEl.textContent = `Selecionado: ${selectedCode} (${prereqInfo.nodes.size} pré-req. · ${unlockInfo.nodes.size} dependentes)`;
+        }
+      } else if (hintEl) {
+        hintEl.textContent = `Clique em qualquer card para rastrear pré-requisitos e ver a ementa.`;
+      }
+
+      COURSES.forEach((c) => {
+        const card = document.getElementById(`card-${c.code}`);
+        if (!card) return;
+        card.classList.remove(`is-selected`, `is-prereq`, `is-unlock`, `is-dimmed`);
+
+        if (selectedCode) {
+          if (c.code === selectedCode) {
+            card.classList.add(`is-selected`);
+            card.setAttribute(`aria-pressed`, `true`);
+          } else if (prereqInfo.nodes.has(c.code)) {
+            card.classList.add(`is-prereq`);
+            card.setAttribute(`aria-pressed`, `false`);
+          } else if (unlockInfo.nodes.has(c.code)) {
+            card.classList.add(`is-unlock`);
+            card.setAttribute(`aria-pressed`, `false`);
+          } else {
+            card.classList.add(`is-dimmed`);
+            card.setAttribute(`aria-pressed`, `false`);
+          }
+        } else {
+          card.setAttribute(`aria-pressed`, `false`);
+          if (!matchesFilter(c)) {
+            card.classList.add(`is-dimmed`);
+          }
+        }
+      });
+
+      drawEdges(prereqInfo.edges, unlockInfo.edges);
+    }
+
+    function drawEdges(prereqEdges, unlockEdges) {
+      const svg = document.getElementById(`prereq-svg`);
+      const layer = document.getElementById(`prereq-edges-layer`);
+      const canvas = document.getElementById(`matrix-canvas`);
+      if (!svg || !layer || !canvas) return;
+
+      layer.innerHTML = ``;
+      if (!selectedCode) return;
+
+      const canvasRect = canvas.getBoundingClientRect();
+      svg.setAttribute(`viewBox`, `0 0 ${canvasRect.width} ${canvasRect.height}`);
+
+      function buildEdgePath(fromCode, toCode, clsName, markerId) {
+        const fromEl = document.getElementById(`card-${fromCode}`);
+        const toEl = document.getElementById(`card-${toCode}`);
+        if (!fromEl || !toEl) return;
+
+        const r1 = fromEl.getBoundingClientRect();
+        const r2 = toEl.getBoundingClientRect();
+
+        const x1 = r1.right - canvasRect.left;
+        const y1 = r1.top + r1.height / 2 - canvasRect.top;
+        const x2 = r2.left - canvasRect.left;
+        const y2 = r2.top + r2.height / 2 - canvasRect.top;
+
+        const dx = Math.max(24, Math.abs(x2 - x1) * 0.5);
+        const d = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+        const path = document.createElementNS(`http://www.w3.org/2000/svg`, `path`);
+        path.setAttribute(`d`, d);
+        path.setAttribute(`class`, clsName);
+        path.setAttribute(`marker-end`, `url(#${markerId})`);
+        layer.appendChild(path);
+      }
+
+      prereqEdges.forEach(([fromC, toC]) => buildEdgePath(fromC, toC, `edge-prereq`, `arrow-prereq`));
+      unlockEdges.forEach(([fromC, toC]) => buildEdgePath(fromC, toC, `edge-unlock`, `arrow-unlock`));
+    }
+
+    function updateInspector() {
+      const kicker = document.getElementById(`insp-kicker`);
+      const title = document.getElementById(`insp-title`);
+      const meta = document.getElementById(`insp-meta`);
+      const ementa = document.getElementById(`insp-ementa`);
+      const equiv = document.getElementById(`insp-equiv`);
+      const prereqsEl = document.getElementById(`insp-prereqs`);
+      const unlocksEl = document.getElementById(`insp-unlocks`);
+
+      if (!kicker || !title || !meta || !ementa || !equiv || !prereqsEl || !unlocksEl) return;
+
+      if (!selectedCode || !courseByCode[selectedCode]) {
+        kicker.textContent = `Inspetor de Componente Curricular`;
+        title.textContent = `Selecione um componente na matriz acima`;
+        meta.innerHTML = `<span class="inspector-pill">Clique em qualquer disciplina do 1º ao 8º período</span>`;
+        ementa.textContent = `Ao clicar em um componente, o fluxograma traça automaticamente todos os pré-requisitos anteriores e as disciplinas posteriores desbloqueadas, além de exibir carga horária (h/a e h/r), equivalência com a matriz de 2019 e ementa oficial do PPC.`;
+        equiv.textContent = ``;
+        prereqsEl.innerHTML = `<span class="count-mono">Nenhum componente selecionado.</span>`;
+        unlocksEl.innerHTML = `<span class="count-mono">Nenhum componente selecionado.</span>`;
+        return;
+      }
+
+      const c = courseByCode[selectedCode];
+      const prereqInfo = getAncestorGraph(c.code, chainMode);
+      const unlockInfo = getDescendantGraph(c.code, chainMode);
+
+      kicker.textContent = `${c.code} · ${c.period}º Período · ${AREA_FULL_LABELS[c.area]}`;
+      title.textContent = c.name;
+      meta.innerHTML = `
+        <span class="inspector-pill">${c.credits} créditos</span>
+        <span class="inspector-pill">${c.ha} h/a</span>
+        <span class="inspector-pill">${c.hr} h/r</span>
+        <span class="inspector-pill">${c.area === `optativa` ? `Optativo` : `Obrigatório`}</span>
+      `;
+      ementa.textContent = c.ementa;
+      equiv.textContent = `Equivalência 2019 → 2026: ${c.equiv2019}`;
+
+      const prereqCodes = Array.from(prereqInfo.nodes);
+      if (prereqCodes.length === 0) {
+        prereqsEl.innerHTML = `<span class="count-mono">Não há pré-requisitos para cursar ${c.code}.</span>`;
+      } else {
+        prereqsEl.innerHTML = prereqCodes.map((pCode) => {
+          const p = courseByCode[pCode];
+          const isDirect = c.prereqs.includes(pCode);
+          return `<button type="button" class="course-jump-btn prereq-chip" onclick="selectCourse('${pCode}')">
+            <strong>${pCode}</strong> · ${p ? p.name : pCode} ${isDirect ? `` : `(indireto)`}
+          </button>`;
+        }).join(``);
+      }
+
+      const unlockCodes = Array.from(unlockInfo.nodes);
+      if (unlockCodes.length === 0) {
+        unlocksEl.innerHTML = `<span class="count-mono">${c.code} não é pré-requisito obrigatório de outros componentes do tronco comum.</span>`;
+      } else {
+        const directDeps = dependentsMap[c.code] || [];
+        unlocksEl.innerHTML = unlockCodes.map((uCode) => {
+          const u = courseByCode[uCode];
+          const isDirect = directDeps.includes(uCode);
+          return `<button type="button" class="course-jump-btn unlock-chip" onclick="selectCourse('${uCode}')">
+            <strong>${uCode}</strong> · ${u ? u.name : uCode} ${isDirect ? `` : `(cadeia)`}
+          </button>`;
+        }).join(``);
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      renderMatrixGrid();
+      renderOptativasTable();
+      renderNdeTable();
+      updateMatrixVisuals();
+      updateInspector();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+
+      const canvas = document.getElementById(`matrix-canvas`);
+      if (canvas && typeof ResizeObserver !== `undefined`) {
+        const ro = new ResizeObserver(() => {
+          if (selectedCode) updateMatrixVisuals();
+        });
+        ro.observe(canvas);
+      }
+    });
+  </script>
+</body>
+</html>

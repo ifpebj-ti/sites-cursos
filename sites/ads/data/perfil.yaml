@@ -1,0 +1,60 @@
+# Competências do egresso e campos de atuação.
+competencias:
+  - titulo: "Análise e engenharia de requisitos"
+    texto: >-
+      Identificar e documentar necessidades de clientes e organizações, traduzindo requisitos
+      funcionais e não funcionais em especificações técnicas de software.
+  - titulo: "Arquitetura e projeto de software"
+    texto: >-
+      Modelar soluções escaláveis e de alta qualidade, aplicando padrões de projeto, orientação a
+      objetos, arquitetura em nuvem e microsserviços.
+  - titulo: "Desenvolvimento web, mobile e multiplataforma"
+    texto: >-
+      Codificar aplicações com linguagens modernas, construir interfaces responsivas e integrar
+      sistemas back-end a bancos de dados e serviços.
+  - titulo: "Gestão de bancos de dados"
+    texto: >-
+      Projetar, modelar, normalizar e administrar bancos de dados relacionais e não relacionais,
+      garantindo desempenho, integridade e segurança das informações.
+  - titulo: "Inteligência artificial e aprendizado de máquina"
+    texto: >-
+      Incorporar modelos de inteligência computacional, redes neurais e técnicas de aprendizado de
+      máquina em sistemas organizacionais, agropecuários e industriais.
+  - titulo: "Verificação, validação e qualidade"
+    texto: >-
+      Planejar e executar testes unitários, de integração e de sistema, revisões de código e
+      auditorias de qualidade para garantir a confiabilidade das soluções.
+  - titulo: "Infraestrutura em nuvem e segurança"
+    texto: >-
+      Configurar ambientes de implantação em nuvem, aplicar práticas de DevOps, criptografia e
+      conformidade com a Lei Geral de Proteção de Dados (LGPD).
+  - titulo: "Gestão de projetos e empreendedorismo"
+    texto: >-
+      Liderar equipes com metodologias ágeis e referenciais como PMBOK, CMMI e MPS.BR, além de
+      identificar oportunidades para startups e novos negócios de base tecnológica.
+
+atuacao:
+  - titulo: "Empresas de tecnologia e fábricas de software"
+    texto: >-
+      Desenvolvimento front-end, back-end e full-stack, engenharia de requisitos, arquitetura,
+      administração de banco de dados e garantia de qualidade.
+  - titulo: "Indústria e arranjos produtivos do Agreste"
+    texto: >-
+      Automação industrial, sistemas de controle zootécnico, plataformas de Internet das Coisas e
+      automação de processos em indústrias da região.
+  - titulo: "Startups e empresas de base tecnológica"
+    texto: >-
+      Concepção, prototipação rápida, validação de produtos digitais e escalabilidade de soluções
+      inovadoras.
+  - titulo: "Órgãos públicos e terceiro setor"
+    texto: >-
+      Gestão de sistemas de informação e serviços públicos digitais em instituições governamentais
+      e organizações não governamentais.
+  - titulo: "Consultoria e atuação autônoma"
+    texto: >-
+      Consultoria independente em engenharia de software, auditoria de código e desenvolvimento
+      sob encomenda.
+  - titulo: "Docência e pós-graduação"
+    texto: >-
+      Atuação em cursos livres, técnicos e tecnológicos, além da continuidade dos estudos em
+      especialização, mestrado e doutorado.

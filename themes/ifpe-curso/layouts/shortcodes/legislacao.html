@@ -1,0 +1,28 @@
+{{- with site.Data.legislacao.grupos }}
+<section class="data-section" aria-label="Fundamentação legal">
+  <div class="legal-groups">
+    {{- range . }}
+    <article class="legal-group">
+      <h2>{{ .titulo }}</h2>
+      <p class="legal-group__desc">{{ .descricao }}</p>
+      <ul class="legal-list">
+        {{- range .itens }}
+        <li{{ if .destaque }} class="is-highlight"{{ end }}>
+          {{- if .url }}
+          <a href="{{ .url }}" target="_blank" rel="noopener">
+            {{ .titulo }}
+            <span class="sr-only">(abre em nova aba)</span>
+            {{ partial "icon.html" "external" }}
+          </a>
+          {{- else }}
+          <span class="legal-list__title">{{ .titulo }}</span>
+          {{- end }}
+          <span class="legal-list__desc">{{ .descricao }}</span>
+        </li>
+        {{- end }}
+      </ul>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

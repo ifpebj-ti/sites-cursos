@@ -1,0 +1,523 @@
+# Matriz curricular — fonte única de dados do site.
+# Fonte: PPC aprovado pela Resolução CONSUP/IFPE nº 379/2026 (matriz 2027.1)
+# Edite este arquivo para atualizar a matriz interativa, a tabela de componentes
+# e os gráficos. Campos: code, name, semester, area, credits, ha, hr,
+# prereqs (códigos), slot (optativa genérica), ementa, equivalencia.
+
+meta:
+  semestres: 6
+  semestre_rotulo: Período
+  curso: Tecnologia em Análise e Desenvolvimento de Sistemas
+  resolucao: Resolução CONSUP/IFPE nº 379, de 18 de novembro de 2026
+  matriz: '2027.1'
+areas:
+- id: prog
+  nome: Programação e Desenvolvimento
+  curto: Programação
+  cor: '#0043ce'
+  fundo: '#edf5ff'
+  descricao: Lógica, paradigmas imperativo e orientado a objetos, estruturas de dados, web, mobile e projetos integradores.
+- id: eng
+  nome: Engenharia de Software
+  curto: Eng. Software
+  cor: '#6929c4'
+  fundo: '#f6f2ff'
+  descricao: Processos, requisitos, IHC, análise e projeto, testes (V&V), arquitetura e qualidade de software.
+- id: bd
+  nome: Banco de Dados
+  curto: Banco de Dados
+  cor: '#005d5d'
+  fundo: '#eefbfb'
+  descricao: Modelagem conceitual, lógica e física, normalização, SGBDs e linguagem SQL.
+- id: redes
+  nome: Redes e Infraestrutura
+  curto: Redes & Infra
+  cor: '#00539a'
+  fundo: '#edf5fa'
+  descricao: Introdução à computação, arquitetura de computadores, sistemas operacionais, redes, infraestrutura web, segurança e sistemas distribuídos.
+- id: ia
+  nome: Inteligência Artificial
+  curto: Intelig. Artificial
+  cor: '#9f1853'
+  fundo: '#fff0f7'
+  descricao: Inteligência computacional, aprendizado de máquina, redes neurais, IA generativa e ética algorítmica.
+- id: mat
+  nome: Matemática e Fundamentos
+  curto: Mat. & Fundamentos
+  cor: '#7a4100'
+  fundo: '#fcf4ea'
+  descricao: Base matemática, estatística e probabilidade, metodologia científica, comunicação e língua inglesa.
+- id: gestao
+  nome: Gestão e Projetos
+  curto: Gestão & Projetos
+  cor: '#0e6027'
+  fundo: '#defbe6'
+  descricao: Ética profissional, empreendedorismo e inovação, gerência de projetos de software e trabalho de conclusão de curso.
+courses:
+- code: LING_01
+  name: Língua Inglesa
+  semester: 1
+  area: mat
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  ementa: Estudo da língua inglesa no âmbito das competências de compreensão e expressão em nível iniciante. Aplicabilidade das estruturas de língua inglesa para leitura, escrita, escuta e fala, estudo lexical, práticas de conversação, identificação de gêneros textuais e estratégias de leitura.
+- code: ENPP_01
+  name: Ética, Normas e Postura Profissional
+  semester: 1
+  area: gestao
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  ementa: Fundamentos teóricos da ética e da moral; ética profissional e papel social do analista de desenvolvimento de software; códigos de ética em computação; propriedade intelectual e licenciamento; privacidade, segurança, acessibilidade, inclusão digital, ética em IA e responsabilidade socioambiental.
+- code: FPRG_01
+  name: Fundamentos de Programação
+  semester: 1
+  area: prog
+  credits: 4.5
+  ha: 90
+  hr: 67.5
+  prereqs: []
+  ementa: Lógica de programação, sequências lógicas, pseudocódigo, fluxograma e diagrama de Chapin. Variáveis, tipos de dados, expressões aritméticas, literais, lógicas e relacionais. Estruturas de dados simples (vetores, matrizes, registros) e controle de fluxo em linguagem visual ou de blocos.
+- code: FMAT_01
+  name: Fundamentos Matemáticos
+  semester: 1
+  area: mat
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  ementa: Revisão e aprofundamento de produtos notáveis, racionalização de denominadores, funções, trigonometria e análise combinatória aplicados à resolução de problemas como base para Matemática para Computação e Estatística.
+- code: INTC_01
+  name: Introdução à Computação
+  semester: 1
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  ementa: Histórico e desenvolvimento dos computadores, sistemas numéricos (binário, decimal e hexadecimal), arquitetura básica de hardware (CPU, memória, armazenamento, E/S, barramentos), sistemas operacionais, internet, computação em nuvem, tecnologias emergentes (IA, Big Data, IoT) e inclusão digital.
+- code: CEXP_01
+  name: Comunicação e Expressão
+  semester: 1
+  area: mat
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  ementa: Desenvolvimento da comunicação oral e escrita no contexto acadêmico e profissional em tecnologia da informação, produção e interpretação de gêneros técnicos e científicos.
+- code: MATC_02
+  name: Matemática para Computação
+  semester: 2
+  area: mat
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - FMAT_01
+  ementa: Fundamentos de matemática discreta e lógica matemática voltados à computação, relações, conjuntos, grafos e raciocínio formal aplicados à construção e análise de algoritmos e sistemas.
+- code: PIMP_02
+  name: Programação Imperativa
+  semester: 2
+  area: prog
+  credits: 4.5
+  ha: 90
+  hr: 67.5
+  prereqs:
+  - FPRG_01
+  ementa: Deduções lógicas na construção de programas; tipos primitivos, variáveis, operadores e expressões; entrada e saída; controle de fluxo de decisão e repetição; variáveis compostas e ordenação; manipulação de strings e arquivos; programação modular.
+- code: OEAC_02
+  name: Organização e Arquitetura de Computadores
+  semester: 2
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  ementa: Organização, funcionamento e desempenho de computadores; interdependência hardware e software; processadores, registradores, memórias, barramentos e E/S; arquiteturas RISC e CISC; introdução à linguagem de máquina; processadores multicore, computação paralela, nuvem e IoT.
+- code: PDSS_02
+  name: Processo de Desenvolvimento de Software
+  semester: 2
+  area: eng
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  ementa: Ciclo de vida do software; processo de desenvolvimento; modelos clássicos; métodos ágeis; melhoria de processos de software; fundamentos de DevOps e ferramentas de gestão de processos.
+- code: BDDS_02
+  name: Banco de Dados
+  semester: 2
+  area: bd
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - FMAT_01
+  - FPRG_01
+  ementa: Introdução a Banco de Dados e visão geral de SGBDs; Modelo Entidade-Relacionamento; Modelo Relacional; mapeamento ER-Relacional; ferramentas de modelagem de dados; normalização e linguagem SQL.
+- code: EMPI_02
+  name: Empreendedorismo e Inovação
+  semester: 2
+  area: gestao
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  ementa: Cultura empreendedora e inovação tecnológica na indústria de software; identificação de oportunidades, modelagem de negócios, propriedade intelectual e criação de empreendimentos em TDIC.
+- code: PROO_03
+  name: Programação Orientada a Objetos
+  semester: 3
+  area: prog
+  credits: 4.5
+  ha: 90
+  hr: 67.5
+  prereqs:
+  - PIMP_02
+  ementa: 'Paradigma orientado a objetos: classes, objetos, abstração, encapsulamento, herança, polimorfismo, interfaces, tratamento de exceções e boas práticas de implementação orientada a objetos.'
+- code: EEPA_03
+  name: Estatística e Probabilidade Aplicada
+  semester: 3
+  area: mat
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - FMAT_01
+  ementa: Análise, representação e sumarização descritiva de dados; teoria das probabilidades; variáveis aleatórias e distribuições discretas e contínuas; estimativa de parâmetros, testes de hipóteses, análise de variância e regressão linear simples.
+- code: ENGR_03
+  name: Engenharia de Requisitos
+  semester: 3
+  area: eng
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PDSS_02
+  - FPRG_01
+  ementa: Requisitos e processo de Engenharia de Requisitos de software; casos de uso; técnicas de elicitação; análise e modelagem conceitual de sistemas; especificação, verificação, validação, gerência e reutilização de requisitos com uso de ferramentas.
+- code: SISO_03
+  name: Sistemas Operacionais
+  semester: 3
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - OEAC_02
+  ementa: Conceitos básicos de sistemas operacionais; processos e threads; gerência de memória; programação com threads e paralelismo; plataformas de virtualização e sistemas comerciais abertos e proprietários.
+- code: IHCP_03
+  name: Interação Humano-Computador
+  semester: 3
+  area: eng
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - FPRG_01
+  ementa: Fundamentos de usabilidade, acessibilidade, experiência do usuário (UX/UI), design centrado no usuário, prototipação e avaliação de interfaces computacionais.
+- code: PBDD_03
+  name: Projeto de Banco de Dados
+  semester: 3
+  area: bd
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - BDDS_02
+  ementa: 'Etapas de um projeto de banco de dados: projeto conceitual, projeto lógico e projeto físico; acompanhamento, evolução e implementação prática com SQL.'
+- code: RCOM_04
+  name: Redes de Computadores
+  semester: 4
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - SISO_03
+  ementa: Arquitetura e protocolos de redes de computadores, camadas de comunicação, endereçamento, roteamento, serviços de rede e interconexão de sistemas.
+- code: ALGE_04
+  name: Algoritmos e Estruturas de Dados
+  semester: 4
+  area: prog
+  credits: 3.75
+  ha: 75
+  hr: 56.25
+  prereqs:
+  - PIMP_02
+  ementa: Análise de algoritmos e notação assintótica; Tipos Abstratos de Dados (TADs); estruturas lineares (listas, pilhas, filas) e avançadas (árvores, árvores balanceadas, grafos e tabelas hash); busca e ordenação; recursão e complexidade temporal e espacial.
+- code: VEVA_04
+  name: Verificação e Validação de Software
+  semester: 4
+  area: eng
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PROO_03
+  ementa: Conceitos básicos de verificação e validação; revisão, inspeção e auditorias de software; técnicas de leitura de artefatos; convenções de codificação; testes de software, projeto e documentação de testes, testes de sistemas críticos e automação.
+- code: AEPS_04
+  name: Análise e Projeto de Software
+  semester: 4
+  area: eng
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PROO_03
+  ementa: Conceitos fundamentais e modelos de projeto de software; introdução aos padrões de projeto; notações de projeto (UML); métodos, estratégias e ferramentas de análise e projeto de software.
+- code: PINT_04
+  name: Programação para Internet
+  semester: 4
+  area: prog
+  credits: 3.75
+  ha: 75
+  hr: 56.25
+  prereqs:
+  - PROO_03
+  ementa: Estruturação de páginas web com HTML, estilização com CSS, emprego de linguagens script na elaboração de aplicações web dinâmicas e persistência de dados em base de dados e arquivos texto.
+- code: GPSW_04
+  name: Gerência de Projetos de Software
+  semester: 4
+  area: gestao
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - ENGR_03
+  ementa: Planejamento e controle de processos de software; técnicas de estimativa; planos de desenvolvimento; acompanhamento, controle e riscos; melhoria de processos; documentação do plano de projeto integrado à qualidade, manutenção e versões.
+- code: ITII_05
+  name: Infraestrutura de TI para Sistemas na Internet
+  semester: 5
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - RCOM_04
+  ementa: Provisionamento, configuração e administração de infraestrutura de TI, servidores web, serviços em nuvem, implantação e suporte operacional a sistemas na internet.
+- code: SEGS_05
+  name: Segurança de Sistemas
+  semester: 5
+  area: redes
+  credits: 2.25
+  ha: 45
+  hr: 33.75
+  prereqs:
+  - PINT_04
+  ementa: Confidencialidade, integridade e disponibilidade; segurança no ciclo de desenvolvimento (SSDLC); vulnerabilidades em aplicações; controle de acesso e autenticação; criptografia aplicada (hashes, certificados, HTTPS); segurança em aplicações web e APIs; testes de segurança e LGPD.
+- code: ARQS_05
+  name: Arquitetura de Software
+  semester: 5
+  area: eng
+  credits: 2.25
+  ha: 45
+  hr: 33.75
+  prereqs:
+  - AEPS_04
+  ementa: Fundamentos de design e arquitetura de software; elementos arquiteturais, stakeholders e atributos de qualidade; requisitos, visões, estilos e decisões arquiteturais; rastreabilidade, padrões e documentação da arquitetura.
+- code: SPDS_05
+  name: Sistemas Paralelos e Distribuídos
+  semester: 5
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - RCOM_04
+  - PROO_03
+  ementa: Arquiteturas paralelas e modelos de memória compartilhada e distribuída; escalabilidade, concorrência e tolerância a falhas; comunicação entre processos (sockets, RPC, mensageria); microsserviços, containers, orquestração, serviços web e computação em nuvem.
+- code: ICOM_05
+  name: Inteligência Computacional
+  semester: 5
+  area: ia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - EEPA_03
+  - ALGE_04
+  ementa: Fundamentos da IA, representação do conhecimento, aprendizado de máquina (supervisionado, não supervisionado e por reforço), redes neurais (Perceptron, MLP, backpropagation, CNN), Bayes, clustering, algoritmos genéticos, inteligência de enxames, ensemble, introdução à IA generativa e ética em IA.
+- code: PROJ_05
+  name: Projeto Integrador I
+  semester: 5
+  area: prog
+  credits: 3.75
+  ha: 75
+  hr: 56.25
+  prereqs:
+  - AEPS_04
+  ementa: 'Integração interdisciplinar para construção de um projeto de software: planejamento, análise de requisitos, desenvolvimento web com banco de dados e serviços de rede, testes, integração e entrega contínua (CI/CD) e implantação em servidor público.'
+- code: MCIE_05
+  name: Metodologia Científica
+  semester: 5
+  area: mat
+  credits: 2.25
+  ha: 45
+  hr: 33.75
+  prereqs:
+  - EEPA_03
+  ementa: Fundamentos do método científico e tecnológico, elaboração de projetos de pesquisa e desenvolvimento, normas técnicas de redação científica e preparação para o Trabalho de Conclusão de Curso.
+- code: PDMO_06
+  name: Programação para Dispositivos Móveis
+  semester: 6
+  area: prog
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PINT_04
+  - AEPS_04
+  ementa: Desenvolvimento de aplicações móveis; arquiteturas e plataformas móveis; interface gráfica e UX/UI; persistência local e remota; consumo de APIs; sensores e recursos do dispositivo; publicação e distribuição de aplicativos.
+- code: QDSW_06
+  name: Qualidade de Software
+  semester: 6
+  area: eng
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - AEPS_04
+  ementa: Definição, custos, impactos e questões éticas da qualidade de software; qualidade de processo e de produto; medição, análise e modelagem de processos; melhoria contínua e modelos de referência (CMMI, MPS.BR).
+- code: PROJ_06
+  name: Projeto Integrador II
+  semester: 6
+  area: prog
+  credits: 4.5
+  ha: 90
+  hr: 67.5
+  prereqs:
+  - PROJ_05
+  ementa: Evolução do Projeto Integrador I com integração interdisciplinar avançada, boas práticas industriais de engenharia e desenvolvimento web/distribuído, automação de testes, CI/CD e implantação em ambiente acessível publicamente.
+- code: TDCC_06
+  name: Trabalho de Conclusão de Curso
+  semester: 6
+  area: gestao
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - MCIE_05
+  ementa: Projeto de síntese e integração dos conhecimentos do curso sob orientação docente, podendo resultar em monografia ou artigo científico defendido perante banca examinadora composta por três docentes.
+- code: OPT1_06
+  name: Optativa I
+  semester: 6
+  area: prog
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  ementa: Componente curricular de livre escolha do estudante (Quadro 9). Selecione uma optativa no catálogo abaixo para simular os pré-requisitos reais neste slot.
+- code: OPT2_06
+  name: Optativa II
+  semester: 6
+  area: ia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  slot: true
+  ementa: Segundo componente curricular de livre escolha do estudante (Quadro 9). Selecione uma optativa no catálogo abaixo para simular os pré-requisitos reais neste slot.
+electives:
+- code: LIBR_OP
+  name: Libras
+  area: mat
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs: []
+  ementa: Introdução à Língua Brasileira de Sinais (Libras), cultura surda, parâmetros linguísticos e comunicação inclusiva.
+- code: TAP1_OP
+  name: Tópicos Avançados em Programação I
+  area: prog
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PROO_03
+  - ALGE_04
+  ementa: Tópicos modernos e tendências aplicadas a paradigmas de programação, acesso a bases de dados, segurança de codificação e inovações no desenvolvimento.
+- code: TAP2_OP
+  name: Tópicos Avançados em Programação II
+  area: prog
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PROO_03
+  - ALGE_04
+  ementa: Aprofundamento em linguagens contemporâneas, frameworks modernos, paradigmas emergentes e práticas avançadas de engenharia de construção de software.
+- code: TABD_OP
+  name: Tópicos Avançados em Banco de Dados
+  area: bd
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - PBDD_03
+  ementa: Temas atuais e estado da arte em banco de dados, bancos NoSQL, otimização de consultas e arquiteturas modernas de dados.
+- code: TARC_OP
+  name: Tópicos Avançados em Redes de Computadores
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - SPDS_05
+  ementa: Embasamento teórico avançado de interconexão de redes, simulações práticas, protocolos de roteamento e algoritmos aplicados.
+- code: TAII_OP
+  name: Tópicos Avançados em Infraestrutura de TI para Sistemas na Internet
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - ITII_05
+  ementa: Arquitetura e serviços avançados em nuvem, escalabilidade, observabilidade, entrega contínua, orquestração de containers e Infraestrutura como Código (IaC).
+- code: TIHC_OP
+  name: Tópicos Avançados em IHC
+  area: eng
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - IHCP_03
+  ementa: Temas avançados em design de interação, acessibilidade digital, avaliação de experiência do usuário e interfaces contemporâneas.
+- code: TAIC_OP
+  name: Tópicos Avançados em Inteligência Computacional
+  area: ia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - ICOM_05
+  ementa: Modelos generativos (GANs, difusão, transformers), aprendizado profundo em séries temporais, few-shot, aprendizado federado, edge AI, explicabilidade e segurança adversarial.
+- code: ETCC_OP
+  name: 'Elaboração de TCC: texto, ABNT e formatação'
+  area: mat
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - MCIE_05
+  ementa: Estruturação textual acadêmica, normalização técnica ABNT, citações, referências e formatação de trabalhos científicos.
+- code: CFIS_OP
+  name: Computação Física
+  area: redes
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - SPDS_05
+  ementa: Integração entre sistemas computacionais e dispositivos físicos, sensores, atuadores, hardware livre e Internet das Coisas (IoT).
+- code: APMQ_OP
+  name: Aprendizagem de Máquina
+  area: ia
+  credits: 3
+  ha: 60
+  hr: 45
+  prereqs:
+  - ICOM_05
+  ementa: Fundamentos de aprendizado de máquina e algoritmos baseados em redes neurais e abordagens estatísticas para aprendizado supervisionado, não-supervisionado, auto-supervisionado e por reforço.

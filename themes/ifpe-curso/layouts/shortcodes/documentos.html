@@ -1,0 +1,25 @@
+{{- $documentos := site.Data.documentos.documentos -}}
+{{- with $documentos }}
+<section class="data-section" aria-label="Documentos do curso">
+  <div class="card-grid card-grid--2">
+    {{- range . }}
+    <article class="doc-card{{ if .destaque }} doc-card--featured{{ end }}">
+      <div class="doc-card__head">
+        <span class="doc-card__icon">{{ partial "icon.html" "file" }}</span>
+        <span class="tag">{{ .tipo | default "PDF" }}{{ with .tamanho }} · {{ . }}{{ end }}</span>
+      </div>
+      <h3>{{ .titulo }}</h3>
+      <p>{{ .descricao }}</p>
+      <p class="doc-card__ato"><span class="sr-only">Ato normativo: </span>{{ .ato }}</p>
+      {{- if .arquivo }}
+      <a class="btn btn--secondary btn--sm" href="{{ .arquivo | relURL }}" download>
+        {{ partial "icon.html" "download" }} Baixar documento
+      </a>
+      {{- else }}
+      <span class="btn btn--disabled btn--sm" aria-disabled="true">Em atualização</span>
+      {{- end }}
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

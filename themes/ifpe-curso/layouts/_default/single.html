@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+<div class="container page-layout{{ if .Params.toc }} page-layout--toc{{ end }}">
+  {{- if .Params.toc }}
+  <aside class="toc" aria-label="Nesta página">
+    <span class="eyebrow">Nesta página</span>
+    {{ .TableOfContents }}
+  </aside>
+  {{- end }}
+  <article class="page-body">
+    {{ .Content }}
+    <footer class="page-body__footer">
+      <p class="small">
+        {{- with site.Data.curso }}
+        Conteúdo baseado no Projeto Pedagógico do Curso aprovado pela {{ .curso.resolucao }}.
+        {{- else }}
+        Portal institucional dos cursos de Tecnologia do IFPE Campus Belo Jardim.
+        {{- end }}
+      </p>
+      <p class="small"><a href="{{ site.Home.RelPermalink }}">Voltar ao início</a></p>
+    </footer>
+  </article>
+</div>
+{{ end }}

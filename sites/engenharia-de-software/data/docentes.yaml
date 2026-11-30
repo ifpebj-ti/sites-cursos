@@ -1,0 +1,103 @@
+# Corpo docente. Campos opcionais podem ficar vazios.
+docentes:
+  - nome: "João Almeida e Silva"
+    titulacao: "Mestrado"
+    regime: "Dedicação Exclusiva"
+    tempo: 20
+    areas: "Sistemas Operacionais, IHC e Gestão"
+    coordenador: true
+  - nome: "Elton Bezerra Torres"
+    titulacao: "Mestrado"
+    regime: "Dedicação Exclusiva"
+    tempo: 15
+    areas: "Redes, Segurança, Infraestrutura e Metodologia"
+  - nome: "Fábio Denilson de Oliveira Feliciano"
+    titulacao: "Mestrado"
+    regime: "Dedicação Exclusiva"
+    tempo: 18
+    areas: "Algoritmos, Requisitos, Economia e Desenvolvimento Web"
+  - nome: "Francisco Ariaildo Cassimiro da Silva Lucena"
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 8
+    areas: "Inteligência Artificial, Física e Programação"
+  - nome: "Gilles Paiva Medeiros de Farias"
+    titulacao: "Mestrado"
+    regime: "Dedicação Exclusiva"
+    tempo: 16
+    areas: "Programação, Banco de Dados, Testes e IA"
+  - nome: "Guilherme José de Carvalho Cavalcanti"
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 7
+    areas: "POO, Análise, Arquitetura de Software e Padrões"
+  - nome: "Hitalo Oliveira da Silva"
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 9
+    areas: "Arquitetura de Computadores, Redes e Sistemas Distribuídos"
+  - nome: "Hudson Marques da Silva"
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 20
+    areas: "Língua Inglesa I e II e Redação Científica"
+  - nome: "Ivonildo Pereira Gomes Neto"
+    titulacao: "Mestrado"
+    regime: "40 horas"
+    tempo: 3
+    areas: "Processos de Software, Requisitos e Sistemas Digitais"
+  - nome: "João Samarone Alves de Lima"
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 20
+    areas: "Ética, Introdução à Engenharia de Software e Inovação"
+  - nome: "José Almir Freire de Moura Júnior"
+    titulacao: "Mestrado"
+    regime: "Dedicação Exclusiva"
+    tempo: 14
+    areas: "Banco de Dados e Projeto de Banco de Dados"
+  - nome: "Josival dos Santos Silva"
+    titulacao: "Doutorado"
+    regime: "40 horas"
+    tempo: 4
+    areas: "Arquitetura de Computadores e Sistemas Inteligentes"
+  - nome: "Josivaldo de França"
+    titulacao: "Especialização"
+    regime: "40 horas"
+    tempo: 12
+    areas: "Desenvolvimento Mobile, Redes, Processos e Validação"
+  - nome: "Karlucy Farias de Sousa"
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 18
+    areas: "Língua Inglesa"
+  - nome: "Rogério Leite Araújo"
+    titulacao: "Doutorado"
+    regime: "40 horas"
+    tempo: 7
+    areas: "IHC, Gerência de Projetos, Qualidade e Jogos"
+  - nome: "Mardson Alencar de Sá Magalhães"
+    titulacao: "Mestrado"
+    regime: "Dedicação Exclusiva"
+    tempo: 26
+    areas: "Geometria Analítica, Física e Cálculo Numérico"
+  - nome: "Maria Priscila da Silva Souza"
+    titulacao: "Mestrado"
+    regime: "Dedicação Exclusiva"
+    tempo: 12
+    areas: "Estatística Aplicada, Cálculo I, II e Matemática Discreta"
+  - nome: "Nielso Candido de Oliveira Junior"
+    titulacao: "Mestrado"
+    regime: "Dedicação Exclusiva"
+    tempo: 7
+    areas: "Processos, Requisitos, Economia e Qualidade"
+  - nome: "Sidmar Bezerra dos Prazeres"
+    titulacao: "Mestrado"
+    regime: "Dedicação Exclusiva"
+    tempo: 19
+    areas: "Matemática Discreta, Fundamentos e Cálculo"
+  - nome: "Tatiana Alves de Melo Valério"
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 32
+    areas: "Língua Inglesa e Metodologia Científica"

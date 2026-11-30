@@ -1,0 +1,15 @@
+{{- with site.Data.acessos.itens }}
+<section class="data-section" aria-label="Formas de ingresso">
+  <ol class="access-list">
+    {{- range $i, $item := . }}
+    <li class="access-list__item">
+      <span class="access-list__num" aria-hidden="true">{{ add $i 1 }}</span>
+      <div>
+        <h3>{{ $item.titulo }}</h3>
+        <p>{{ $item.texto }}</p>
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}

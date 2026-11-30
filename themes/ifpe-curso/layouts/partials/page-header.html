@@ -1,0 +1,25 @@
+<header class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Trilha de navegação">
+      <ol>
+        <li><a href="{{ site.Home.RelPermalink }}">Início</a></li>
+        {{- with .Parent }}
+          {{- if ne .RelPermalink site.Home.RelPermalink }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+          {{- end }}
+        {{- end }}
+        <li aria-current="page">{{ .Title }}</li>
+      </ol>
+    </nav>
+    {{- with .Params.kicker }}
+    <span class="eyebrow">{{ . }}</span>
+    {{- end }}
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="page-hero__lede">{{ . }}</p>
+    {{- end }}
+    {{- with .Params.subtitulo }}
+    <p class="page-hero__sub">{{ . }}</p>
+    {{- end }}
+  </div>
+</header>

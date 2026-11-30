@@ -1,0 +1,21 @@
+# Formas de ingresso no curso.
+itens:
+  - titulo: "Vestibular do IFPE"
+    texto: >-
+      Seleção pública aberta a candidatos concluintes do Ensino Médio, com provas organizadas pela
+      instituição e vagas definidas em edital próprio.
+  - titulo: "SiSU / ENEM"
+    texto: >-
+      Ocupação de vagas por meio da nota do Exame Nacional do Ensino Médio, no Sistema de Seleção
+      Unificada do Ministério da Educação.
+  - titulo: "Aproveitamento da nota do ENEM"
+    texto: >-
+      Processo seletivo regido por edital específico, utilizando notas de edições recentes do ENEM.
+  - titulo: "Ingresso extravestibular"
+    texto: >-
+      Transferência interna, transferência externa de outras instituições, reingresso e seleção de
+      portadores de diploma de curso superior.
+  - titulo: "Vagas remanescentes"
+    texto: >-
+      Chamadas públicas simplificadas para preenchimento de vagas ociosas, publicadas periodicamente
+      conforme a disponibilidade do curso.

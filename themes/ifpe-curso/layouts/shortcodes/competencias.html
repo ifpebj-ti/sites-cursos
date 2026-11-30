@@ -1,0 +1,16 @@
+{{- $perfil := site.Data.perfil -}}
+{{- with $perfil.competencias }}
+<section class="data-section" aria-label="Competências do egresso">
+  <div class="card-grid card-grid--2">
+    {{- range $i, $item := . }}
+    <article class="competency">
+      <span class="competency__num" aria-hidden="true">{{ add $i 1 }}</span>
+      <div>
+        <h3>{{ $item.titulo }}</h3>
+        <p>{{ $item.texto }}</p>
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

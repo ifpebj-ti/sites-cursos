@@ -1,0 +1,8 @@
+{{- $dest := .Destination -}}
+{{- $isExternal := or (hasPrefix $dest "http://") (hasPrefix $dest "https://") (hasPrefix $dest "mailto:") (hasPrefix $dest "tel:") -}}
+{{- $isAnchor := hasPrefix $dest "#" -}}
+{{- $href := $dest -}}
+{{- if not (or $isExternal $isAnchor) -}}
+  {{- $href = strings.TrimPrefix "/" $dest | relURL -}}
+{{- end -}}
+<a href="{{ $href }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isExternal }} rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>

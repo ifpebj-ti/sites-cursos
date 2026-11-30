@@ -1,0 +1,32 @@
+baseURL = "https://ifpebj-ti.github.io/sites-cursos/engenharia-de-software/"
+title = "Engenharia de Software · IFPE Campus Belo Jardim"
+languageCode = "pt-BR"
+defaultContentLanguage = "pt-br"
+themesDir = "../../themes"
+theme = "ifpe-curso"
+enableRobotsTXT = true
+timeZone = "America/Recife"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  descricao = "Portal do Curso de Bacharelado em Engenharia de Software do IFPE Campus Belo Jardim."
+  repo = "https://github.com/ifpebj-ti/sites-cursos"
+  og_image = "img/og-eng.png"
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = false
+  [markup.goldmark.parser]
+    autoHeadingID = true
+    autoHeadingIDType = "github"
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+[outputs]
+  home = ["HTML"]
+
+[languages]
+  [languages.pt-br]
+    languageName = "Português (Brasil)"
+    weight = 1

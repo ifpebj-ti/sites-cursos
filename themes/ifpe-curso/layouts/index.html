@@ -1,0 +1,155 @@
+{{ define "main" }}
+{{- $curso := site.Data.curso -}}
+{{- $c := $curso.curso -}}
+<section class="hero">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <span class="eyebrow">{{ $c.nivel }} · {{ $c.modalidade }} · Turno {{ $c.turno }}</span>
+      <h1>{{ $c.nome_curto }}</h1>
+      <p class="hero__lede">{{ site.Params.descricao }}</p>
+      <ul class="badge-row" aria-label="Resumo do curso">
+        <li class="badge badge--strong">{{ $c.sigla }}</li>
+        <li class="badge">{{ $c.resolucao_curta }}</li>
+        <li class="badge">Matriz {{ $c.matriz }}</li>
+        <li class="badge">{{ $c.vagas }}</li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="{{ "matriz/" | relURL }}">
+          Explorar a matriz curricular
+          {{ partial "icon.html" "arrow-right" }}
+        </a>
+        <a class="btn btn--secondary" href="{{ "documentos/" | relURL }}">Documentos do curso</a>
+      </div>
+    </div>
+
+    <aside class="hero__panel" aria-label="Ficha rápida do curso">
+      <span class="eyebrow">Ficha rápida</span>
+      <dl class="facts">
+        <div>
+          <dt>Ingresso</dt>
+          <dd>{{ $c.vagas }} · {{ $c.vagas_detalhe }}</dd>
+        </div>
+        <div>
+          <dt>Carga horária</dt>
+          <dd>{{ $c.carga_hr }} h/r · {{ $c.carga_ha }} h/a</dd>
+        </div>
+        <div>
+          <dt>Duração</dt>
+          <dd>{{ $c.duracao }} (mín. {{ $c.duracao_min }} · máx. {{ $c.duracao_max }})</dd>
+        </div>
+        <div>
+          <dt>Titulação</dt>
+          <dd>{{ $c.grau }} em {{ $c.nome_curto }}</dd>
+        </div>
+      </dl>
+      <a class="arrow-link" href="{{ "informacoes-basicas/" | relURL }}">
+        Ver todas as informações básicas
+        {{ partial "icon.html" "arrow-right" }}
+      </a>
+    </aside>
+  </div>
+</section>
+
+{{ partial "kpis.html" . }}
+
+<section class="section">
+  <div class="container home-intro">
+    <div class="home-intro__text page-body">
+      {{ .Content }}
+    </div>
+    <aside class="home-intro__aside">
+      <div class="callout callout--info">
+        <span class="callout__label">Ato de aprovação</span>
+        <p><strong>{{ $c.resolucao_curta }}</strong></p>
+        <p class="small">Processo administrativo {{ $c.processo }} · Matriz {{ $c.matriz }}</p>
+      </div>
+      <div class="callout">
+        <span class="callout__label">Coordenação</span>
+        <p><strong>{{ $c.coordenacao.nome }}</strong></p>
+        <p class="small">{{ $c.coordenacao.sala }}</p>
+        <p class="small"><a href="mailto:{{ $c.coordenacao.email }}">{{ $c.coordenacao.email }}</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-destaques">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Por que estudar aqui</span>
+        <h2 id="titulo-destaques">Destaques da <strong>formação</strong></h2>
+      </div>
+      <a class="arrow-link" href="{{ "sobre/" | relURL }}">Conhecer o curso {{ partial "icon.html" "arrow-right" }}</a>
+    </div>
+    <div class="card-grid card-grid--4">
+      {{- range $curso.destaques }}
+      <article class="feature-card">
+        <span class="feature-card__icon">{{ partial "icon.html" .icone }}</span>
+        <h3>{{ .titulo }}</h3>
+        <p>{{ .texto }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="titulo-atalhos">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Navegação rápida</span>
+        <h2 id="titulo-atalhos">Encontre o que você <strong>precisa</strong></h2>
+      </div>
+    </div>
+    <div class="quick-grid">
+      {{- range after 1 $curso.nav }}
+      <a class="quick-card" href="{{ .url | relURL }}">
+        <span class="quick-card__icon">{{ partial "icon.html" .icone }}</span>
+        <span class="quick-card__body">
+          <strong>{{ .label }}</strong>
+          <span>{{ .descricao }}</span>
+        </span>
+        {{ partial "icon.html" "arrow-right" }}
+      </a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" aria-labelledby="titulo-ingresso">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Como ingressar</span>
+        <h2 id="titulo-ingresso">Formas de acesso ao <strong>curso</strong></h2>
+      </div>
+      <a class="arrow-link" href="{{ "informacoes-basicas/" | relURL }}">Todas as formas {{ partial "icon.html" "arrow-right" }}</a>
+    </div>
+    <div class="card-grid card-grid--3">
+      {{- range first 3 site.Data.acessos.itens }}
+      <article class="access-card">
+        <h3>{{ .titulo }}</h3>
+        <p>{{ .texto }}</p>
+      </article>
+      {{- end }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="cta-band">
+      <div>
+        <span class="eyebrow">Transparência</span>
+        <h2>Documentos, editais e acompanhamento acadêmico</h2>
+        <p>Consulte o Projeto Pedagógico, os regulamentos e as publicações oficiais do curso e do campus.</p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--primary" href="{{ "documentos/" | relURL }}">Documentos do curso</a>
+        <a class="btn btn--secondary" href="{{ "editais/" | relURL }}">Editais e seleções</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

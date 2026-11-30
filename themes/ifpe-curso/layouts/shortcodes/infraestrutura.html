@@ -1,0 +1,22 @@
+{{- with site.Data.infraestrutura.grupos }}
+<section class="data-section" aria-label="Infraestrutura e laboratórios">
+  <div class="infra-groups">
+    {{- range . }}
+    <section class="infra-group" aria-labelledby="infra-{{ .titulo | anchorize }}">
+      <div class="infra-group__head">
+        <span class="infra-group__icon">{{ partial "icon.html" .icone }}</span>
+        <h2 id="infra-{{ .titulo | anchorize }}">{{ .titulo }}</h2>
+      </div>
+      <div class="card-grid card-grid--2">
+        {{- range .itens }}
+        <article class="info-card info-card--compact">
+          <h3>{{ .nome }}</h3>
+          <p>{{ .detalhe }}</p>
+        </article>
+        {{- end }}
+      </div>
+    </section>
+    {{- end }}
+  </div>
+</section>
+{{- end }}

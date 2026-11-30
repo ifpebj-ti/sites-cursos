@@ -1,0 +1,123 @@
+# Dados institucionais do curso — edite aqui textos, indicadores e links.
+site:
+  titulo: "Engenharia de Software · IFPE Campus Belo Jardim"
+  descricao: >-
+    Portal do Bacharelado em Engenharia de Software do IFPE Campus Belo Jardim: matriz curricular
+    interativa, perfil do egresso, informações básicas, documentos, gestão, infraestrutura e editais.
+  atualizado_em: "2026-11-30"
+  repo: "https://github.com/ifpebj-ti/sites-cursos"
+
+curso:
+  nome: "Curso de Bacharelado em Engenharia de Software"
+  nome_curto: "Engenharia de Software"
+  sigla: "BES"
+  nivel: "Graduação – Bacharelado"
+  grau: "Bacharel"
+  eixo: "Informação e Comunicação"
+  modalidade: "Presencial"
+  turno: "Diurno"
+  carga_hr: "3.205"
+  carga_ha: "4.268"
+  duracao: "8 semestres"
+  duracao_min: "4 anos"
+  duracao_max: "8 anos"
+  vagas: "60 vagas anuais"
+  vagas_detalhe: "duas entradas semestrais de 30 vagas"
+  resolucao: "Resolução CONSUP/IFPE nº 368, de 8 de outubro de 2026"
+  resolucao_curta: "CONSUP/IFPE nº 368/2026"
+  processo: "23297.018947/2024-72"
+  matriz: "2026.1"
+  componentes: "51"
+  componentes_detalhe: "42 obrigatórios + 9 optativos"
+  conceito_mec: "4"
+  coordenacao:
+    nome: "Prof. Me. João Almeida e Silva"
+    email: "coord.engenharia@belojardim.ifpe.edu.br"
+    telefone: "(81) 3726-8700"
+    sala: "Bloco A — Sala da Coordenação do Bloco de Engenharia de Software / ADS"
+  endereco: "Av. Sebastião Rodrigues da Costa, s/n — Bairro São Pedro, Belo Jardim – PE"
+
+campus:
+  nome: "IFPE Campus Belo Jardim"
+  endereco: "Av. Sebastião Rodrigues da Costa, s/n — Bairro São Pedro, Belo Jardim – PE"
+  telefone: "(81) 3726-8700"
+  cursos_url: "https://portal.ifpe.edu.br/belojardim/cursos/"
+  editais_url: "https://portal.ifpe.edu.br/belojardim/editais/"
+
+kpis:
+  - rotulo: "Carga horária total"
+    valor: "3.205 h/r"
+    detalhe: "4.268 horas-aula · 2.685 h/r em componentes"
+  - rotulo: "Duração do curso"
+    valor: "8 semestres"
+    detalhe: "Mínimo de 4 anos · máximo de 8 anos"
+  - rotulo: "Oferta de vagas"
+    valor: "60 vagas"
+    detalhe: "Duas entradas semestrais de 30 vagas · turno diurno"
+  - rotulo: "Avaliação externa"
+    valor: "Conceito 4"
+    detalhe: "Curso reconhecido pelo MEC"
+
+destaques:
+  - icone: "shield"
+    titulo: "Ênfase em qualidade de software"
+    texto: >-
+      Formação orientada por processos, verificação e validação, arquitetura e melhoria contínua,
+      com referências em CMMI, MPS.BR, ISO/IEC 12207 e nos corpos de conhecimento SWEBOK e PMBOK.
+  - icone: "sparkles"
+    titulo: "Inteligência artificial aplicada"
+    texto: >-
+      Inteligência Artificial e Computacional no 7º período, com optativas de Aprendizagem de
+      Máquina e Tópicos Avançados em Computação Inteligente.
+  - icone: "cpu"
+    titulo: "Infraestrutura dedicada"
+    texto: >-
+      Bloco de Engenharia de Software com 2.321,07 m², sete laboratórios, laboratório maker e
+      salas equipadas, além do Centro Tecnológico do campus.
+  - icone: "handshake"
+    titulo: "Parcerias e inovação"
+    texto: >-
+      Projetos com o setor produtivo regional, como Moura Tech e CITech-BJ, além de credenciamento
+      CATI/MCTI para pesquisa e desenvolvimento em TICs.
+
+nav:
+  - label: "Início"
+    url: ""
+    icone: "home"
+    descricao: "Visão geral do curso, indicadores e caminhos rápidos pelo portal."
+  - label: "O curso"
+    url: "sobre/"
+    icone: "compass"
+    descricao: "Objetivos, concepção curricular e histórico do bacharelado."
+  - label: "Matriz curricular"
+    url: "matriz/"
+    icone: "grid"
+    descricao: "Matriz interativa: componentes, pré-requisitos, áreas e optativas."
+  - label: "Perfil profissional"
+    url: "perfil/"
+    icone: "user"
+    descricao: "O que o egresso sabe fazer e onde pode atuar."
+  - label: "Informações básicas"
+    url: "informacoes-basicas/"
+    icone: "info"
+    descricao: "Titulação, carga horária, vagas, prazos e formas de ingresso."
+  - label: "Docentes"
+    url: "docentes/"
+    icone: "users"
+    descricao: "Corpo docente, titulações, regimes de trabalho e áreas de atuação."
+  - label: "Documentos"
+    url: "documentos/"
+    icone: "file"
+    descricao: "PPC, regulamentos de TCC, extensão, atividades complementares e OAI."
+  - label: "Legislação"
+    url: "aspectos-legais/"
+    icone: "scale"
+    descricao: "Leis, diretrizes nacionais e resoluções internas do IFPE."
+  - label: "Gestão e estrutura"
+    url: "gestao-e-estrutura/"
+    icone: "building"
+    descricao: "Coordenação, NDE, colegiado, laboratórios, biblioteca e acessibilidade."
+  - label: "Editais"
+    url: "editais/"
+    icone: "calendar"
+    descricao: "Ingresso, monitoria, pesquisa, extensão e assistência estudantil."

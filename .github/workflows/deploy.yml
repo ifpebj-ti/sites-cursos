@@ -1,0 +1,83 @@
+name: Deploy (GitHub Pages)
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Instalar Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.154.5"
+          extended: true
+
+      - name: Construir os três sites
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          set -euo pipefail
+          BASE="${BASE_URL%/}"
+          rm -rf dist
+          mkdir -p dist
+
+          hugo --source sites/portal \
+            --destination "$PWD/dist" \
+            --baseURL "$BASE/" \
+            --gc --minify
+
+          hugo --source sites/ads \
+            --destination "$PWD/dist/ads" \
+            --baseURL "$BASE/ads/" \
+            --gc --minify
+
+          hugo --source sites/engenharia-de-software \
+            --destination "$PWD/dist/engenharia-de-software" \
+            --baseURL "$BASE/engenharia-de-software/" \
+            --gc --minify
+
+          touch dist/.nojekyll
+
+      - name: Verificar artefato
+        run: |
+          test -f dist/index.html
+          test -f dist/ads/index.html
+          test -f dist/engenharia-de-software/index.html
+          test -f dist/.nojekyll
+
+      - name: Enviar artefato do Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

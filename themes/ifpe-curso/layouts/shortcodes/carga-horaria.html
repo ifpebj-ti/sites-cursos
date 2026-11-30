@@ -1,0 +1,42 @@
+{{- $carga := site.Data.carga_horaria -}}
+{{- with $carga }}
+<section class="data-section" aria-label="Distribuição da carga horária">
+  <div class="table-wrap">
+    <table class="data-table">
+      <caption class="sr-only">Distribuição da carga horária do curso</caption>
+      <thead>
+        <tr>
+          <th scope="col">Núcleo / componente</th>
+          <th scope="col" class="num">Quantidade</th>
+          <th scope="col" class="num">h/a</th>
+          <th scope="col" class="num">h/r</th>
+          <th scope="col" class="num">%</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{- range .linhas }}
+        <tr>
+          <th scope="row">{{ .nucleo }}</th>
+          <td class="num">{{ .quantidade }}</td>
+          <td class="num">{{ .ha }}</td>
+          <td class="num">{{ .hr }}</td>
+          <td class="num">{{ .percentual }}</td>
+        </tr>
+        {{- end }}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row">{{ .total.nucleo }}</th>
+          <td class="num">{{ .total.quantidade }}</td>
+          <td class="num">{{ .total.ha }}</td>
+          <td class="num">{{ .total.hr }}</td>
+          <td class="num">{{ .total.percentual }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+  {{- with .nota }}
+  <p class="data-note">{{ . }}</p>
+  {{- end }}
+</section>
+{{- end }}

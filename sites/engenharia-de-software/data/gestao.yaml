@@ -1,0 +1,53 @@
+# Estrutura de gestão acadêmica do curso.
+coordenacao:
+  nome: "Prof. Me. João Almeida e Silva"
+  titulacao: "Mestrado"
+  email: "coord.engenharia@belojardim.ifpe.edu.br"
+  email_alternativo: "joao.almeida@belojardim.ifpe.edu.br"
+  telefone: "(81) 3726-8700"
+  sala: "Bloco A — Sala da Coordenação do Bloco de Engenharia de Software / ADS"
+  carga_horaria: "20 horas semanais dedicadas à gestão do curso."
+  atribuicoes:
+    - "Condução das atividades de ensino e acompanhamento pedagógico do bacharelado."
+    - "Atendimento a discentes e docentes, com horários divulgados no início de cada semestre."
+    - "Planejamento acadêmico, matrículas, integralização curricular e articulação institucional."
+
+nde:
+  portaria: "Portaria CBLJ/IFPE nº 30/2026"
+  membros:
+    - "Elton Bezerra Torres"
+    - "Fábio Denilson de Oliveira Feliciano"
+    - "Gilles Paiva Medeiros de Farias"
+    - "Guilherme José de Carvalho Cavalcanti"
+    - "Hitalo Oliveira da Silva"
+    - "Ivonildo Pereira Gomes Neto"
+    - "João Almeida e Silva"
+    - "João Samarone Alves de Lima"
+    - "José Almir Freire de Moura Júnior"
+    - "Josivaldo de França"
+    - "Josival dos Santos Silva"
+    - "Nielso Candido de Oliveira Junior"
+    - "Rogério Leite Araújo"
+  atribuicoes: >-
+    Órgão consultivo e propositivo responsável pela concepção, acompanhamento, avaliação e
+    atualização contínua do Projeto Pedagógico do Curso, em conformidade com a Resolução
+    CONSUP/IFPE nº 17/2015 e a Resolução CONAES nº 1/2010.
+
+colegiado:
+  portaria: "Portaria CBLJ/IFPE nº 33, de 10 de fevereiro de 2026"
+  presidente: "Prof. Me. João Almeida e Silva"
+  secretario: "Francisca Márcia Lima Bandeira (Técnica em Assuntos Educacionais)"
+  composicao:
+    - "Coordenador(a) do curso (presidente)"
+    - "Representante da equipe técnico-administrativa (secretária)"
+    - "Pedagogo(a) responsável pelo curso"
+    - "Todo o corpo docente do curso"
+    - "Representante do corpo discente"
+  atribuicoes: >-
+    Instância deliberativa sobre matérias acadêmicas, recursos e desenvolvimento didático, com
+    reuniões ordinárias duas vezes por semestre e reuniões extraordinárias quando convocadas.
+
+contato:
+  email: "coord.engenharia@belojardim.ifpe.edu.br"
+  telefone: "(81) 3726-8700"
+  horario: "Atendimento presencial e remoto em horários divulgados pela coordenação."

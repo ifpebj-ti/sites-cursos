@@ -3,39 +3,76 @@
 <section class="data-section" aria-label="Corpo docente">
   <p class="data-note">
     {{ len . }} docentes, com titulação e regime de trabalho informados no Projeto Pedagógico.
-    A indicação de coordenação é atualizada conforme a portaria vigente.
+    A indicação de coordenação é atualizada conforme a portaria vigente. Os perfis acadêmicos
+    (ORCID e Lattes) são exibidos quando cadastrados.
   </p>
-  <div class="table-wrap">
-    <table class="data-table">
-      <caption class="sr-only">Corpo docente do curso</caption>
-      <thead>
-        <tr>
-          <th scope="col">Docente</th>
-          <th scope="col">Titulação</th>
-          <th scope="col">Regime</th>
-          <th scope="col" class="num">Docência</th>
-          <th scope="col">Áreas de atuação</th>
-        </tr>
-      </thead>
-      <tbody>
-        {{- range . }}
-        <tr>
-          <td>
-            <span class="faculty-name">{{ .nome }}</span>
+
+  <ul class="faculty-grid">
+    {{- range . }}
+    {{- $nome := .nome -}}
+    {{- $partes := split $nome " " -}}
+    {{- $primeiro := index $partes 0 -}}
+    {{- $ultimo := index $partes (sub (len $partes) 1) -}}
+    {{- if in (slice "Júnior" "Junior" "Neto" "Filho" "Sobrinho") $ultimo -}}
+      {{- $ultimo = index $partes (sub (len $partes) 2) -}}
+    {{- end -}}
+    {{- $inicialA := upper (replaceRE "^(.{1}).*$" "$1" $primeiro) -}}
+    {{- $inicialB := upper (replaceRE "^(.{1}).*$" "$1" $ultimo) -}}
+    {{- $iniciais := printf "%s%s" $inicialA $inicialB -}}
+    {{- $foto := .foto -}}
+    {{- $orcid := "" -}}{{ with .orcid }}{{ $orcid = printf "%v" . }}{{ end -}}
+    {{- $lattes := "" -}}{{ with .lattes }}{{ $lattes = printf "%v" . }}{{ end -}}
+    <li>
+      <article class="faculty-card">
+        <div class="faculty-card__media">
+          <span class="faculty-card__initials" aria-hidden="true">{{ $iniciais }}</span>
+          {{- with $foto }}
+            {{- $src := . }}
+            {{- if not (hasPrefix . "http") }}{{ $src = . | relURL }}{{ end }}
+            <img class="faculty-card__photo" src="{{ $src }}" alt="Foto de {{ $nome }}" width="224" height="224" loading="lazy" decoding="async">
+          {{- end }}
+        </div>
+
+        <div class="faculty-card__body">
+          <h3 class="faculty-card__name">
+            {{ $nome }}
             {{- if .coordenador }} <span class="tag tag--accent">Coordenação</span>{{ end }}
-          </td>
-          <td>{{ .titulacao }}</td>
-          <td>{{ .regime }}</td>
-          <td class="num">
-            {{- with .tempo }}{{ . }} anos{{ else }}—{{ end }}
-          </td>
-          <td>
-            {{- with .areas }}{{ . }}{{ else }}—{{ end }}
-          </td>
-        </tr>
-        {{- end }}
-      </tbody>
-    </table>
-  </div>
+          </h3>
+          <p class="faculty-card__meta">
+            {{ .titulacao }} ·
+            {{- if eq .regime "Dedicação Exclusiva" }} <abbr title="Dedicação Exclusiva">DE</abbr>{{ else }} {{ .regime }}{{ end }}
+            {{- with .tempo }} · {{ . }} anos{{ end }}
+          </p>
+          {{- with .areas }}
+          <p class="faculty-card__areas">{{ . }}</p>
+          {{- end }}
+
+          {{- if or $orcid $lattes }}
+          <div class="faculty-card__links">
+            {{- with $orcid }}
+              {{- $url := . }}
+              {{- if hasPrefix . "http" }}{{ else if hasPrefix . "orcid.org" }}{{ $url = printf "https://%s" . }}{{ else }}{{ $url = printf "https://orcid.org/%s" . }}{{ end }}
+              <a class="faculty-link faculty-link--orcid" href="{{ $url }}" target="_blank" rel="noopener me" title="ORCID de {{ $nome }}">
+                <span class="faculty-link__mark" aria-hidden="true">iD</span>
+                ORCID
+                <span class="sr-only">(abre em nova aba)</span>
+              </a>
+            {{- end }}
+            {{- with $lattes }}
+              {{- $url := . }}
+              {{- if hasPrefix . "http" }}{{ else if hasPrefix . "lattes.cnpq.br" }}{{ $url = printf "https://%s" . }}{{ else }}{{ $url = printf "http://lattes.cnpq.br/%s" . }}{{ end }}
+              <a class="faculty-link faculty-link--lattes" href="{{ $url }}" target="_blank" rel="noopener" title="Currículo Lattes de {{ $nome }}">
+                <span class="faculty-link__mark" aria-hidden="true">CV</span>
+                Lattes
+                <span class="sr-only">(abre em nova aba)</span>
+              </a>
+            {{- end }}
+          </div>
+          {{- end }}
+        </div>
+      </article>
+    </li>
+    {{- end }}
+  </ul>
 </section>
 {{- end }}

@@ -20,4 +20,12 @@
     openHashDetails();
   }
   window.addEventListener("hashchange", openHashDetails);
+
+  /* Se a foto de um docente não carregar, remove a imagem e revela as iniciais. */
+  document.addEventListener("error", function (event) {
+    var target = event.target;
+    if (target && target.classList && target.classList.contains("faculty-card__photo")) {
+      target.remove();
+    }
+  }, true);
 })();

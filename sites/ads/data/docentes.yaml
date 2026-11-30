@@ -2,6 +2,9 @@
 # titulacao: Doutorado | Mestrado | Especialização
 # regime: Dedicação Exclusiva (DE) | 40 horas
 # tempo: anos de docência (ou vazio)
+# orcid: ID (0000-...) ou URL do ORCID (opcional)
+# lattes: ID ou URL do Currículo Lattes (opcional)
+# foto: caminho no static/, ex.: img/docentes/nome.jpg (opcional)
 docentes:
   - nome: "Elton Bezerra Torres"
     titulacao: "Mestrado"
@@ -19,15 +22,15 @@ docentes:
     tempo: 7
     areas: "Metodologia Científica e Pesquisa Aplicada"
   - nome: "Gleydson Alves de Brito"
-    titulacao: "Doutorado"
+    titulacao: "Mestrado"
     regime: "Dedicação Exclusiva"
-    tempo: null
-    areas: ""
+    tempo: 14
+    areas: "Desenvolvimento Web, Desenvolvimento Backend, Introdução à Programação, React Framework, IHC, Machine Learning e Engenharia de Software"
   - nome: "Guilherme José de Carvalho Cavalcanti"
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
     tempo: 7
-    areas: "Programação Orientada a Objetos e Arquitetura de Software"
+    areas: "Desenvolvimento colaborativo de software"
   - nome: "Hitalo Oliveira da Silva"
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
@@ -42,13 +45,13 @@ docentes:
   - nome: "Ivonildo Pereira Gomes Neto"
     titulacao: "Mestrado"
     regime: "40 horas"
-    tempo: 3
-    areas: "Engenharia de Requisitos e Processos de Software"
+    tempo: 4
+    areas: "Engenharia de Software, Engenharia de Requisitos, Programação e Processo de Software"
   - nome: "João Samarone Alves de Lima"
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
-    tempo: 20
-    areas: "Ética Profissional, Inovação e Programação"
+    tempo: 22
+    areas: "Ética Profissional, Inovação, Programação e Banco de Dados"
   - nome: "José Almir Freire de Moura Júnior"
     titulacao: "Mestrado"
     regime: "Dedicação Exclusiva"
@@ -63,12 +66,12 @@ docentes:
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
     tempo: 5
-    areas: "Inteligência Artificial, Banco de Dados, Testes e Engenharia de Requisitos"
+    areas: "Inteligência Artificial, Banco de Dados, Testes de Software e Engenharia de Requisitos"
   - nome: "Lucas Sampaio Leite"
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
-    tempo: null
-    areas: ""
+    tempo: 8
+    areas: "Desenvolvimento de Software, Estruturas de Dados, Programação para Dispositivos Móveis e Computação Aplicada"
   - nome: "Luiz Felipe de Sousa"
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
@@ -92,8 +95,8 @@ docentes:
   - nome: "Rogério Leite Araújo"
     titulacao: "Doutorado"
     regime: "40 horas"
-    tempo: 7
-    areas: "Gerência de Projetos, IHC e Qualidade de Software"
+    tempo: 10
+    areas: "Jogos, IHC, Gestão de Projetos, Empreendedorismo e Inovação"
   - nome: "Sidmar Bezerra dos Prazeres"
     titulacao: "Mestrado"
     regime: "Dedicação Exclusiva"

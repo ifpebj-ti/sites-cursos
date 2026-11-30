@@ -80,7 +80,7 @@ sites/ads/
 │   └── gestao.yaml
 └── static/
     ├── documentos/                  # PDFs disponíveis para download
-    └── img/                         # imagem Open Graph
+    └── img/                         # Open Graph, logo e fotos em img/docentes/
 ```
 
 ## Pré-visualização local
@@ -180,7 +180,7 @@ Depois de editar, rode `./scripts/check.sh` e confira a matriz no navegador.
 | Arquivo | Conteúdo |
 | :--- | :--- |
 | `data/curso.yaml` | Nome do curso, titulação, modalidade, turno, carga horária, vagas, resolução, processo, coordenador, KPIs, destaques e itens da navegação. |
-| `data/docentes.yaml` | Nome, titulação, regime, tempo de docência e áreas de atuação. Use `coordenador: true` para destacar a coordenação. |
+| `data/docentes.yaml` | Nome, titulação, regime, tempo de docência, áreas de atuação e, opcionalmente, ORCID, Lattes e foto. Use `coordenador: true` para destacar a coordenação. Dados revisados em 30/11/2026 com base nas informações enviadas pela coordenação. |
 | `data/documentos.yaml` | Título, descrição, ato normativo e `arquivo` (caminho dentro de `static/`, ex.: `documentos/arquivo.pdf`). Sem `arquivo`, o cartão aparece como “Em atualização”. |
 | `data/legislacao.yaml` | Grupos de normas e links externos. |
 | `data/infraestrutura.yaml` | Salas, laboratórios, biblioteca e acessibilidade. |
@@ -188,6 +188,29 @@ Depois de editar, rode `./scripts/check.sh` e confira a matriz no navegador.
 | `data/carga_horaria.yaml` | Quadro de integralização exibido nas informações básicas e na matriz. |
 | `data/acessos.yaml` | Formas de ingresso. |
 | `data/gestao.yaml` | Coordenação, NDE, colegiado e contato. |
+
+### Fotos e links acadêmicos dos docentes
+
+O cadastro de cada docente aceita três campos opcionais:
+
+```yaml
+  - nome: "Guilherme José de Carvalho Cavalcanti"
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 7
+    areas: "Desenvolvimento colaborativo de software"
+    orcid: "0000-0002-1825-0097"                    # ID ou URL completa
+    lattes: "http://lattes.cnpq.br/1234567890123456" # ID ou URL completa
+    foto: "img/docentes/guilherme-cavalcanti.jpg"    # caminho dentro de static/
+```
+
+- **`orcid`**: aceita o iD (`0000-...`) ou a URL completa. O template monta `https://orcid.org/...` quando necessário.
+- **`lattes`**: aceita o identificador numérico ou a URL completa. O template monta `http://lattes.cnpq.br/...` quando necessário.
+- **`foto`**: caminho relativo à pasta `static/` do site. Exemplo: `img/docentes/nome.jpg`. Use imagem quadrada (recomendado 400×400 px), em JPG, PNG ou WebP, com nome de arquivo sem espaços. Sem foto, o cartão mostra as iniciais do docente.
+- Os links de ORCID e Lattes abrem em nova aba e só aparecem quando o campo correspondente está preenchido.
+- Se a foto não carregar, o `portal.js` remove a imagem e revela as iniciais como fallback.
+- Para um docente que atua nos dois cursos, copie a foto para `sites/ads/static/img/docentes/` e `sites/engenharia-de-software/static/img/docentes/` (ou use `themes/ifpe-curso/static/img/docentes/` para uma única cópia compartilhada).
+- Fotos de pessoas devem ser publicadas com autorização e em conformidade com a LGPD.
 
 As páginas narrativas ficam em `sites/<curso>/content/*.md`. Elas usam shortcodes para inserir os blocos de dados:
 

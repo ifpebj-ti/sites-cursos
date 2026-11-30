@@ -16,11 +16,11 @@ docentes:
     regime: "Dedicação Exclusiva"
     tempo: 18
     areas: "Algoritmos, Requisitos, Economia e Desenvolvimento Web"
-  - nome: "Francisco Ariaildo Cassimiro da Silva Lucena"
+  - nome: "Francisco Ariaildo da Costa Sá Lucena"
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
-    tempo: 8
-    areas: "Inteligência Artificial, Física e Programação"
+    tempo: 9
+    areas: "Matemática Aplicada"
   - nome: "Gilles Paiva Medeiros de Farias"
     titulacao: "Mestrado"
     regime: "Dedicação Exclusiva"
@@ -30,7 +30,7 @@ docentes:
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
     tempo: 7
-    areas: "POO, Análise, Arquitetura de Software e Padrões"
+    areas: "Desenvolvimento colaborativo de software"
   - nome: "Hitalo Oliveira da Silva"
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
@@ -44,13 +44,13 @@ docentes:
   - nome: "Ivonildo Pereira Gomes Neto"
     titulacao: "Mestrado"
     regime: "40 horas"
-    tempo: 3
-    areas: "Processos de Software, Requisitos e Sistemas Digitais"
+    tempo: 4
+    areas: "Engenharia de Software, Engenharia de Requisitos, Programação e Processo de Software"
   - nome: "João Samarone Alves de Lima"
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
-    tempo: 20
-    areas: "Ética, Introdução à Engenharia de Software e Inovação"
+    tempo: 22
+    areas: "Ética Profissional, Inovação, Programação e Banco de Dados"
   - nome: "José Almir Freire de Moura Júnior"
     titulacao: "Mestrado"
     regime: "Dedicação Exclusiva"
@@ -74,8 +74,8 @@ docentes:
   - nome: "Rogério Leite Araújo"
     titulacao: "Doutorado"
     regime: "40 horas"
-    tempo: 7
-    areas: "IHC, Gerência de Projetos, Qualidade e Jogos"
+    tempo: 10
+    areas: "Jogos, IHC, Gestão de Projetos, Empreendedorismo e Inovação"
   - nome: "Mardson Alencar de Sá Magalhães"
     titulacao: "Mestrado"
     regime: "Dedicação Exclusiva"

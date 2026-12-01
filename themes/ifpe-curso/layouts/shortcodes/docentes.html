@@ -1,4 +1,10 @@
-{{- $docentes := site.Data.docentes.docentes -}}
+{{- $cursoID := site.Params.curso_id -}}
+{{- $docentes := slice -}}
+{{- range site.Data.docentes.docentes -}}
+  {{- if in (.cursos | default (slice)) $cursoID -}}
+    {{- $docentes = $docentes | append . -}}
+  {{- end -}}
+{{- end -}}
 {{- with $docentes }}
 <section class="data-section" aria-label="Corpo docente">
   <p class="data-note">
@@ -30,16 +36,16 @@
           {{- end }}
         </div>
 
+        {{- $meta := slice -}}
+        {{- with .titulacao }}{{ $meta = $meta | append . }}{{ end -}}
+        {{- with .regime }}{{ if eq . "Dedicação Exclusiva" }}{{ $meta = $meta | append "DE" }}{{ else }}{{ $meta = $meta | append . }}{{ end }}{{ end -}}
+        {{- with .tempo }}{{ $meta = $meta | append (printf "%v anos" .) }}{{ end -}}
         <div class="faculty-card__body">
           <h3 class="faculty-card__name">
             {{ $nome }}
-            {{- if .coordenador }} <span class="tag tag--accent">Coordenação</span>{{ end }}
+            {{- if in (.coordenacao | default (slice)) $cursoID }} <span class="tag tag--accent">Coordenação</span>{{ end }}
           </h3>
-          <p class="faculty-card__meta">
-            {{ .titulacao }} ·
-            {{- if eq .regime "Dedicação Exclusiva" }} <abbr title="Dedicação Exclusiva">DE</abbr>{{ else }} {{ .regime }}{{ end }}
-            {{- with .tempo }} · {{ . }} anos{{ end }}
-          </p>
+          {{- if $meta }}<p class="faculty-card__meta">{{ delimit $meta " · " }}</p>{{ else }}<p class="faculty-card__meta">Informações funcionais em atualização</p>{{ end }}
           {{- with .areas }}
           <p class="faculty-card__areas">{{ . }}</p>
           {{- end }}

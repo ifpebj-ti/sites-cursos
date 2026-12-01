@@ -3,6 +3,8 @@ name: Deploy (GitHub Pages)
 on:
   push:
     branches: [main, master]
+    paths-ignore:
+      - "dados/**"
   workflow_dispatch:
 
 permissions:
@@ -26,6 +28,17 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependência do sincronizador
+        run: pip install --quiet pyyaml
+
+      - name: Sincronizar docentes a partir da fonte central
+        run: python3 scripts/sincronizar_docentes.py
 
       - name: Instalar Hugo
         uses: peaceiris/actions-hugo@v3

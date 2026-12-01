@@ -1,0 +1,4 @@
+{{- $home := replaceRE "/$" "" site.Home.RelPermalink -}}
+{{- $parent := path.Dir $home -}}
+{{- if eq $parent "." }}{{ $parent = "" }}{{ end -}}
+{{- return printf "%s/" $parent -}}

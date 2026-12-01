@@ -1,0 +1,59 @@
+name: Sincronizar docentes
+
+on:
+  push:
+    paths:
+      - "dados/docentes.yaml"
+      - "scripts/sincronizar_docentes.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sincronizar-docentes
+  cancel-in-progress: true
+
+jobs:
+  sincronizar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependência
+        run: pip install --quiet pyyaml
+
+      - name: Gerar cadastros por curso
+        run: python3 scripts/sincronizar_docentes.py
+
+      - name: Commitar cadastros gerados
+        id: commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git add sites/ads/data/docentes.yaml sites/engenharia-de-software/data/docentes.yaml
+          if git diff --cached --quiet; then
+            echo "changes=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sincroniza cadastro central de docentes"
+          git push
+          echo "changes=true" >> "$GITHUB_OUTPUT"
+
+      - name: Disparar publicação
+        if: steps.commit.outputs.changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml

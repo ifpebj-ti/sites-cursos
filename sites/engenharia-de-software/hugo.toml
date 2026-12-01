@@ -9,6 +9,7 @@ timeZone = "America/Recife"
 disableKinds = ["taxonomy", "term"]
 
 [params]
+  curso_id = "engenharia-de-software"
   descricao = "Portal do Curso de Bacharelado em Engenharia de Software do IFPE Campus Belo Jardim."
   repo = "https://github.com/ifpebj-ti/sites-cursos"
   og_image = "img/og-eng.png"

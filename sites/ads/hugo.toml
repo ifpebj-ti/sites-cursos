@@ -9,6 +9,7 @@ timeZone = "America/Recife"
 disableKinds = ["taxonomy", "term"]
 
 [params]
+  curso_id = "ads"
   descricao = "Portal do Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas do IFPE Campus Belo Jardim."
   repo = "https://github.com/ifpebj-ti/sites-cursos"
   og_image = "img/og-ads.png"

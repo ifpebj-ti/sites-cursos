@@ -99,6 +99,37 @@ docentes:
       turma: '2023.2'
       turno: Tarde
   semestre: '2026.2'
+- nome: George Henrique Camelo Guimarães
+  slug: george-henrique-camelo-guimaraes
+  carga_horaria_semestre:
+    ha: 4.0
+    hr: 3.0
+  carga_aulas:
+    ha: 4.0
+    hr: 3.0
+  disciplinas:
+  - nome: ESTATÍSTICA E PROBABILIDADES
+    periodo: 3
+    turma: '2025.2'
+    turno: Tarde
+  dias:
+  - nome: Terça
+    aulas:
+    - inicio: '16:40'
+      fim: '18:10'
+      disciplina: ESTATÍSTICA E PROBABILIDADES
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+  - nome: Quarta
+    aulas:
+    - inicio: '15:10'
+      fim: '16:40'
+      disciplina: ESTATÍSTICA E PROBABILIDADES
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+  semestre: '2026.2'
 - nome: Gleydson Alves de Brito
   slug: gleydson-alves-de-brito
   carga_horaria_semestre:
@@ -292,6 +323,37 @@ docentes:
       turma: '2026.1'
       turno: Manhã
   semestre: '2026.2'
+- nome: Joacy Vicente Ferreira
+  slug: joacy-vicente-ferreira
+  carga_horaria_semestre:
+    ha: 4.0
+    hr: 3.0
+  carga_aulas:
+    ha: 4.0
+    hr: 3.0
+  disciplinas:
+  - nome: METODOLOGIA CIENTÍFICA
+    periodo: 3
+    turma: '2025.2'
+    turno: Tarde
+  dias:
+  - nome: Quarta
+    aulas:
+    - inicio: '16:40'
+      fim: '18:10'
+      disciplina: METODOLOGIA CIENTÍFICA
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+  - nome: Quinta
+    aulas:
+    - inicio: '13:30'
+      fim: '15:00'
+      disciplina: METODOLOGIA CIENTÍFICA
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+  semestre: '2026.2'
 - nome: José Almir Freire de Moura Júnior
   slug: jose-almir-freire-de-moura-junior
   carga_horaria_semestre:
@@ -391,6 +453,37 @@ docentes:
       turma: '2026.1'
       turno: Manhã
   semestre: '2026.2'
+- nome: Leandro Sales Almeida de Oliveira
+  slug: leandro-sales-almeida-de-oliveira
+  carga_horaria_semestre:
+    ha: 4.0
+    hr: 3.0
+  carga_aulas:
+    ha: 4.0
+    hr: 3.0
+  disciplinas:
+  - nome: MATEMÁTICA DISCRETA
+    periodo: 1
+    turma: '2026.1'
+    turno: Manhã
+  dias:
+  - nome: Segunda
+    aulas:
+    - inicio: '09:15'
+      fim: '10:45'
+      disciplina: MATEMÁTICA DISCRETA
+      periodo: 1
+      turma: '2026.1'
+      turno: Manhã
+  - nome: Quarta
+    aulas:
+    - inicio: '10:45'
+      fim: '12:15'
+      disciplina: MATEMÁTICA DISCRETA
+      periodo: 1
+      turma: '2026.1'
+      turno: Manhã
+  semestre: '2026.2'
 - nome: Levy de Souza Silva
   slug: levy-de-souza-silva
   carga_horaria_semestre:
@@ -483,6 +576,29 @@ docentes:
       turma: '2023.2'
       turno: Tarde
   semestre: '2026.2'
+- nome: Luiz Felipe de Sousa
+  slug: luiz-felipe-de-sousa
+  carga_horaria_semestre:
+    ha: 4.0
+    hr: 3.0
+  carga_aulas:
+    ha: 2.0
+    hr: 1.5
+  disciplinas:
+  - nome: SISTEMAS OPERACIONAIS
+    periodo: 3
+    turma: '2025.2'
+    turno: Tarde
+  dias:
+  - nome: Quarta
+    aulas:
+    - inicio: '13:30'
+      fim: '15:00'
+      disciplina: SISTEMAS OPERACIONAIS
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+  semestre: '2026.2'
 - nome: Rogério Leite Araújo
   slug: rogerio-leite-araujo
   carga_horaria_semestre:
@@ -559,68 +675,6 @@ docentes:
       turma: '2024.2'
       turno: Manhã
   semestre: '2026.2'
-- nome: GEORGE
-  slug: ''
-  carga_horaria_semestre:
-    ha: 4.0
-    hr: 3.0
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: ESTATÍSTICA E PROBABILIDADES
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  dias:
-  - nome: Terça
-    aulas:
-    - inicio: '16:40'
-      fim: '18:10'
-      disciplina: ESTATÍSTICA E PROBABILIDADES
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  - nome: Quarta
-    aulas:
-    - inicio: '15:10'
-      fim: '16:40'
-      disciplina: ESTATÍSTICA E PROBABILIDADES
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  semestre: '2026.2'
-- nome: JOACY
-  slug: ''
-  carga_horaria_semestre:
-    ha: 4.0
-    hr: 3.0
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: METODOLOGIA CIENTÍFICA
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  dias:
-  - nome: Quarta
-    aulas:
-    - inicio: '16:40'
-      fim: '18:10'
-      disciplina: METODOLOGIA CIENTÍFICA
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  - nome: Quinta
-    aulas:
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: METODOLOGIA CIENTÍFICA
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  semestre: '2026.2'
 - nome: JOSEFA
   slug: ''
   carga_horaria_semestre:
@@ -651,58 +705,4 @@ docentes:
       periodo: 1
       turma: '2026.1'
       turno: Manhã
-  semestre: '2026.2'
-- nome: LEANDRO
-  slug: ''
-  carga_horaria_semestre:
-    ha: 4.0
-    hr: 3.0
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: MATEMÁTICA DISCRETA
-    periodo: 1
-    turma: '2026.1'
-    turno: Manhã
-  dias:
-  - nome: Segunda
-    aulas:
-    - inicio: '09:15'
-      fim: '10:45'
-      disciplina: MATEMÁTICA DISCRETA
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-  - nome: Quarta
-    aulas:
-    - inicio: '10:45'
-      fim: '12:15'
-      disciplina: MATEMÁTICA DISCRETA
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-  semestre: '2026.2'
-- nome: Luiz Felipe de Sousa
-  slug: ''
-  carga_horaria_semestre:
-    ha: 2.0
-    hr: 1.5
-  carga_aulas:
-    ha: 2.0
-    hr: 1.5
-  disciplinas:
-  - nome: SISTEMAS OPERACIONAIS
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  dias:
-  - nome: Quarta
-    aulas:
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: SISTEMAS OPERACIONAIS
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
   semestre: '2026.2'

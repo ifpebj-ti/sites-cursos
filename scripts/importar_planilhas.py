@@ -346,9 +346,15 @@ def parse_workload(workbook, semester: str, matcher: ProfessorMatcher) -> dict[s
 
 
 def load_docentes(site_dir: Path) -> list[dict[str, Any]]:
+    """Lê o cadastro central e mantém apenas quem atua no curso do site."""
     path = site_dir / "data" / "docentes.yaml"
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    return data.get("docentes") or []
+    course_id = site_dir.name
+    return [
+        doc
+        for doc in (data.get("docentes") or [])
+        if course_id in (doc.get("cursos") or [])
+    ]
 
 
 def minutes(time: str) -> int:
@@ -521,7 +527,13 @@ def resolve_planning_professor(raw: str, matcher: ProfessorMatcher, site_slugs: 
     return clean(raw), ""
 
 
-def parse_ads_planning(worksheet, matcher: ProfessorMatcher, site_slugs: set[str], source_name: str) -> dict[str, Any] | None:
+def parse_ads_planning(
+    worksheet,
+    matcher: ProfessorMatcher,
+    site_slugs: set[str],
+    source_name: str,
+    published_semesters: set[str],
+) -> dict[str, Any] | None:
     if worksheet is None:
         return None
     semesters: dict[int, str] = {}
@@ -574,6 +586,16 @@ def parse_ads_planning(worksheet, matcher: ProfessorMatcher, site_slugs: set[str
                     "docente_slug": "",
                 }
             )
+
+    # Mostra apenas os períodos cujo semestre já tem planilha na pasta correspondente.
+    # O semestre de entrada é mantido porque sua distribuição está na planilha atual.
+    assignments = [
+        item
+        for item in assignments
+        if item["semestre"] == entry_semester or item["semestre"] in published_semesters
+    ]
+    if not assignments:
+        return None
 
     periods: dict[int, dict[str, Any]] = {}
     for item in assignments:
@@ -636,10 +658,13 @@ def parse_ads_planning(worksheet, matcher: ProfessorMatcher, site_slugs: set[str
             "semestre_entrada": entry_semester,
             "fonte": source_name,
             "gerado_em": TODAY,
+            "semestres_publicados": sorted(
+                {entry_semester} | {item["semestre"] for item in assignments if item["semestre"]}
+            ),
             "observacao": (
                 "Distribuição planejada para a turma que ingressa em "
-                f"{entry_semester}. É um planejamento sujeito a alterações; o horário semanal "
-                "será publicado quando as aulas começarem."
+                f"{entry_semester}. São exibidos apenas os períodos com planilha publicada; "
+                "os semestres seguintes aparecerão após o envio das respectivas planilhas."
             ),
         },
         "periodos": period_list,
@@ -662,6 +687,15 @@ def write_yaml(path: Path, data: dict[str, Any], header: str, dry_run: bool) -> 
     if changed and not dry_run:
         path.write_text(text, encoding="utf-8")
     return changed
+
+
+def available_semesters() -> set[str]:
+    """Semestres que já possuem uma pasta/planilha publicada."""
+    return {
+        item.name
+        for item in (ROOT / "planilhas").iterdir()
+        if item.is_dir() and re.fullmatch(r"\d{4}\.[12]", item.name)
+    }
 
 
 def latest_semester() -> str:
@@ -837,6 +871,7 @@ def main() -> int:
         all_matcher,
         ads_slugs,
         planning_file.name if planning_file else "",
+        available_semesters(),
     )
     if ads_planning:
         ads_course = (yaml.safe_load((SITES["ads"] / "data" / "curso.yaml").read_text()) or {}).get("curso", {}) or {}

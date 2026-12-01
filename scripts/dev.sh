@@ -23,5 +23,7 @@ if ! command -v hugo >/dev/null 2>&1; then
   exit 1
 fi
 
+python3 scripts/sincronizar_docentes.py
+
 echo "Servindo $SITE em http://localhost:${PORT}/ (Ctrl+C para parar)"
 exec hugo server --source "$SOURCE" --port "$PORT" --baseURL "http://localhost:${PORT}/" --disableFastRender

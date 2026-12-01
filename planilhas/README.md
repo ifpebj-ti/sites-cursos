@@ -31,6 +31,10 @@ O script extrai:
 - o planejamento da primeira turma de ADS (abas `ADS-T*`, especialmente
   `ADS-T1-2027.1`) para `sites/ads/data/planejamento.yaml`.
 
+O planejamento de ADS mostra apenas o período de entrada (2027.1) enquanto não existirem
+pastas como `planilhas/2027.2/`, `planilhas/2028.1/` etc. Quando a pasta do semestre é
+adicionada, o período correspondente passa a ser publicado.
+
 ## Observações
 
 - O nome dos arquivos pode variar; o script identifica a planilha pelas abas.

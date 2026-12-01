@@ -7,6 +7,7 @@
       <span class="ifpe-bar__title">Campus Belo Jardim <span class="ifpe-bar__campus">· Agreste Central de Pernambuco</span></span>
       <div class="ifpe-bar__links">
         {{- if $curso }}
+          <a class="ifpe-bar__portal" href="{{ partial "portal-url.html" . }}">← Portal dos cursos</a>
           {{- with $curso.campus }}
           <a href="{{ .cursos_url }}">Portal do campus</a>
           <a href="{{ .editais_url }}">Editais do IFPE</a>

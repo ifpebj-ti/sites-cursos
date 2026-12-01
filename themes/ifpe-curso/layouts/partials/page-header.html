@@ -2,6 +2,9 @@
   <div class="container">
     <nav class="breadcrumb" aria-label="Trilha de navegação">
       <ol>
+        {{- with site.Data.curso }}
+        <li><a href="{{ partial "portal-url.html" $ }}">Portal dos cursos</a></li>
+        {{- end }}
         <li><a href="{{ site.Home.RelPermalink }}">Início</a></li>
         {{- with .Parent }}
           {{- if ne .RelPermalink site.Home.RelPermalink }}

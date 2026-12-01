@@ -12,6 +12,10 @@
 {{- $foto := $p.foto -}}
 {{- $orcid := "" -}}{{ with $p.orcid }}{{ $orcid = printf "%v" . }}{{ end -}}
 {{- $lattes := "" -}}{{ with $p.lattes }}{{ $lattes = printf "%v" . }}{{ end -}}
+{{- $meta := slice -}}
+{{- with $p.titulacao }}{{ $meta = $meta | append . }}{{ end -}}
+{{- with $p.regime }}{{ if eq . "Dedicação Exclusiva" }}{{ $meta = $meta | append "DE" }}{{ else }}{{ $meta = $meta | append . }}{{ end }}{{ end -}}
+{{- with $p.tempo }}{{ $meta = $meta | append (printf "%v anos de docência" .) }}{{ end -}}
 {{- $dist := dict -}}
 {{- with site.Data.distribuicao -}}
   {{- with .docentes -}}
@@ -32,6 +36,7 @@
   <div class="container">
     <nav class="breadcrumb" aria-label="Trilha de navegação">
       <ol>
+        <li><a href="{{ partial "portal-url.html" . }}">Portal dos cursos</a></li>
         <li><a href="{{ site.Home.RelPermalink }}">Início</a></li>
         <li><a href="{{ "docentes/" | relURL }}">Docentes</a></li>
         <li aria-current="page">{{ $nome }}</li>
@@ -49,12 +54,13 @@
       </div>
 
       <div class="docente-hero__body">
-        <span class="eyebrow">Corpo docente · {{ $p.titulacao }}</span>
+        <span class="eyebrow">Corpo docente{{ with $p.titulacao }} · {{ . }}{{ end }}</span>
         <h1>{{ $nome }}</h1>
-        <p class="page-hero__lede">
-          {{ $p.titulacao }} · {{ $p.regime }}{{ if eq $p.regime "Dedicação Exclusiva" }} (DE){{ end }}
-          {{- with $p.tempo }} · {{ . }} anos de docência{{ end }}
-        </p>
+        {{- if $meta }}
+        <p class="page-hero__lede">{{ delimit $meta " · " }}</p>
+        {{- else }}
+        <p class="page-hero__lede">Informações funcionais em atualização.</p>
+        {{- end }}
         {{- with $p.areas }}<p class="docente-hero__areas">{{ . }}</p>{{ end }}
         {{- if $p.coordenador }}<p class="docente-hero__role"><span class="tag tag--accent">Coordenação do curso</span></p>{{ end }}
         {{ partial "docente-links.html" (dict "nome" $nome "orcid" $orcid "lattes" $lattes) }}
@@ -238,9 +244,9 @@
   "description" ($resumo.resumo | default (printf "Perfil acadêmico de %s, docente do IFPE Campus Belo Jardim." $nome))
   "url" .Permalink
   "worksFor" (dict "@type" "CollegeOrUniversity" "name" "Instituto Federal de Pernambuco — Campus Belo Jardim")
-  "hasCredential" (dict "@type" "EducationalOccupationalCredential" "credentialCategory" $p.titulacao)
   "sameAs" $sameAs
 -}}
+{{- with $p.titulacao }}{{ $person = merge $person (dict "hasCredential" (dict "@type" "EducationalOccupationalCredential" "credentialCategory" .)) }}{{ end -}}
 {{- with $foto }}{{ $person = merge $person (dict "image" (. | absURL)) }}{{ end -}}
 {{- with $resumo.areas }}{{ $person = merge $person (dict "knowsAbout" .) }}{{ end -}}
 <script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>

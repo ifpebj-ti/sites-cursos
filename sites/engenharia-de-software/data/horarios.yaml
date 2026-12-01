@@ -21,8 +21,8 @@ periodos:
       - inicio: '09:15'
         fim: '10:45'
         disciplina: MATEMÁTICA DISCRETA
-        professor: LEANDRO
-        docente_slug: ''
+        professor: Leandro Sales Almeida de Oliveira
+        docente_slug: leandro-sales-almeida-de-oliveira
       - inicio: '10:45'
         fim: '12:15'
         disciplina: INTRODUÇÃO À PROGRAMAÇÃO
@@ -60,8 +60,8 @@ periodos:
       - inicio: '10:45'
         fim: '12:15'
         disciplina: MATEMÁTICA DISCRETA
-        professor: LEANDRO
-        docente_slug: ''
+        professor: Leandro Sales Almeida de Oliveira
+        docente_slug: leandro-sales-almeida-de-oliveira
     - nome: Quinta
       aulas:
       - inicio: '07:30'
@@ -118,32 +118,32 @@ periodos:
       - inicio: '16:40'
         fim: '18:10'
         disciplina: ESTATÍSTICA E PROBABILIDADES
-        professor: GEORGE
-        docente_slug: ''
+        professor: George Henrique Camelo Guimarães
+        docente_slug: george-henrique-camelo-guimaraes
     - nome: Quarta
       aulas:
       - inicio: '13:30'
         fim: '15:00'
         disciplina: SISTEMAS OPERACIONAIS
         professor: Luiz Felipe de Sousa
-        docente_slug: ''
+        docente_slug: luiz-felipe-de-sousa
       - inicio: '15:10'
         fim: '16:40'
         disciplina: ESTATÍSTICA E PROBABILIDADES
-        professor: GEORGE
-        docente_slug: ''
+        professor: George Henrique Camelo Guimarães
+        docente_slug: george-henrique-camelo-guimaraes
       - inicio: '16:40'
         fim: '18:10'
         disciplina: METODOLOGIA CIENTÍFICA
-        professor: JOACY
-        docente_slug: ''
+        professor: Joacy Vicente Ferreira
+        docente_slug: joacy-vicente-ferreira
     - nome: Quinta
       aulas:
       - inicio: '13:30'
         fim: '15:00'
         disciplina: METODOLOGIA CIENTÍFICA
-        professor: JOACY
-        docente_slug: ''
+        professor: Joacy Vicente Ferreira
+        docente_slug: joacy-vicente-ferreira
       - inicio: '15:10'
         fim: '18:10'
         disciplina: BANCO DE DADOS

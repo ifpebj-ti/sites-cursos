@@ -372,9 +372,15 @@ def build_summary(
 # Dados do site
 # ---------------------------------------------------------------------------
 def load_docentes(site_dir: Path) -> list[dict[str, Any]]:
+    """Lê o cadastro central e mantém apenas quem atua no curso do site."""
     path = site_dir / "data" / "docentes.yaml"
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
-    return data.get("docentes") or []
+    course_id = site_dir.name
+    return [
+        doc
+        for doc in (data.get("docentes") or [])
+        if course_id in (doc.get("cursos") or [])
+    ]
 
 
 def load_previous(site_dir: Path) -> dict[str, dict[str, Any]]:

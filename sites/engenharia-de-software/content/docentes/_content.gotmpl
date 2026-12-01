@@ -1,7 +1,9 @@
 {{- $adapter := . -}}
 {{- $curso := site.Data.curso.curso.nome_curto -}}
 {{- $resumos := site.Data.resumos -}}
+{{- $cursoID := site.Params.curso_id -}}
 {{- range site.Data.docentes.docentes -}}
+  {{- if in (.cursos | default (slice)) $cursoID -}}
   {{- $nome := .nome -}}
   {{- $slug := .slug | default (partial "slug.html" .nome) -}}
   {{- $resumo := "" -}}
@@ -33,9 +35,10 @@
       "foto" .foto
       "orcid" .orcid
       "lattes" .lattes
-      "coordenador" .coordenador
+      "coordenador" (in (.coordenacao | default (slice)) $cursoID)
     )
     "content" (dict "mediaType" "text/markdown" "value" "")
   -}}
   {{- $adapter.AddPage $page -}}
+  {{- end -}}
 {{- end -}}

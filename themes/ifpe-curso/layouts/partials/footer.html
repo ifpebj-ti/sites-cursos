@@ -16,6 +16,7 @@
       <nav class="footer-col" aria-label="Páginas do portal">
         <h2>Portal do curso</h2>
         <ul>
+          <li><a href="{{ partial "portal-url.html" . }}">← Portal dos cursos</a></li>
           {{- range $curso.nav }}
           <li><a href="{{ cond (eq .url "") $inicio (relURL .url) }}">{{ .label }}</a></li>
           {{- end }}

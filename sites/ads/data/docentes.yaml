@@ -1,104 +1,158 @@
-# Corpo docente. Campos opcionais podem ficar vazios.
-# titulacao: Doutorado | Mestrado | Especialização
-# regime: Dedicação Exclusiva (DE) | 40 horas
-# tempo: anos de docência (ou vazio)
-# orcid: ID (0000-...) ou URL do ORCID (opcional)
-# lattes: ID ou URL do Currículo Lattes (opcional)
-# foto: caminho no static/, ex.: img/docentes/nome.jpg (opcional)
+# ARQUIVO GERADO a partir de dados/docentes.yaml.
+# Não edite manualmente: altere a fonte central e rode scripts/sincronizar_docentes.py.
 docentes:
-  - nome: "Elton Bezerra Torres"
-    titulacao: "Mestrado"
-    regime: "Dedicação Exclusiva"
-    tempo: 15
-    areas: "Redes de Computadores, Segurança e Infraestrutura"
-  - nome: "Fábio Denilson de Oliveira Feliciano"
-    titulacao: "Mestrado"
-    regime: "Dedicação Exclusiva"
-    tempo: 18
-    areas: "Engenharia de Requisitos, Validação e Programação"
-  - nome: "Jefferson Paulo Ribeiro Soares"
-    titulacao: "Doutorado"
-    regime: "Dedicação Exclusiva"
-    tempo: 7
-    areas: "Metodologia Científica e Pesquisa Aplicada"
-  - nome: "Gleydson Alves de Brito"
-    titulacao: "Mestrado"
-    regime: "Dedicação Exclusiva"
-    tempo: 14
-    areas: "Desenvolvimento Web, Desenvolvimento Backend, Introdução à Programação, React Framework, IHC, Machine Learning e Engenharia de Software"
-  - nome: "Guilherme José de Carvalho Cavalcanti"
-    titulacao: "Doutorado"
-    regime: "Dedicação Exclusiva"
-    tempo: 7
-    areas: "Desenvolvimento colaborativo de software"
-  - nome: "Hitalo Oliveira da Silva"
-    titulacao: "Doutorado"
-    regime: "Dedicação Exclusiva"
-    tempo: 9
-    areas: "Redes de Computadores, Internet das Coisas e Inteligência Artificial"
-    coordenador: true
-  - nome: "Hudson Marques da Silva"
-    titulacao: "Doutorado"
-    regime: "Dedicação Exclusiva"
-    tempo: 20
-    areas: "Língua Inglesa e Redação Científica"
-  - nome: "Ivonildo Pereira Gomes Neto"
-    titulacao: "Mestrado"
-    regime: "40 horas"
-    tempo: 4
-    areas: "Engenharia de Software, Engenharia de Requisitos, Programação e Processo de Software"
-  - nome: "João Samarone Alves de Lima"
-    titulacao: "Doutorado"
-    regime: "Dedicação Exclusiva"
-    tempo: 22
-    areas: "Ética Profissional, Inovação, Programação e Banco de Dados"
-  - nome: "José Almir Freire de Moura Júnior"
-    titulacao: "Mestrado"
-    regime: "Dedicação Exclusiva"
-    tempo: 14
-    areas: "Banco de Dados e Projeto de Banco de Dados"
-  - nome: "Josival dos Santos Silva"
-    titulacao: "Doutorado"
-    regime: "40 horas"
-    tempo: 4
-    areas: "Sistemas Inteligentes e Inteligência Artificial"
-  - nome: "Levy de Souza Silva"
-    titulacao: "Doutorado"
-    regime: "Dedicação Exclusiva"
-    tempo: 5
-    areas: "Inteligência Artificial, Banco de Dados, Testes de Software e Engenharia de Requisitos"
-  - nome: "Lucas Sampaio Leite"
-    titulacao: "Doutorado"
-    regime: "Dedicação Exclusiva"
-    tempo: 8
-    areas: "Desenvolvimento de Software, Estruturas de Dados, Programação para Dispositivos Móveis e Computação Aplicada"
-  - nome: "Luiz Felipe de Sousa"
-    titulacao: "Doutorado"
-    regime: "Dedicação Exclusiva"
-    tempo: null
-    areas: ""
-  - nome: "Karlucy Farias de Sousa"
-    titulacao: "Doutorado"
-    regime: "Dedicação Exclusiva"
-    tempo: 18
-    areas: "Língua Inglesa"
-  - nome: "Matheus Barbosa de Oliveira"
-    titulacao: "Doutorado"
-    regime: "40 horas"
-    tempo: null
-    areas: ""
-  - nome: "Pedro Felipe dos Santos Barros"
-    titulacao: "Mestrado"
-    regime: "40 horas"
-    tempo: null
-    areas: "Filosofia da Educação, Epistemologia, Ética e Tecnologia"
-  - nome: "Rogério Leite Araújo"
-    titulacao: "Doutorado"
-    regime: "40 horas"
-    tempo: 10
-    areas: "Jogos, IHC, Gestão de Projetos, Empreendedorismo e Inovação"
-  - nome: "Sidmar Bezerra dos Prazeres"
-    titulacao: "Mestrado"
-    regime: "Dedicação Exclusiva"
-    tempo: 19
-    areas: "Fundamentos Matemáticos, Cálculo, Geometria Analítica e Matemática Discreta"
+- nome: Elton Bezerra Torres
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 15
+  areas: Redes, Segurança, Infraestrutura e Metodologia
+- nome: Fábio Denilson de Oliveira Feliciano
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 18
+  areas: Algoritmos, Requisitos, Economia e Desenvolvimento Web
+- nome: Francisco Ariaildo da Costa Sá Lucena
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 9
+  areas: Matemática Aplicada
+- nome: Gleydson Alves de Brito
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 14
+  areas: Desenvolvimento Web, Desenvolvimento Backend, Introdução à Programação, React Framework, IHC, Machine Learning e Engenharia de Software
+- nome: Guilherme José de Carvalho Cavalcanti
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 7
+  areas: Desenvolvimento colaborativo de software
+- nome: Hitalo Oliveira da Silva
+  cursos:
+  - ads
+  - engenharia-de-software
+  coordenacao:
+  - ads
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 9
+  areas: Arquitetura de Computadores, Redes, Sistemas Distribuídos, Internet das Coisas e Inteligência Artificial
+- nome: Hudson Marques da Silva
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 20
+  areas: Língua Inglesa I e II e Redação Científica
+- nome: Ivonildo Pereira Gomes Neto
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: 40 horas
+  tempo: 4
+  areas: Engenharia de Software, Engenharia de Requisitos, Programação e Processo de Software
+- nome: Jefferson Paulo Ribeiro Soares
+  cursos:
+  - ads
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 7
+  areas: Metodologia Científica e Pesquisa Aplicada
+- nome: João Samarone Alves de Lima
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 22
+  areas: Ética Profissional, Inovação, Programação e Banco de Dados
+- nome: José Almir Freire de Moura Júnior
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 14
+  areas: Banco de Dados e Projeto de Banco de Dados
+- nome: Josival dos Santos Silva
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: 40 horas
+  tempo: 4
+  areas: Arquitetura de Computadores e Sistemas Inteligentes
+- nome: Karlucy Farias de Sousa
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 18
+  areas: Língua Inglesa
+- nome: Levy de Souza Silva
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 5
+  areas: Inteligência Artificial, Banco de Dados, Testes de Software e Engenharia de Requisitos
+- nome: Lucas Sampaio Leite
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 8
+  areas: Desenvolvimento de Software, Estruturas de Dados, Programação para Dispositivos Móveis e Computação Aplicada
+- nome: Luiz Felipe de Sousa
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+- nome: Matheus Barbosa de Oliveira
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: 40 horas
+- nome: Pedro Felipe dos Santos Barros
+  cursos:
+  - ads
+  titulacao: Mestrado
+  regime: 40 horas
+  areas: Filosofia da Educação, Epistemologia, Ética e Tecnologia
+- nome: Rogério Leite Araújo
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: 40 horas
+  tempo: 10
+  areas: Jogos, IHC, Gestão de Projetos, Empreendedorismo e Inovação
+- nome: Sidmar Bezerra dos Prazeres
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 19
+  areas: Fundamentos Matemáticos, Cálculo, Geometria Analítica e Matemática Discreta

@@ -38,11 +38,13 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
   - gráfico de carga horária por área e quadro de integralização;
   - link compartilhável (`?d=CÓDIGO`) e atalhos de teclado (`Esc`, `/`).
 - Páginas de perfil profissional, informações básicas, docentes, documentos, legislação, gestão/estrutura e editais.
-- **Página individual por docente** em `/docentes/<slug>/`, gerada automaticamente a partir do YAML, com foto, dados funcionais, links acadêmicos e resumo.
+- **Cadastro central de docentes** em `dados/docentes.yaml`, com o campo `cursos` para indicar em quais cursos cada docente atua.
+- **Página individual por docente** em `/docentes/<slug>/`, gerada automaticamente a partir do cadastro central, com foto, dados funcionais, links acadêmicos e resumo.
 - **Resumos acadêmicos automáticos** montados a partir do ORCID e do Lattes, atualizados mensalmente por um workflow próprio.
 - **Página de Horários** por curso, com o horário semanal de cada período/turma e a distribuição de disciplinas por docente.
 - **Horário individual nos perfis docentes**, com disciplinas, dias, horários e carga horária do semestre.
 - **Página de Discentes** com turmas em andamento por ano de ingresso, egressos, honrarias e links opcionais de LinkedIn, ORCID e Lattes.
+- **Retorno ao portal dos cursos** no cabeçalho, na trilha de navegação e no rodapé de todas as páginas dos cursos.
 - Página **Componentes curriculares** com tabela completa por período e ementário em `<details>` (funciona sem JavaScript e é adequada para impressão).
 - Identidade visual institucional: logotipo oficial do IFPE no cabeçalho e no rodapé, favicon derivado do símbolo e imagens Open Graph com a marca.
 - Páginas 404, `robots.txt`, `sitemap.xml`, Open Graph, dados estruturados (Schema.org `Course`) e favicon.
@@ -56,7 +58,10 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 ├── .github/workflows/
 │   ├── deploy.yml                   # build dos três sites e publicação no Pages
 │   ├── atualizar-resumos.yml        # atualização mensal dos resumos (ORCID/Lattes)
-│   └── importar-planilhas.yml       # importa horários e distribuição docente
+│   ├── importar-planilhas.yml       # importa horários e distribuição docente
+│   └── sincronizar-docentes.yml     # distribui o cadastro central entre os cursos
+├── dados/
+│   └── docentes.yaml                # fonte única do corpo docente
 ├── planilhas/
 │   └── 2026.2/                      # planilhas originais, versionadas por semestre
 ├── scripts/
@@ -66,6 +71,7 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 │   ├── check_links.py
 │   ├── atualizar_resumos.py         # coleta ORCID/Lattes e grava data/resumos.yaml
 │   ├── importar_planilhas.py        # lê horários/cargas e grava os YAMLs
+│   ├── sincronizar_docentes.py      # distribui o cadastro central entre os cursos
 │   └── requirements.txt
 ├── sites/
 │   ├── portal/                      # portal de entrada
@@ -88,7 +94,7 @@ sites/ads/
 ├── data/                            # dados editáveis em YAML
 │   ├── curso.yaml                   # nome, resolução, KPIs, navegação, links
 │   ├── matriz.yaml                  # matriz curricular (fonte única)
-│   ├── docentes.yaml                # dados funcionais e links acadêmicos
+│   ├── docentes.yaml                # gerado a partir de dados/docentes.yaml
 │   ├── discentes.yaml               # turmas, egressos, honrarias e links
 │   ├── resumos.yaml                 # resumos automáticos (gerado pelo script)
 │   ├── horarios.yaml                # horário semanal por período (gerado)
@@ -108,7 +114,11 @@ sites/ads/
 
 ## Pré-visualização local
 
-Requisitos: **Hugo Extended 0.154.5** (ou superior) e Python 3 para o verificador de links.
+Requisitos: **Hugo Extended 0.154.5** (ou superior) e Python 3 com as dependências dos scripts.
+
+```bash
+pip install -r scripts/requirements.txt
+```
 
 ```bash
 # ADS
@@ -203,7 +213,7 @@ Depois de editar, rode `./scripts/check.sh` e confira a matriz no navegador.
 | Arquivo | Conteúdo |
 | :--- | :--- |
 | `data/curso.yaml` | Nome do curso, titulação, modalidade, turno, carga horária, vagas, resolução, processo, coordenador, KPIs, destaques e itens da navegação. |
-| `data/docentes.yaml` | Nome, titulação, regime, tempo de docência, áreas de atuação e, opcionalmente, ORCID, Lattes e foto. Use `coordenador: true` para destacar a coordenação. Dados revisados em 30/11/2026 com base nas informações enviadas pela coordenação. |
+| `data/docentes.yaml` | **Gerado** a partir de [dados/docentes.yaml](dados/docentes.yaml); não editar. O cadastro central contém `cursos` e `coordenacao` por docente. |
 | `data/discentes.yaml` | Turmas, egressos, honrarias e links opcionais de LinkedIn, ORCID e Lattes dos estudantes. Publique somente dados autorizados. |
 | `data/resumos.yaml` | Resumos acadêmicos gerados automaticamente a partir de ORCID e Lattes. **Não é necessário editar manualmente**: o workflow mensal atualiza o arquivo. |
 | `data/horarios.yaml` | Horário semanal por período e turma, gerado a partir da planilha do semestre. **Não editar manualmente**. |
@@ -240,6 +250,44 @@ A página de docentes exibe os professores em cartões (duas colunas no desktop 
 - Para um docente que atua nos dois cursos, copie a foto para `sites/ads/static/img/docentes/` e `sites/engenharia-de-software/static/img/docentes/` (ou use `themes/ifpe-curso/static/img/docentes/` para uma única cópia compartilhada).
 - Fotos de pessoas devem ser publicadas com autorização e em conformidade com a LGPD.
 
+### Cadastro central de docentes
+
+O corpo docente é mantido em um único arquivo: [dados/docentes.yaml](dados/docentes.yaml).
+Cada registro informa em quais cursos o docente atua e, quando houver, em quais cursos exerce
+coordenação:
+
+```yaml
+docentes:
+  - nome: "Nome do Docente"
+    cursos:
+      - ads
+      - engenharia-de-software
+    coordenacao:
+      - ads
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 10
+    areas: "Área 1, Área 2"
+    orcid: "0000-0000-0000-0000"
+    lattes: "1234567890123456"
+```
+
+Valores válidos em `cursos`/`coordenacao`: `ads` e `engenharia-de-software`.
+
+Depois de editar, rode:
+
+```bash
+python3 scripts/sincronizar_docentes.py
+```
+
+O comando gera apenas os docentes de cada curso em `sites/*/data/docentes.yaml`. O
+`./scripts/build.sh` e o `./scripts/dev.sh` executam essa sincronização automaticamente.
+O workflow [sincronizar-docentes.yml](.github/workflows/sincronizar-docentes.yml) faz o mesmo
+quando `dados/docentes.yaml` é alterado no repositório.
+
+> Não edite `sites/*/data/docentes.yaml`: são arquivos gerados. A fonte de verdade é sempre
+> `dados/docentes.yaml`.
+
 ### Páginas individuais e resumos automáticos
 
 Cada docente tem uma página própria em `/docentes/<slug>/`, gerada pelo *content adapter*
@@ -272,7 +320,7 @@ python3 scripts/atualizar_resumos.py --only-name "Hitalo Oliveira da Silva" --si
 ```
 
 O workflow pode ser executado em **Actions → Atualizar resumos dos docentes → Run workflow**.
-Ele requer que os campos `orcid` e/ou `lattes` estejam preenchidos em `docentes.yaml`; sem eles, a
+Ele requer que os campos `orcid` e/ou `lattes` estejam preenchidos em `dados/docentes.yaml`; sem eles, a
 página mostra “Resumo acadêmico em atualização” e nenhum resumo é inventado.
 
 > **Importante:** o site não pesquisa nomes automaticamente. O ORCID e o Lattes precisam ser
@@ -288,7 +336,8 @@ Cada curso tem uma página `/horarios/` com:
 
 - o horário semanal de cada período e turma, organizado por dia da semana;
 - os docentes de cada aula, com link para o perfil quando o professor faz parte do curso;
-- a distribuição de disciplinas por docente no semestre e a carga horária registrada no planejamento.
+- a distribuição de disciplinas por docente no semestre e a carga horária registrada no planejamento;
+- somente períodos com planilha publicada na pasta do semestre (o 1º período da turma de entrada é mantido).
 
 As páginas individuais dos docentes também mostram as disciplinas, os dias, os horários e a carga
 horária do semestre.
@@ -316,8 +365,12 @@ carga horária e as abas `ADS-T*` em qualquer planilha da pasta. O nome dos arqu
 
 > Em **2026.2** a planilha de horário contém apenas Engenharia de Software. ADS ainda não tem
 > turmas em andamento: a primeira turma está prevista para 2027.1. Por isso, a página de ADS
-> mostra o **planejamento da turma 2027.1** (abas `ADS-T*`), com as disciplinas e docentes de cada
-> período, e informa que o horário semanal será publicado quando as aulas começarem.
+> mostra o **planejamento do 1º período de 2027.1** (abas `ADS-T*`), com as disciplinas e docentes,
+> e informa que o horário semanal será publicado quando as aulas começarem.
+>
+> A página exibe apenas períodos cujo semestre já tem pasta/planilha publicada. O 1º período de
+> 2027.1 é mantido porque sua distribuição está na planilha atual; os períodos seguintes aparecerão
+> quando as pastas `planilhas/2027.2`, `2028.1` etc. forem adicionadas.
 
 ### Discentes, egressos e honrarias
 
@@ -430,7 +483,7 @@ O `baseURL` do deploy é obtido automaticamente de `actions/configure-pages`, po
 
 ## Próximos passos sugeridos
 
-1. Preencher `orcid` e/ou `lattes` em `sites/*/data/docentes.yaml` para ativar os resumos automáticos.
+1. Preencher `orcid` e/ou `lattes` em `dados/docentes.yaml` para ativar os resumos automáticos.
 2. Revisar com a coordenação os dados de docentes, NDE e colegiado que ainda não constam no PPC.
 3. Publicar os PDFs dos regulamentos de TCC, atividades complementares, extensão e OAI.
 4. Atualizar `site.atualizado_em` em `sites/*/data/curso.yaml` a cada revisão editorial.

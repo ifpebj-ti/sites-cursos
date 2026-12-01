@@ -1,0 +1,227 @@
+# Fonte única dos docentes dos cursos de Tecnologia do IFPE Campus Belo Jardim.
+#
+# Edite apenas este arquivo. Os sites de ADS e Engenharia leem o mesmo cadastro
+# por meio de links simbólicos em sites/*/data/docentes.yaml.
+#
+# Campos:
+#   cursos: lista de cursos em que o docente atua.
+#           Valores: "ads" e/ou "engenharia-de-software".
+#   coordenacao: cursos em que o docente exerce coordenação (opcional).
+#   titulacao, regime, tempo, areas: dados funcionais.
+#   orcid, lattes, foto: links/arquivo opcionais.
+docentes:
+- nome: Elton Bezerra Torres
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 15
+  areas: Redes, Segurança, Infraestrutura e Metodologia
+- nome: Fábio Denilson de Oliveira Feliciano
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 18
+  areas: Algoritmos, Requisitos, Economia e Desenvolvimento Web
+- nome: Francisco Ariaildo da Costa Sá Lucena
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 9
+  areas: Matemática Aplicada
+- nome: George Henrique Camelo Guimarães
+  cursos:
+  - engenharia-de-software
+- nome: Gilles Paiva Medeiros de Farias
+  cursos:
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 16
+  areas: Programação, Banco de Dados, Testes e IA
+- nome: Gleydson Alves de Brito
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 14
+  areas: Desenvolvimento Web, Desenvolvimento Backend, Introdução à Programação, React Framework, IHC, Machine Learning e Engenharia de Software
+- nome: Guilherme José de Carvalho Cavalcanti
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 7
+  areas: Desenvolvimento colaborativo de software
+- nome: Hitalo Oliveira da Silva
+  cursos:
+  - ads
+  - engenharia-de-software
+  coordenacao:
+  - ads
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 9
+  areas: Arquitetura de Computadores, Redes, Sistemas Distribuídos, Internet das Coisas e Inteligência Artificial
+- nome: Hudson Marques da Silva
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 20
+  areas: Língua Inglesa I e II e Redação Científica
+- nome: Ivonildo Pereira Gomes Neto
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: 40 horas
+  tempo: 4
+  areas: Engenharia de Software, Engenharia de Requisitos, Programação e Processo de Software
+- nome: Jefferson Paulo Ribeiro Soares
+  cursos:
+  - ads
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 7
+  areas: Metodologia Científica e Pesquisa Aplicada
+- nome: Joacy Vicente Ferreira
+  cursos:
+  - engenharia-de-software
+- nome: João Almeida e Silva
+  cursos:
+  - engenharia-de-software
+  coordenacao:
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 20
+  areas: Sistemas Operacionais, IHC e Gestão
+- nome: João Samarone Alves de Lima
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 22
+  areas: Ética Profissional, Inovação, Programação e Banco de Dados
+- nome: José Almir Freire de Moura Júnior
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 14
+  areas: Banco de Dados e Projeto de Banco de Dados
+- nome: Josival dos Santos Silva
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: 40 horas
+  tempo: 4
+  areas: Arquitetura de Computadores e Sistemas Inteligentes
+- nome: Josivaldo de França
+  cursos:
+  - engenharia-de-software
+  titulacao: Especialização
+  regime: 40 horas
+  tempo: 12
+  areas: Desenvolvimento Mobile, Redes, Processos e Validação
+- nome: Karlucy Farias de Sousa
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 18
+  areas: Língua Inglesa
+- nome: Leandro Sales Almeida de Oliveira
+  cursos:
+  - engenharia-de-software
+- nome: Levy de Souza Silva
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 5
+  areas: Inteligência Artificial, Banco de Dados, Testes de Software e Engenharia de Requisitos
+- nome: Lucas Sampaio Leite
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 8
+  areas: Desenvolvimento de Software, Estruturas de Dados, Programação para Dispositivos Móveis e Computação Aplicada
+- nome: Luiz Felipe de Sousa
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+- nome: Mardson Alencar de Sá Magalhães
+  cursos:
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 26
+  areas: Geometria Analítica, Física e Cálculo Numérico
+- nome: Maria Priscila da Silva Souza
+  cursos:
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 12
+  areas: Estatística Aplicada, Cálculo I, II e Matemática Discreta
+- nome: Matheus Barbosa de Oliveira
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: 40 horas
+- nome: Nielso Candido de Oliveira Junior
+  cursos:
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 7
+  areas: Processos, Requisitos, Economia e Qualidade
+- nome: Pedro Felipe dos Santos Barros
+  cursos:
+  - ads
+  titulacao: Mestrado
+  regime: 40 horas
+  areas: Filosofia da Educação, Epistemologia, Ética e Tecnologia
+- nome: Rogério Leite Araújo
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: 40 horas
+  tempo: 10
+  areas: Jogos, IHC, Gestão de Projetos, Empreendedorismo e Inovação
+- nome: Sidmar Bezerra dos Prazeres
+  cursos:
+  - ads
+  - engenharia-de-software
+  titulacao: Mestrado
+  regime: Dedicação Exclusiva
+  tempo: 19
+  areas: Fundamentos Matemáticos, Cálculo, Geometria Analítica e Matemática Discreta
+- nome: Tatiana Alves de Melo Valério
+  cursos:
+  - engenharia-de-software
+  titulacao: Doutorado
+  regime: Dedicação Exclusiva
+  tempo: 32
+  areas: Língua Inglesa e Metodologia Científica

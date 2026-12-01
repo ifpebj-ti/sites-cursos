@@ -71,6 +71,7 @@ docentes:
   regime: Dedicação Exclusiva
   tempo: 9
   areas: Arquitetura de Computadores, Redes de Computadores, Sistemas Distribuídos, Internet das Coisas e Inteligência Artificial
+  foto: img/docentes/hitalo-oliveira-da-silva.jpeg
 - nome: Hudson Marques da Silva
   cursos:
   - ads

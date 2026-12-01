@@ -6,6 +6,9 @@ on:
     paths-ignore:
       - "dados/**"
       - "fotos/**"
+      - "tccs/**"
+      - "discentes/**"
+      - "themes/ifpe-curso/static/tccs/**"
   workflow_dispatch:
 
 permissions:
@@ -36,13 +39,19 @@ jobs:
           python-version: "3.12"
 
       - name: Instalar dependências dos scripts
-        run: pip install --quiet pyyaml
+        run: pip install --quiet pyyaml openpyxl
+
+      - name: Verificar privacidade dos dados de discentes
+        run: python3 scripts/verificar_privacidade.py
 
       - name: Importar fotos das pastas de origem
         run: python3 scripts/importar_fotos.py
 
       - name: Sincronizar docentes a partir da fonte central
         run: python3 scripts/sincronizar_docentes.py
+
+      - name: Gerar catálogo de TCCs
+        run: python3 scripts/vincular_tccs.py
 
       - name: Instalar Hugo
         uses: peaceiris/actions-hugo@v3

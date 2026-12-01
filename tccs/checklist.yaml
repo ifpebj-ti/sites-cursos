@@ -1,0 +1,45 @@
+# Checklist da auditoria de TCCs.
+# Os documentos assinados devem ficar em tccs/processos/<curso>/<semestre>/<slug>/
+# e não são versionados nem publicados.
+termos:
+  - chave: termo_deposito
+    rotulo: "Termo de Depósito"
+    obrigatorio: true
+    nomes:
+      - "termo-deposito"
+      - "termo-de-deposito"
+      - "termo-deposito-tcc"
+  - chave: termo_compromisso
+    rotulo: "Termo de Compromisso de Orientação"
+    obrigatorio: true
+    nomes:
+      - "termo-compromisso"
+      - "termo-de-compromisso"
+      - "termo-compromisso-orientacao"
+  - chave: termo_responsabilidade
+    rotulo: "Termo de Compromisso e Responsabilidade do Orientando"
+    obrigatorio: true
+    nomes:
+      - "termo-responsabilidade"
+      - "termo-responsabilidade-orientando"
+      - "termo-compromisso-responsabilidade"
+  - chave: ficha_avaliacao
+    rotulo: "Ficha Avaliativa"
+    obrigatorio: true
+    nomes:
+      - "ficha-avaliacao"
+      - "ficha-avaliativa"
+      - "ficha-avaliativa-tcc"
+  - chave: ata_defesa
+    rotulo: "Ata de Defesa"
+    obrigatorio: true
+    nomes:
+      - "ata-defesa"
+      - "ata"
+  - chave: autorizacao_publicacao
+    rotulo: "Autorização de Publicação no RI"
+    obrigatorio: false
+    nomes:
+      - "autorizacao-publicacao"
+      - "autorizacao-ri"
+      - "termo-autorizacao"

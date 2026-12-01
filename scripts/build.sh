@@ -17,6 +17,7 @@ fi
 
 python3 scripts/importar_fotos.py
 python3 scripts/sincronizar_docentes.py
+python3 scripts/vincular_tccs.py
 
 rm -rf public
 mkdir -p public

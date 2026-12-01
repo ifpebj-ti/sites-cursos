@@ -17,6 +17,20 @@ As informações são publicadas para:
 - facilitar o contato profissional por meio de links acadêmicos e profissionais;
 - divulgar a comunidade acadêmica do curso.
 
+## Estatísticas do curso
+
+Independentemente deste termo, o portal publica **apenas dados agregados** que não
+permitem identificar estudantes. Os totais ficam em um arquivo próprio, só com números,
+e a relação nominal só recebe quem autorizou a publicação. Exemplos de dados publicados:
+
+- quantidade de estudantes em curso e de egressos;
+- número de turmas e de anos de ingresso;
+- totais por ano de ingresso e por turma.
+
+Esses totais são divulgados com base no art. 12 da LGPD, que exclui os dados anonimizados
+do conceito de dado pessoal, e atendem ao dever de transparência da administração pública.
+Nenhum nome, foto ou link é publicado por essa via.
+
 ## Dados que podem ser publicados
 
 - nome completo;

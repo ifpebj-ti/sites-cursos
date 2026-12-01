@@ -1,0 +1,157 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+{{- $data := site.Data.tccs | default (dict) -}}
+{{- $tccs := $data.tccs | default (slice) -}}
+{{- $meta := $data.meta | default (dict) -}}
+{{- $curso := site.Data.curso.curso.nome_curto | default "curso" -}}
+{{- $anos := slice -}}
+{{- range $tccs -}}{{- with .ano -}}{{ if not (in $anos .) }}{{ $anos = $anos | append . }}{{ end }}{{ end -}}{{- end -}}
+<div class="container page-body tcc-page">
+  <section class="tcc-intro">
+    <div>
+      <span class="eyebrow">Acervo de TCCs</span>
+      <h2>Depósito, preservação e consulta</h2>
+      <p class="page-hero__lede">
+        Este espaço reúne os Trabalhos de Conclusão de Curso aprovados no curso de
+        {{ $curso }}, com seus autores, orientadores, resumos e arquivos.
+      </p>
+      {{- if eq site.Params.curso_id "ads" }}
+      <p class="small">O TCC é componente curricular do 6º período, com suporte de Metodologia Científica.</p>
+      {{- else }}
+      <p class="small">O TCC é desenvolvido nos componentes Metodologia de Pesquisa I e II, no 7º e 8º períodos.</p>
+      {{- end }}
+    </div>
+    <div class="tcc-intro__actions">
+      <a class="btn btn--primary" href="#documentos">Documentos e modelos</a>
+      <a class="btn btn--secondary" href="#deposito">Como depositar</a>
+    </div>
+  </section>
+
+  {{- if $tccs }}
+  <div class="tcc-stats" aria-label="Resumo dos TCCs">
+    <div class="tcc-stat"><strong>{{ len $tccs }}</strong><span>TCCs catalogados</span></div>
+    <div class="tcc-stat"><strong>{{ len $anos }}</strong><span>anos com defesas</span></div>
+    <div class="tcc-stat">
+      <strong>{{ len (where $tccs "discente_slug" "!=" "") }}</strong>
+      <span>{{ if eq (len (where $tccs "discente_slug" "!=" "")) 1 }}autor com perfil vinculado{{ else }}autores com perfil vinculado{{ end }}</span>
+    </div>
+  </div>
+  {{- end }}
+
+  {{- if not $tccs }}
+  <div class="callout callout--info">
+    <p class="callout__title">Nenhum TCC depositado ainda</p>
+    <p>
+      O catálogo será preenchido à medida que os trabalhos forem aprovados e depositados.
+      Consulte as instruções para enviar um TCC.
+    </p>
+    <p><a href="#deposito">Ver o processo de depósito</a></p>
+  </div>
+  {{- end }}
+
+  {{- range collections.Reverse (sort $anos) }}
+  {{- $ano := . }}
+  {{- $doAno := where $tccs "ano" $ano }}
+  <section class="tcc-year" id="ano-{{ $ano }}">
+    <div class="section-heading">
+      <div><span class="eyebrow">Defesas</span><h2>{{ $ano }}</h2></div>
+      <span class="tag">{{ len $doAno }} {{ if eq (len $doAno) 1 }}trabalho{{ else }}trabalhos{{ end }}</span>
+    </div>
+    <div class="tcc-grid">
+      {{- range $doAno }}
+      {{- $orientador := .orientador -}}
+      {{- $orientadorSlug := .orientador_slug -}}
+      {{- $coorientador := .coorientador -}}
+      {{- $coorientadorSlug := .coorientador_slug -}}
+      {{- $pdf := .pdf_url -}}
+      {{- if and $pdf (not (hasPrefix $pdf "http")) }}{{ $pdf = $pdf | relURL }}{{ end -}}
+      <article class="tcc-card">
+        <div class="tcc-card__meta">
+          <span class="tcc-year-tag">{{ .semestre | default .ano }}</span>
+          {{- with .doi }}<span class="muted">DOI {{ . }}</span>{{ end }}
+        </div>
+        <h3 class="tcc-card__title">{{ .titulo }}</h3>
+        <p class="tcc-card__authors">
+          <strong>
+            {{- $autores := .autores -}}
+            {{- if $autores -}}
+              {{- range $i, $a := $autores -}}
+                {{- if $i }}; {{ end -}}
+                {{- if $a.slug -}}
+                  <a href="{{ "discentes/" | relURL }}#aluno-{{ $a.slug }}">{{ $a.nome }}</a>
+                {{- else }}{{ $a.nome }}{{ end -}}
+              {{- end -}}
+            {{- else if .discente_slug -}}
+              <a href="{{ "discentes/" | relURL }}#aluno-{{ .discente_slug }}">{{ .autor }}</a>
+            {{- else }}{{ .autor }}{{ end -}}
+          </strong>
+          {{- with $orientador }}<span> · Orientação: {{ if $orientadorSlug }}<a href="{{ printf "docentes/%s/" $orientadorSlug | relURL }}">{{ $orientador }}</a>{{ else }}{{ $orientador }}{{ end }}</span>{{ end }}
+          {{- with $coorientador }}<span> · Coorientação: {{ if $coorientadorSlug }}<a href="{{ printf "docentes/%s/" $coorientadorSlug | relURL }}">{{ $coorientador }}</a>{{ else }}{{ $coorientador }}{{ end }}</span>{{ end }}
+        </p>
+        {{- with .resumo }}<details class="tcc-abstract"><summary>Resumo</summary><p>{{ . }}</p></details>{{ end }}
+        {{- with .palavras_chave }}<ul class="tcc-keywords">{{- range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+        <div class="tcc-actions">
+          {{- with $pdf }}<a class="btn btn--primary btn--sm" href="{{ . }}" target="_blank" rel="noopener">Abrir PDF</a>{{ end }}
+          {{- with .doi }}<a class="btn btn--secondary btn--sm" href="https://doi.org/{{ . }}" target="_blank" rel="noopener">DOI</a>{{ end }}
+        </div>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  <section class="tcc-documents" id="documentos">
+    <span class="eyebrow">Documentos</span>
+    <h2>Documentos e modelos</h2>
+    <p class="small">Materiais institucionais para orientação, acompanhamento, avaliação e depósito.</p>
+    <ul class="tcc-doc-list">
+      <li><a href="{{ "tccs/documentos/termo-de-deposito-do-tcc.docx" | relURL }}">Termo de depósito do TCC</a></li>
+      <li><a href="{{ "tccs/documentos/termo-de-compromisso-de-orientacao.docx" | relURL }}">Termo de compromisso de orientação</a></li>
+      <li><a href="{{ "tccs/documentos/termo-de-compromisso-de-orientacao-voluntaria.docx" | relURL }}">Termo de compromisso de orientação voluntária</a></li>
+      <li><a href="{{ "tccs/documentos/termo-de-compromisso-e-responsabilidade-do-orientando.docx" | relURL }}">Termo de compromisso e responsabilidade do orientando</a></li>
+      <li><a href="{{ "tccs/documentos/termo-de-substituicao-de-orientacao.docx" | relURL }}">Termo de substituição de orientação</a></li>
+      <li><a href="{{ "tccs/documentos/termo-de-afastamento-de-orientacao.docx" | relURL }}">Termo de afastamento de orientação</a></li>
+      <li><a href="{{ "tccs/documentos/ficha-avaliativa-do-tcc.docx" | relURL }}">Ficha avaliativa do TCC</a></li>
+      <li><a href="{{ "tccs/documentos/ficha-de-acompanhamento-do-tcc.docx" | relURL }}">Ficha de acompanhamento do TCC</a></li>
+      <li><a href="{{ "tccs/documentos/cronograma-de-atividades-de-encontros.docx" | relURL }}">Cronograma de atividades e encontros</a></li>
+      <li><a href="{{ "tccs/modelos/modelo-latex.pdf" | relURL }}">Modelo de TCC em LaTeX</a></li>
+      <li><a href="{{ "tccs/modelo-catalogo.xlsx" | relURL }}">Modelo do catálogo em planilha (XLSX)</a></li>
+      {{- if ne site.Params.curso_id "ads" }}
+      <li><a href="{{ "tccs/areas-de-orientacao/2022.pdf" | relURL }}">Áreas de orientação — Engenharia (2022)</a></li>
+      {{- else }}
+      <li class="tcc-doc-note">Áreas de orientação: consulte a <a href="{{ "docentes/" | relURL }}">página de docentes</a> e a coordenação de ADS.</li>
+      {{- end }}
+    </ul>
+  </section>
+
+  <section class="tcc-deposit" id="deposito">
+    <span class="eyebrow">Depósito</span>
+    <h2>Como depositar um TCC</h2>
+    <ol class="tcc-steps">
+      <li><strong>Reúna o arquivo final:</strong> PDF aprovado pela banca, com o termo de depósito assinado.</li>
+      <li><strong>Adicione o PDF:</strong> em <code>themes/ifpe-curso/static/tccs/acervo/&lt;semestre&gt;/&lt;slug&gt;/tcc.pdf</code>.</li>
+      <li><strong>Cadastre os metadados:</strong> preencha uma linha em <code>tccs/catalogo.xlsx</code>
+        (ou <code>tccs/catalogo.yaml</code>), indicando curso, autor, orientador, semestre, resumo e caminho do PDF.</li>
+      <li><strong>Atualize o site:</strong> rode <code>python3 scripts/vincular_tccs.py</code> e faça o build. O vínculo com autor e orientador é automático.</li>
+    </ol>
+    <p class="small">
+      O vínculo com o perfil do discente é feito pelo nome do autor. Para que o link apareça,
+      o estudante precisa estar cadastrado como egresso e ter consentimento aprovado na página
+      de discentes. O orientador é vinculado ao perfil docente quando cadastrado.
+    </p>
+    <p class="small">
+      Para a coordenação: os termos assinados, a ficha avaliativa e a ata de defesa devem ser
+      arquivados em <code>tccs/processos/&lt;curso&gt;/&lt;semestre&gt;/&lt;slug&gt;/</code>
+      e conferidos com <code>python3 scripts/avaliar_tccs.py</code>.
+    </p>
+  </section>
+
+  <footer class="page-body__footer">
+    <p class="small">
+      Catálogo local de TCCs do curso de {{ $curso }}. Consulte o Regulamento do TCC do IFPE
+      e a coordenação para dúvidas sobre depósito e avaliação.
+    </p>
+    <p class="small"><a href="{{ site.Home.RelPermalink }}">Voltar ao início</a></p>
+  </footer>
+</div>
+{{ end }}

@@ -1,0 +1,8 @@
+# Catálogo de TCCs gerado por scripts/vincular_tccs.py.
+# Fonte editável: tccs/catalogo.yaml. Não editar manualmente.
+meta:
+  catalogo: tccs/catalogo.yaml
+  curso: ads
+  atualizado_em: '2026-12-01'
+  total: 0
+tccs: []

@@ -44,6 +44,7 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 - **Página de Horários** por curso, com o horário semanal de cada período/turma e a distribuição de disciplinas por docente.
 - **Horário individual nos perfis docentes**, com disciplinas, dias, horários e carga horária do semestre.
 - **Página de Discentes** com turmas em andamento por ano de ingresso, egressos, honrarias e links opcionais de LinkedIn, ORCID e Lattes.
+- **Página de TCCs** para ADS e Engenharia, com catálogo local, PDFs, autores, orientadores, documentos e instruções de depósito.
 - **Retorno ao portal dos cursos** no cabeçalho, na trilha de navegação e no rodapé de todas as páginas dos cursos.
 - Página **Componentes curriculares** com tabela completa por período e ementário em `<details>` (funciona sem JavaScript e é adequada para impressão).
 - Identidade visual institucional: logotipo oficial do IFPE no cabeçalho e no rodapé, favicon derivado do símbolo e imagens Open Graph com a marca.
@@ -60,9 +61,22 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 │   ├── atualizar-resumos.yml        # atualização mensal dos resumos (ORCID/Lattes)
 │   ├── importar-planilhas.yml       # importa horários e distribuição docente
 │   ├── importar-fotos.yml           # copia fotos e atualiza vínculos
+│   ├── atualizar-tccs.yml           # gera os catálogos locais de TCCs
+│   ├── validar-tccs.yml             # audita catálogo, PDFs e fluxo público
 │   └── sincronizar-docentes.yml     # distribui o cadastro central entre os cursos
 ├── dados/
 │   └── docentes.yaml                # fonte única do corpo docente
+├── docentes/                        # privado: planilha de trabalho (ignorada pelo Git)
+│   └── modelo-catalogo.xlsx         # modelo vazio, versionado
+├── discentes/                       # privado: planilha de trabalho (ignorada pelo Git)
+│   ├── catalogo.xlsx                # catálogo de discentes (não versionado)
+│   ├── catalogo.yaml                # alternativa em texto (não versionada)
+│   └── modelo-catalogo.xlsx         # modelo vazio, versionado
+├── tccs/
+│   ├── catalogo.yaml                # catálogo de TCCs (versionado)
+│   ├── catalogo.xlsx                # planilha de trabalho (não versionada)
+│   ├── checklist.yaml               # documentos exigidos na auditoria
+│   └── processos/                   # privado: termos, ficha e ata (ignorado)
 ├── fotos/
 │   ├── docentes/                    # originais dos docentes
 │   └── discentes/<curso>/           # originais dos discentes
@@ -81,13 +95,19 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 │   ├── importar_planilhas.py        # lê horários/cargas e grava os YAMLs
 │   ├── importar_fotos.py            # copia fotos e atualiza os links nos YAMLs
 │   ├── processar_termos.py          # extrai termos, gera planilha e publica consentimentos
+│   ├── sincronizar_discentes.py     # gera o cadastro de discentes por curso
+│   ├── docentes_catalogo.py         # leitura/escrita do catálogo de docentes
+│   ├── discentes_catalogo.py        # leitura/escrita do catálogo de discentes
+│   ├── vincular_tccs.py             # importa TCCs e vincula autores/orientadores
+│   ├── avaliar_tccs.py              # audita a completude do fluxo de TCCs
+│   ├── catalogo_comum.py            # utilitários de planilha compartilhados
 │   ├── sincronizar_docentes.py      # distribui o cadastro central entre os cursos
 │   └── requirements.txt
 ├── sites/
 │   ├── portal/                      # portal de entrada
 │   ├── ads/                         # site de ADS
 │   └── engenharia-de-software/      # site de Engenharia de Software
-└── themes/ifpe-curso/               # tema compartilhado (CSS, JS, layouts, shortcodes)
+└── themes/ifpe-curso/               # tema compartilhado (CSS, JS, layouts, imagens e acervo TCC)
 ```
 
 Cada site tem a mesma organização interna:
@@ -100,14 +120,17 @@ sites/ads/
 │   │   ├── _index.md                # listagem do corpo docente
 │   │   └── _content.gotmpl          # gera uma página por docente
 │   ├── discentes.md                 # turmas, egressos e honrarias
+│   ├── tccs.md                      # catálogo de TCCs
 │   ├── termo-de-consentimento-discentes.md  # termo exigido para publicar discentes
 │   └── horarios.md                  # página de horários e distribuição
 ├── data/                            # dados editáveis em YAML
 │   ├── curso.yaml                   # nome, resolução, KPIs, navegação, links
 │   ├── matriz.yaml                  # matriz curricular (fonte única)
 │   ├── docentes.yaml                # gerado a partir de dados/docentes.yaml
-│   ├── discentes.yaml               # turmas, egressos, honrarias e links
+│   ├── discentes.yaml               # gerado: apenas estudantes autorizados
+│   ├── discentes_agregados.yaml     # gerado: apenas contagens
 │   ├── consentimentos.yaml          # autorizações aprovadas (gerado)
+│   ├── tccs.yaml                    # catálogo de TCCs (gerado)
 │   ├── resumos.yaml                 # resumos automáticos (gerado pelo script)
 │   ├── horarios.yaml                # horário semanal por período (gerado)
 │   ├── distribuicao.yaml            # disciplinas e carga por docente (gerado)
@@ -228,6 +251,10 @@ Depois de editar, rode `./scripts/check.sh` e confira a matriz no navegador.
 | `data/docentes.yaml` | **Gerado** a partir de [dados/docentes.yaml](dados/docentes.yaml); não editar. O cadastro central contém `cursos` e `coordenacao` por docente. |
 | `data/discentes.yaml` | Turmas, egressos, honrarias, links e configuração do consentimento. Os dados só são renderizados se o termo existir e estiver vigente. |
 | `data/consentimentos.yaml` | **Gerado** por `processar_termos.py`; contém apenas autorizações aprovadas, com versão, data e permissões de foto/links. |
+| `data/tccs.yaml` | **Gerado** por `vincular_tccs.py` a partir de `tccs/catalogo.yaml`. |
+| `dados/docentes.yaml` | Fonte central **versionada**. Pode ser gerada a partir de `docentes/catalogo.xlsx` com `--converter`. |
+| `data/discentes.yaml` | **Gerado** por `sincronizar_discentes.py`; contém apenas estudantes com consentimento aprovado. |
+| `data/discentes_agregados.yaml` | **Gerado**; apenas contagens (sem nomes) usadas no panorama da página de discentes. |
 | `data/resumos.yaml` | Resumos acadêmicos gerados automaticamente a partir de ORCID e Lattes. **Não é necessário editar manualmente**: o workflow mensal atualiza o arquivo. |
 | `data/horarios.yaml` | Horário semanal por período e turma, gerado a partir da planilha do semestre. **Não editar manualmente**. |
 | `data/distribuicao.yaml` | Disciplinas, dias e carga horária por docente no semestre, gerados a partir das planilhas. **Não editar manualmente**. |
@@ -478,9 +505,168 @@ honrarias:
 Para egressos, acrescente `ano_conclusao`. O LinkedIn aceita URL completa ou apenas o identificador;
 ORCID e Lattes aceitam ID ou URL. A página é somente leitura e não cria perfis individuais.
 
+### TCCs
+
+A página `/tccs/` está disponível nos dois cursos e consulta o catálogo local, que pode
+ser mantido em [YAML](tccs/catalogo.yaml) ou em **planilha**
+(`tccs/catalogo.xlsx`). Se os dois existirem, a planilha tem prioridade. Os PDFs e documentos ficam em
+`themes/ifpe-curso/static/tccs/`; os documentos genéricos são compartilhados e o material específico de Engenharia fica em `sites/engenharia-de-software/static/tccs/`.
+
+A página exibe:
+
+- catálogo por ano, com título, autor, orientador e coorientador;
+- resumo e palavras-chave;
+- link para o PDF;
+- link do autor para o perfil de discente/egresso, quando houver consentimento aprovado;
+- link do orientador para o perfil docente;
+- documentos, fichas e modelos para download.
+
+Cada entrada do catálogo informa o curso:
+
+```yaml
+tccs:
+  - curso: "engenharia-de-software"   # ou "ads"
+    titulo: "Título"
+    autor: "Nome do discente"
+    orientador: "Nome do docente"
+    ano: 2026
+    semestre: "2026.2"
+    resumo: "Resumo"
+    palavras_chave: ["TCC"]
+    pdf: "acervo/2026.2/slug/tcc.pdf"
+```
+
+O PDF deve ser salvo em
+`themes/ifpe-curso/static/tccs/acervo/<semestre>/<slug>/tcc.pdf`.
+
+Para quem não usa YAML, o catálogo pode ser preenchido na planilha
+[modelo-catalogo.xlsx](themes/ifpe-curso/static/tccs/modelo-catalogo.xlsx), salva como
+`tccs/catalogo.xlsx`. O modelo tem lista suspensa de curso, aba de instruções e aceita
+autores separados por `;` para duplas ou grupos.
+
+Atualização:
+
+```bash
+python3 scripts/vincular_tccs.py
+./scripts/build.sh
+```
+
+O workflow [atualizar-tccs.yml](.github/workflows/atualizar-tccs.yml) roda quando o catálogo
+ou os arquivos de TCC mudam, e também mensalmente/manualmente.
+
+A auditoria do fluxo verifica catálogo, PDF final, seções do trabalho, vínculos e termos
+assinados:
+
+```bash
+python3 scripts/avaliar_tccs.py
+```
+
+No CI, o workflow [validar-tccs.yml](.github/workflows/validar-tccs.yml) audita apenas a
+parte pública, com `--sem-termos`. Os termos assinados ficam em `tccs/processos/`, pasta
+privada e ignorada pelo Git.
+
+Os documentos originais do antigo repositório foram importados; consulte
+[docs/tccs/README.md](docs/tccs/README.md).
+
+> O catálogo começa vazio. Nenhum TCC fictício foi incluído.
+
+### Discentes: agregados e relação nominal
+
+A página `/discentes/` publica **dois níveis distintos**, com bases legais diferentes:
+
+| Nível | Conteúdo | Base legal | Depende de termo? |
+| --- | --- | --- | --- |
+| Panorama | totais por ano e por turma, em curso, egressos, turmas | LGPD, art. 12 (dado agregado não identificável) | Não |
+| Relação nominal | nome, turma, situação, foto, links, honrarias | LGPD, art. 7º, I (consentimento) + LAI, art. 31, §1º, II | Sim |
+
+O panorama é publicado sempre, inclusive quando o termo não está vigente. A relação
+nominal só aparece com termo vigente **e** consentimento individual aprovado para a
+versão corrente.
+
+Motivo: nome, turma e ano de ingresso **não são dados sensíveis** (LGPD, art. 5º, II),
+mas continuam sendo dados pessoais. Como não há previsão legal que obrigue o portal a
+publicar relação nominal de discentes, a divulgação aberta depende de consentimento
+expresso, nos termos do art. 31 da Lei de Acesso à Informação.
+
+Para ocultar também os totais, use `agregados: false` em `data/discentes.yaml`.
+
+Campos que **não** devem ser publicados em nenhum nível: CPF, matrícula, endereço,
+telefone, e-mail pessoal, notas, e situação de evasão ou reprovação.
+
+### Catálogo por planilha: docentes, discentes e TCCs
+
+Os três catálogos aceitam uma **planilha local como entrada opcional**. Ela nunca é
+versionada: o que vai para o repositório é o YAML convertido.
+
+| Catálogo | Planilha (privada) | YAML versionado | Comando |
+| --- | --- | --- | --- |
+| Docentes | `docentes/catalogo.xlsx` | `dados/docentes.yaml` | `sincronizar_docentes.py --converter` |
+| Discentes | `discentes/catalogo.xlsx` | `sites/*/data/discentes*.yaml` | `sincronizar_discentes.py` |
+| TCCs | `tccs/catalogo.xlsx` | `tccs/catalogo.yaml` | `vincular_tccs.py --converter` |
+
+Gere qualquer modelo com `--gerar-modelo`:
+
+```bash
+python3 scripts/sincronizar_docentes.py --gerar-modelo
+python3 scripts/sincronizar_discentes.py --gerar-modelo
+python3 scripts/vincular_tccs.py --gerar-modelo
+```
+
+A conversão é **explícita**: sem `--converter`, docentes e TCCs usam o YAML e apenas avisam
+que existe uma planilha. Discentes usa a planilha automaticamente, porque a saída dela é o
+próprio YAML do site.
+
+Todas as conversões seguem as mesmas regras:
+
+- campos preenchidos na planilha atualizam o YAML;
+- células vazias preservam o valor existente (foto, posição, identificadores);
+- registros ausentes da planilha são mantidos, salvo `--remover-ausentes`;
+- cada execução lista o que entrou, mudou, permaneceu ou saiu;
+- `--dry-run` mostra o resultado sem gravar.
+
+### Cadastro de discentes por planilha privada
+
+A planilha é privada e o YAML público é **filtrado**: só entram estudantes com consentimento
+aprovado. Os totais vão para um arquivo separado, apenas com números.
+
+```text
+discentes/catalogo.xlsx                        # privado (ignorado pelo Git)
+        │
+        ▼  sincronizar_discentes.py
+sites/<curso>/data/discentes.yaml              # apenas autorizados
+sites/<curso>/data/discentes_agregados.yaml    # apenas contagens
+```
+
+O script [verificar_privacidade.py](scripts/verificar_privacidade.py) falha se algum nome
+aparecer no YAML público sem autorização vigente. Ele roda no `check.sh` e no deploy.
+
+A planilha de trabalho fica em `discentes/catalogo.xlsx`, **ignorada pelo Git** para não
+expor dados pessoais. O que é versionado é apenas o YAML gerado.
+
+```bash
+python3 scripts/sincronizar_discentes.py --gerar-modelo     # cria o modelo vazio
+python3 scripts/sincronizar_discentes.py --dry-run          # mostra o diff
+python3 scripts/sincronizar_discentes.py                    # grava os YAMLs
+```
+
+A conversão compara com o YAML existente:
+
+- registros novos são adicionados;
+- registros existentes recebem apenas os campos preenchidos na planilha;
+- células vazias preservam o valor do YAML, como a foto cadastrada pelo importador;
+- registros ausentes da planilha são mantidos, salvo `--remover-ausentes`;
+- o bloco `consentimento` é sempre preservado.
+
+O único campo sensível à grafia é o **nome**, usado para localizar a autorização em
+`data/consentimentos.yaml`. A comparação é feita por slug, tolerando acentos e caixa.
+
+A conversão é uma etapa **local e explícita**: `build.sh`, `dev.sh` e o deploy não a executam,
+porque a planilha não existe no repositório. Instruções completas em
+[docs/discentes/README.md](docs/discentes/README.md).
+
 ### Consentimento por discente
 
-A página `/discentes/` tem dois níveis de proteção:
+A relação nominal tem dois níveis de proteção:
 
 1. **Termo institucional publicado e vigente**, configurado em `data/discentes.yaml`.
 2. **Consentimento individual aprovado**, gerado em `data/consentimentos.yaml`.

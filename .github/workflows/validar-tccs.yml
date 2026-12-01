@@ -1,0 +1,37 @@
+name: Validar TCCs
+
+on:
+  push:
+    paths:
+      - "tccs/**"
+      - "themes/ifpe-curso/static/tccs/**"
+      - "sites/*/static/tccs/**"
+      - "scripts/avaliar_tccs.py"
+  pull_request:
+    paths:
+      - "tccs/**"
+      - "themes/ifpe-curso/static/tccs/**"
+      - "sites/*/static/tccs/**"
+      - "scripts/avaliar_tccs.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  auditar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install --quiet pyyaml pypdf openpyxl
+
+      - name: Auditar catálogo público
+        run: python3 scripts/avaliar_tccs.py --sem-termos --strict

@@ -25,6 +25,7 @@ fi
 
 python3 scripts/importar_fotos.py
 python3 scripts/sincronizar_docentes.py
+python3 scripts/vincular_tccs.py
 
 echo "Servindo $SITE em http://localhost:${PORT}/ (Ctrl+C para parar)"
 exec hugo server --source "$SOURCE" --port "$PORT" --baseURL "http://localhost:${PORT}/" --disableFastRender

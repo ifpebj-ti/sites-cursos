@@ -1,0 +1,16 @@
+# Catálogo local de Trabalhos de Conclusão de Curso.
+#
+# Este arquivo é uma das duas formas de manter o catálogo. A outra é a planilha
+# tccs/catalogo.xlsx, indicada para quem não usa YAML. Se as duas existirem, a
+# planilha tem prioridade. Gere o modelo com:
+#   python3 scripts/vincular_tccs.py --gerar-modelo
+# O PDF correspondente deve ficar em:
+#   themes/ifpe-curso/static/tccs/acervo/<semestre>/<slug>/tcc.pdf
+#
+# Campos:
+#   curso: "ads" ou "engenharia-de-software"
+#   titulo, autor, orientador, coorientador, ano, semestre, resumo
+#   palavras_chave: lista
+#   pdf: caminho relativo à pasta static/tccs, ex.: acervo/2026.2/slug/tcc.pdf
+#   doi: DOI sem o prefixo https://doi.org/
+tccs: []

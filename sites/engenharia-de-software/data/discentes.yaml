@@ -4,7 +4,8 @@
 # consentimento:
 #   termo: "termo-de-consentimento-discentes"  # página que precisa existir
 #   versao: "2026-11-30"
-#   vigente: true                               # false oculta todos os dados
+#   vigente: true                               # false oculta os dados individuais
+#   agregados: true                             # false oculta também os totais
 #
 # Campos:
 #   nome: nome completo
@@ -44,6 +45,7 @@ consentimento:
   termo: "termo-de-consentimento-discentes"
   versao: "2026-11-30"
   vigente: true
+  agregados: true
 
 discentes: []
 honrarias: []

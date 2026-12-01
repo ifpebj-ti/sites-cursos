@@ -31,3 +31,17 @@ __pycache__/
 !/termos/README.md
 !/termos/modelo/
 !/termos/modelo/**
+
+# Processos assinados e relatórios de auditoria de TCCs (privados)
+/tccs/processos/
+/tccs/relatorios/
+
+# Catálogo de discentes: fonte privada, não versionada (dados pessoais)
+/discentes/*.xlsx
+!/discentes/modelo-catalogo.xlsx
+/discentes/*.yaml
+
+# Catálogo de docentes e de TCCs: planilha local, não versionada
+/docentes/*.xlsx
+!/docentes/modelo-catalogo.xlsx
+/tccs/*.xlsx

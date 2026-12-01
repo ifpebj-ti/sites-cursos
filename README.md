@@ -361,12 +361,14 @@ O resumo acadêmico é composto automaticamente a partir de duas fontes pública
 
 - **ORCID** (`https://pub.orcid.org/v3.0/<id>/record`): biografia, formação, atuação, palavras-chave
   e produções recentes.
-- **Lattes**: o endpoint público de produção do Busca Textual
-  (`https://busca-cv-lattes-api.cnpq.br/busca-textual-api/v1/busca-curriculo/cv/<id>/producao`)
-  fornece a produção bibliográfica; o espelho do DGP/CNPq
-  (`https://dgp.cnpq.br/dgp/espelhorh/<id>`) fornece titulação, áreas, grupos e data de atualização.
+- **Lattes**: a API do Busca Textual fornece a **biografia** (`DADOS-GERAIS → RESUMO-CV`) e a
+  produção bibliográfica; o espelho do DGP/CNPq fornece titulação, áreas, grupos e data de
+  atualização do currículo.
+  - Biografia: `.../cv/<id>/estrutura`
+  - Produção: `.../cv/<id>/producao`
 
-As **cinco principais publicações** são escolhidas priorizando o marcador de relevância do Lattes,
+A biografia em português do Lattes é usada como texto principal do resumo; se não existir, o
+ORCID é usado como fallback. As **cinco principais publicações** são escolhidas priorizando o marcador de relevância do Lattes,
 o ano, as citações e o tipo (artigo em periódico, livro/capítulo, trabalho em anais). Se o Lattes
 não retornar produção, o ORCID é usado como fallback. O script confere o nome retornado pelo Lattes
 com o cadastro do docente para evitar associar um identificador errado.

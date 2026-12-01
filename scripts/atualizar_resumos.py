@@ -346,14 +346,42 @@ def fetch_lattes_producao(session: requests.Session, lattes_id: str) -> list[dic
     return result
 
 
+def fetch_lattes_biografia(session: requests.Session, lattes_id: str) -> str:
+    try:
+        response = request(
+            session,
+            f"{LATTES_API}/{lattes_id}/estrutura",
+            headers={"Accept": "application/json"},
+        )
+        payload = response.json()
+        cvdoc = payload.get("cvdoc")
+        if isinstance(cvdoc, str):
+            cvdoc = json.loads(cvdoc)
+        dados = (cvdoc or {}).get("DADOS-GERAIS") or {}
+        resumo = dados.get("RESUMO-CV") or {}
+        if isinstance(resumo, str):
+            text = resumo
+        else:
+            text = (
+                resumo.get("TEXTO-RESUMO-CV-RH")
+                or resumo.get("TEXTO-RESUMO-CV-RH-EN")
+                or ""
+            )
+        return truncate_text(clean_text(text))
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ! Lattes {lattes_id}: biografia indisponível ({exc})", file=sys.stderr)
+        return ""
+
+
 def fetch_lattes(session: requests.Session, lattes_id: str, expected_name: str) -> dict[str, Any] | None:
     producao = fetch_lattes_producao(session, lattes_id)
+    biografia = fetch_lattes_biografia(session, lattes_id)
     try:
         response = request(session, f"https://dgp.cnpq.br/dgp/espelhorh/{lattes_id}")
     except Exception as exc:  # noqa: BLE001
-        if producao:
+        if producao or biografia:
             print(
-                f"  ! Lattes {lattes_id}: metadados do DGP indisponíveis; usando produção do Lattes.",
+                f"  ! Lattes {lattes_id}: metadados do DGP indisponíveis; usando biografia/produção do Lattes.",
                 file=sys.stderr,
             )
             return {
@@ -363,6 +391,7 @@ def fetch_lattes(session: requests.Session, lattes_id: str, expected_name: str) 
                 "areas": [],
                 "grupos": [],
                 "atualizado_lattes": "",
+                "biografia": biografia,
                 "producao": producao,
                 "consultado_em": TODAY,
             }
@@ -400,9 +429,9 @@ def fetch_lattes(session: requests.Session, lattes_id: str, expected_name: str) 
                 groups.append(f"{cells[0]} ({cells[1]})" if cells[1] else cells[0])
 
     if not fields and not areas and not groups:
-        if producao:
+        if producao or biografia:
             print(
-                f"  ! Lattes {lattes_id}: DGP sem metadados; usando produção do Lattes.",
+                f"  ! Lattes {lattes_id}: DGP sem metadados; usando biografia/produção do Lattes.",
                 file=sys.stderr,
             )
             return {
@@ -412,6 +441,7 @@ def fetch_lattes(session: requests.Session, lattes_id: str, expected_name: str) 
                 "areas": [],
                 "grupos": [],
                 "atualizado_lattes": "",
+                "biografia": biografia,
                 "producao": producao,
                 "consultado_em": TODAY,
             }
@@ -425,6 +455,7 @@ def fetch_lattes(session: requests.Session, lattes_id: str, expected_name: str) 
         "areas": areas,
         "grupos": dedupe(groups, 8),
         "atualizado_lattes": fields.get("Última atualização do Currículo Lattes", ""),
+        "biografia": biografia,
         "producao": producao,
         "consultado_em": TODAY,
     }
@@ -480,10 +511,13 @@ def build_summary(
         else:
             return None
 
-    resumo = orcid_text or lattes_text
+    lattes_bio = clean_text((lattes or {}).get("biografia", ""))
+    resumo = lattes_bio or orcid_text or lattes_text
     lattes_resumo = ""
-    if orcid_text and lattes_text and orcid_text.strip() != lattes_text.strip():
+    if lattes_text and lattes_text.strip() != resumo.strip():
         lattes_resumo = lattes_text
+    elif orcid_text and orcid_text.strip() != resumo.strip():
+        lattes_resumo = ""
 
     formacao = list(orcid.get("formacao", [])) if orcid else []
     if lattes and lattes.get("titulacao"):

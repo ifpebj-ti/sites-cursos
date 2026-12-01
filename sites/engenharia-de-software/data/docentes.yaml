@@ -62,6 +62,8 @@ docentes:
   tempo: 9
   areas: Arquitetura de Computadores, Redes de Computadores, Sistemas Distribuídos, Internet das Coisas e Inteligência Artificial
   foto: img/docentes/hitalo-oliveira-da-silva.jpeg
+  orcid: 0000-0002-1559-8776
+  lattes: '2588224608722394'
 - nome: Hudson Marques da Silva
   cursos:
   - ads

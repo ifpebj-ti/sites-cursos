@@ -1,0 +1,41 @@
+{{- $adapter := . -}}
+{{- $curso := site.Data.curso.curso.nome_curto -}}
+{{- $resumos := site.Data.resumos -}}
+{{- range site.Data.docentes.docentes -}}
+  {{- $nome := .nome -}}
+  {{- $slug := .slug | default (partial "slug.html" .nome) -}}
+  {{- $resumo := "" -}}
+  {{- with $resumos -}}
+    {{- with .docentes -}}
+      {{- range where . "nome" $nome -}}
+        {{- with .resumo }}{{ $resumo = . }}{{ end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $descricao := "" -}}
+  {{- if $resumo -}}
+    {{- $descricao = $resumo | truncate 158 "…" -}}
+  {{- else -}}
+    {{- $descricao = printf "Perfil acadêmico de %s, docente do curso de %s do IFPE Campus Belo Jardim." .nome $curso -}}
+  {{- end -}}
+  {{- $page := dict
+    "path" $slug
+    "title" .nome
+    "description" $descricao
+    "type" "docentes"
+    "params" (dict
+      "nome" .nome
+      "slug" $slug
+      "titulacao" .titulacao
+      "regime" .regime
+      "tempo" .tempo
+      "areas" .areas
+      "foto" .foto
+      "orcid" .orcid
+      "lattes" .lattes
+      "coordenador" .coordenador
+    )
+    "content" (dict "mediaType" "text/markdown" "value" "")
+  -}}
+  {{- $adapter.AddPage $page -}}
+{{- end -}}

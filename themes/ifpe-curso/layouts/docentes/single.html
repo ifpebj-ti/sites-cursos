@@ -1,0 +1,247 @@
+{{ define "main" }}
+{{- $p := .Params -}}
+{{- $nome := $p.nome -}}
+{{- $slug := $p.slug -}}
+{{- $iniciais := partial "iniciais.html" $nome -}}
+{{- $resumo := dict -}}
+{{- with site.Data.resumos -}}
+  {{- with .docentes -}}
+    {{- range where . "nome" $nome -}}{{- $resumo = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $foto := $p.foto -}}
+{{- $orcid := "" -}}{{ with $p.orcid }}{{ $orcid = printf "%v" . }}{{ end -}}
+{{- $lattes := "" -}}{{ with $p.lattes }}{{ $lattes = printf "%v" . }}{{ end -}}
+{{- $dist := dict -}}
+{{- with site.Data.distribuicao -}}
+  {{- with .docentes -}}
+    {{- range where . "nome" $nome -}}{{- $dist = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $sem := "" -}}
+{{- with site.Data.horarios -}}{{- with .meta -}}{{- $sem = .semestre -}}{{- end -}}{{- end -}}
+{{- $plan := dict -}}
+{{- with site.Data.planejamento -}}
+  {{- with .docentes -}}
+    {{- range where . "nome" $nome -}}{{- $plan = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $planSem := "" -}}
+{{- with site.Data.planejamento -}}{{- with .meta -}}{{- $planSem = .semestre_entrada -}}{{- end -}}{{- end -}}
+<header class="page-hero docente-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Trilha de navegação">
+      <ol>
+        <li><a href="{{ site.Home.RelPermalink }}">Início</a></li>
+        <li><a href="{{ "docentes/" | relURL }}">Docentes</a></li>
+        <li aria-current="page">{{ $nome }}</li>
+      </ol>
+    </nav>
+
+    <div class="docente-hero__grid">
+      <div class="docente-hero__media">
+        <span class="docente-hero__initials" aria-hidden="true">{{ $iniciais }}</span>
+        {{- with $foto }}
+          {{- $src := . }}
+          {{- if not (hasPrefix . "http") }}{{ $src = . | relURL }}{{ end }}
+          <img class="docente-hero__photo" src="{{ $src }}" alt="Foto de {{ $nome }}" width="448" height="448" loading="eager" decoding="async">
+        {{- end }}
+      </div>
+
+      <div class="docente-hero__body">
+        <span class="eyebrow">Corpo docente · {{ $p.titulacao }}</span>
+        <h1>{{ $nome }}</h1>
+        <p class="page-hero__lede">
+          {{ $p.titulacao }} · {{ $p.regime }}{{ if eq $p.regime "Dedicação Exclusiva" }} (DE){{ end }}
+          {{- with $p.tempo }} · {{ . }} anos de docência{{ end }}
+        </p>
+        {{- with $p.areas }}<p class="docente-hero__areas">{{ . }}</p>{{ end }}
+        {{- if $p.coordenador }}<p class="docente-hero__role"><span class="tag tag--accent">Coordenação do curso</span></p>{{ end }}
+        {{ partial "docente-links.html" (dict "nome" $nome "orcid" $orcid "lattes" $lattes) }}
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container page-layout">
+  <article class="page-body docente-page">
+    <p class="docente-page__back">
+      <a href="{{ "docentes/" | relURL }}">← Voltar para o corpo docente</a>
+    </p>
+
+    {{- if $dist }}
+    <section class="docente-semester" aria-labelledby="docente-semestre">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Atuação no semestre</span>
+          <h2 id="docente-semestre">Disciplinas e horários em {{ $sem }}</h2>
+        </div>
+        {{- with $dist.carga_horaria_semestre }}
+        <p class="docente-load"><strong>{{ partial "num.html" .ha }} h/a</strong> · {{ partial "num.html" .hr }} h/r</p>
+        {{- end }}
+      </div>
+
+      {{- with $dist.disciplinas }}
+      <h3>Disciplinas atribuídas</h3>
+      <ul class="docente-list">
+        {{- range . }}
+        <li>{{ .nome }} <span class="muted">· {{ .periodo }}º período · turma {{ .turma }} · {{ .turno }}</span></li>
+        {{- end }}
+      </ul>
+      {{- end }}
+
+      {{- with $dist.carga_aulas }}
+      <p class="small muted">Aulas no horário semanal: {{ partial "num.html" .ha }} h/a ({{ partial "num.html" .hr }} h/r). A carga total do planejamento pode incluir orientação, extensão e outras atividades.</p>
+      {{- end }}
+
+      {{- with $dist.dias }}
+      <h3>Horário semanal</h3>
+      <div class="docente-schedule">
+        {{- range . }}
+        <article class="docente-schedule__day">
+          <h4>{{ .nome }}</h4>
+          <ul>
+            {{- range .aulas }}
+            <li>
+              <span class="docente-schedule__time">{{ .inicio }}–{{ .fim }}</span>
+              <span class="docente-schedule__disc">{{ .disciplina }}</span>
+              <span class="muted">{{ .periodo }}º período</span>
+            </li>
+            {{- end }}
+          </ul>
+        </article>
+        {{- end }}
+      </div>
+      {{- end }}
+
+      <p class="small"><a href="{{ "horarios/" | relURL }}">Ver horário completo do curso →</a></p>
+    </section>
+    {{- else if $plan }}
+    <section class="docente-semester" aria-labelledby="docente-planejamento">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Planejamento · Turma {{ $planSem }}</span>
+          <h2 id="docente-planejamento">Disciplinas previstas</h2>
+        </div>
+      </div>
+      <p class="small">
+        Distribuição planejada para a turma que ingressa em {{ $planSem }}. Os horários semanais
+        serão publicados quando as aulas começarem.
+      </p>
+      <ul class="docente-list">
+        {{- range $plan.disciplinas }}
+        <li>{{ .nome }} <span class="muted">· {{ .periodo }}º período · {{ .semestre }}</span></li>
+        {{- end }}
+      </ul>
+      <p class="small"><a href="{{ "horarios/" | relURL }}#planejamento">Ver planejamento completo do curso →</a></p>
+    </section>
+    {{- else }}
+    <div class="callout callout--info">
+      <p class="callout__title">Sem atividades letivas registradas em {{ $sem }}</p>
+      {{- if site.Data.horarios.periodos }}
+      <p>Não há disciplinas atribuídas a este docente no semestre.</p>
+      {{- else }}
+      {{- with site.Data.horarios.meta.observacao }}<p>{{ . }}</p>{{ else }}<p>Não há disciplinas atribuídas a este docente no semestre.</p>{{ end }}
+      {{- end }}
+    </div>
+    {{- end }}
+
+    {{- if $resumo.resumo }}
+    <h2>Resumo acadêmico</h2>
+    <div class="docente-summary">{{ $resumo.resumo | markdownify }}</div>
+    {{- with $resumo.lattes_resumo }}
+    <div class="docente-summary docente-summary--secondary">{{ . | markdownify }}</div>
+    {{- end }}
+
+    {{- with $resumo.formacao }}
+    <h2>Formação acadêmica</h2>
+    <ul class="docente-list">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+
+    {{- with $resumo.atuacao }}
+    <h2>Atuação profissional</h2>
+    <ul class="docente-list">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+
+    {{- with $resumo.areas }}
+    <h2>Áreas de atuação</h2>
+    <ul class="docente-list docente-list--inline">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+
+    {{- with $resumo.grupos }}
+    <h2>Grupos de pesquisa</h2>
+    <ul class="docente-list">
+      {{- range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+
+    {{- with $resumo.producao }}
+    <h2>Produção recente</h2>
+    <ul class="docente-list">
+      {{- range . }}
+      <li>
+        {{- if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .titulo }}</a>{{ else }}{{ .titulo }}{{ end }}
+        {{- with .ano }} <span class="muted">({{ . }})</span>{{ end }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+
+    <p class="docente-page__source">
+      {{- $fontes := $resumo.fontes | default (slice) -}}
+      {{- if $fontes }}Resumo gerado automaticamente a partir de {{ delimit $fontes " e " }}{{ else }}Resumo gerado automaticamente a partir de ORCID e Lattes{{ end -}}
+      {{- with $resumo.atualizado_em }} em {{ . }}{{ end }}.
+      As informações podem estar incompletas ou desatualizadas; confirme nos perfis acadêmicos originais.
+    </p>
+    {{- else }}
+    <div class="callout callout--info">
+      <p class="callout__title">Resumo acadêmico em atualização</p>
+      <p>
+        Este perfil ainda não possui um resumo gerado automaticamente. O resumo é construído a
+        partir dos perfis ORCID e Lattes informados no cadastro e revisado periodicamente.
+      </p>
+      {{- if not (or $orcid $lattes) }}
+      <p>Os perfis acadêmicos deste docente ainda não foram cadastrados.</p>
+      {{- end }}
+    </div>
+    {{- end }}
+
+    {{- if or $orcid $lattes }}
+    <h2>Perfis acadêmicos</h2>
+    {{ partial "docente-links.html" (dict "nome" $nome "orcid" $orcid "lattes" $lattes) }}
+    {{- end }}
+  </article>
+</div>
+
+{{- $sameAs := slice -}}
+{{- with $orcid }}
+  {{- $url := . }}
+  {{- if hasPrefix . "http" }}{{ else if hasPrefix . "orcid.org" }}{{ $url = printf "https://%s" . }}{{ else }}{{ $url = printf "https://orcid.org/%s" . }}{{ end }}
+  {{- $sameAs = $sameAs | append $url }}
+{{- end -}}
+{{- with $lattes }}
+  {{- $url := . }}
+  {{- if hasPrefix . "http" }}{{ else if hasPrefix . "lattes.cnpq.br" }}{{ $url = printf "https://%s" . }}{{ else }}{{ $url = printf "http://lattes.cnpq.br/%s" . }}{{ end }}
+  {{- $sameAs = $sameAs | append $url }}
+{{- end -}}
+{{- $person := dict
+  "@context" "https://schema.org"
+  "@type" "Person"
+  "name" $nome
+  "jobTitle" "Professor(a) do Ensino Básico, Técnico e Tecnológico"
+  "description" ($resumo.resumo | default (printf "Perfil acadêmico de %s, docente do IFPE Campus Belo Jardim." $nome))
+  "url" .Permalink
+  "worksFor" (dict "@type" "CollegeOrUniversity" "name" "Instituto Federal de Pernambuco — Campus Belo Jardim")
+  "hasCredential" (dict "@type" "EducationalOccupationalCredential" "credentialCategory" $p.titulacao)
+  "sameAs" $sameAs
+-}}
+{{- with $foto }}{{ $person = merge $person (dict "image" (. | absURL)) }}{{ end -}}
+{{- with $resumo.areas }}{{ $person = merge $person (dict "knowsAbout" .) }}{{ end -}}
+<script type="application/ld+json">{{ $person | jsonify | safeJS }}</script>
+{{ end }}

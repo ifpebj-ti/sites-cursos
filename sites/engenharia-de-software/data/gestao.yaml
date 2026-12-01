@@ -2,7 +2,7 @@
 coordenacao:
   nome: "Prof. Me. João Almeida e Silva"
   titulacao: "Mestrado"
-  email: "coord.engenharia@belojardim.ifpe.edu.br"
+  email: "cces@belojardim.ifpe.edu.br"
   email_alternativo: "joao.almeida@belojardim.ifpe.edu.br"
   telefone: "(81) 3726-8700"
   sala: "Bloco A — Sala da Coordenação do Bloco de Engenharia de Software / ADS"
@@ -48,6 +48,6 @@ colegiado:
     reuniões ordinárias duas vezes por semestre e reuniões extraordinárias quando convocadas.
 
 contato:
-  email: "coord.engenharia@belojardim.ifpe.edu.br"
+  email: "cces@belojardim.ifpe.edu.br"
   telefone: "(81) 3726-8700"
   horario: "Atendimento presencial e remoto em horários divulgados pela coordenação."

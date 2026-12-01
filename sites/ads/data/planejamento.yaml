@@ -1,0 +1,297 @@
+# Planejamento de disciplinas por docente gerado por scripts/importar_planilhas.py. Não editar manualmente.
+meta:
+  curso: Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
+  semestre_entrada: '2027.1'
+  fonte: PLANEJAMENTO docentes TI - 8 períodos.xlsx
+  gerado_em: '2026-11-30'
+  observacao: Distribuição planejada para a turma que ingressa em 2027.1. É um planejamento sujeito a alterações; o horário semanal será publicado quando as aulas começarem.
+periodos:
+- numero: 1
+  semestre: '2027.1'
+  disciplinas:
+  - nome: Língua Inglesa
+    professor: Karlucy Farias de Sousa
+    docente_slug: karlucy-farias-de-sousa
+  - nome: Ética, Normas e Postura Profissional
+    professor: Pedro Felipe dos Santos Barros
+    docente_slug: pedro-felipe-dos-santos-barros
+  - nome: Fundamentos de Programação
+    professor: Gleydson Alves de Brito
+    docente_slug: gleydson-alves-de-brito
+  - nome: Fundamentos Matemáticos
+    professor: Francisco Ariaildo da Costa Sá Lucena
+    docente_slug: ''
+  - nome: Introdução à Computação
+    professor: Hitalo Oliveira da Silva
+    docente_slug: hitalo-oliveira-da-silva
+  - nome: Comunicação e Expressão
+    professor: TAFFAREL
+    docente_slug: ''
+- numero: 2
+  semestre: '2027.2'
+  disciplinas:
+  - nome: Matemática para Computação
+    professor: LEANDRO
+    docente_slug: ''
+  - nome: Programação Imperativa
+    professor: Levy de Souza Silva
+    docente_slug: levy-de-souza-silva
+  - nome: Organização e Arquitetura de Computadores
+    professor: Hitalo Oliveira da Silva
+    docente_slug: hitalo-oliveira-da-silva
+  - nome: Processo de Desenvolvimento de Software
+    professor: Nielso Candido de Oliveira Junior
+    docente_slug: ''
+  - nome: Banco de Dados
+    professor: João Samarone Alves de Lima
+    docente_slug: joao-samarone-alves-de-lima
+  - nome: Empreendedorismo e Inovação
+    professor: João Almeida e Silva
+    docente_slug: ''
+- numero: 3
+  semestre: '2028.1'
+  disciplinas:
+  - nome: Programação Orientada a Objetos
+    professor: Lucas Sampaio Leite
+    docente_slug: lucas-sampaio-leite
+  - nome: Estatística e Probabilidade Aplicada
+    professor: A definir
+    docente_slug: ''
+  - nome: Engenharia de Requisitos
+    professor: Gleydson Alves de Brito
+    docente_slug: gleydson-alves-de-brito
+  - nome: Sistemas Operacionais
+    professor: João Almeida e Silva
+    docente_slug: ''
+  - nome: Interação Humano-Computador
+    professor: Gleydson Alves de Brito
+    docente_slug: gleydson-alves-de-brito
+  - nome: Projeto de Banco de Dados
+    professor: João Samarone Alves de Lima
+    docente_slug: joao-samarone-alves-de-lima
+- numero: 4
+  semestre: '2028.2'
+  disciplinas:
+  - nome: Redes de Computadores
+    professor: Hitalo Oliveira da Silva
+    docente_slug: hitalo-oliveira-da-silva
+  - nome: Algoritmos e Estruturas de Dados
+    professor: Lucas Sampaio Leite
+    docente_slug: lucas-sampaio-leite
+  - nome: Verificação e Validação de Software
+    professor: Levy de Souza Silva
+    docente_slug: levy-de-souza-silva
+  - nome: Análise e Projeto de Software
+    professor: Guilherme José de Carvalho Cavalcanti
+    docente_slug: guilherme-jose-de-carvalho-cavalcanti
+  - nome: Programação para Internet
+    professor: Fábio Denilson de Oliveira Feliciano
+    docente_slug: fabio-denilson-de-oliveira-feliciano
+  - nome: Gerência de Projetos de Software
+    professor: Gleydson Alves de Brito
+    docente_slug: gleydson-alves-de-brito
+- numero: 5
+  semestre: '2029.1'
+  disciplinas:
+  - nome: Infraestrutura de TI para Sistemas na Internet
+    professor: Elton Bezerra Torres
+    docente_slug: elton-bezerra-torres
+  - nome: Segurança de Sistemas
+    professor: Lucas Sampaio Leite
+    docente_slug: lucas-sampaio-leite
+  - nome: Arquitetura de Software
+    professor: Levy de Souza Silva
+    docente_slug: levy-de-souza-silva
+  - nome: Sistemas Paralelos e Distribuídos
+    professor: Gleydson Alves de Brito
+    docente_slug: gleydson-alves-de-brito
+  - nome: Inteligência Computacional
+    professor: Hitalo Oliveira da Silva
+    docente_slug: hitalo-oliveira-da-silva
+  - nome: Projeto Integrador I
+    professor: Fábio Denilson de Oliveira Feliciano
+    docente_slug: fabio-denilson-de-oliveira-feliciano
+  - nome: Metodologia Científica
+    professor: GEORGE
+    docente_slug: ''
+- numero: 6
+  semestre: '2029.2'
+  disciplinas:
+  - nome: Programação para Dispositivos Móveis
+    professor: Lucas Sampaio Leite
+    docente_slug: lucas-sampaio-leite
+  - nome: Qualidade de Software
+    professor: Guilherme José de Carvalho Cavalcanti
+    docente_slug: guilherme-jose-de-carvalho-cavalcanti
+  - nome: Projeto Integrador II
+    professor: Nielso Candido de Oliveira Junior
+    docente_slug: ''
+  - nome: Trabalho de Conclusão de Curso
+    professor: José Almir Freire de Moura Júnior
+    docente_slug: jose-almir-freire-de-moura-junior
+  - nome: Optativa I
+    professor: Fábio Denilson de Oliveira Feliciano
+    docente_slug: fabio-denilson-de-oliveira-feliciano
+  - nome: Optativa II
+    professor: Gleydson Alves de Brito
+    docente_slug: gleydson-alves-de-brito
+docentes:
+- nome: Elton Bezerra Torres
+  slug: elton-bezerra-torres
+  disciplinas:
+  - nome: Infraestrutura de TI para Sistemas na Internet
+    periodo: 5
+    semestre: '2029.1'
+- nome: Fábio Denilson de Oliveira Feliciano
+  slug: fabio-denilson-de-oliveira-feliciano
+  disciplinas:
+  - nome: Programação para Internet
+    periodo: 4
+    semestre: '2028.2'
+  - nome: Projeto Integrador I
+    periodo: 5
+    semestre: '2029.1'
+  - nome: Optativa I
+    periodo: 6
+    semestre: '2029.2'
+- nome: Gleydson Alves de Brito
+  slug: gleydson-alves-de-brito
+  disciplinas:
+  - nome: Fundamentos de Programação
+    periodo: 1
+    semestre: '2027.1'
+  - nome: Engenharia de Requisitos
+    periodo: 3
+    semestre: '2028.1'
+  - nome: Interação Humano-Computador
+    periodo: 3
+    semestre: '2028.1'
+  - nome: Gerência de Projetos de Software
+    periodo: 4
+    semestre: '2028.2'
+  - nome: Sistemas Paralelos e Distribuídos
+    periodo: 5
+    semestre: '2029.1'
+  - nome: Optativa II
+    periodo: 6
+    semestre: '2029.2'
+- nome: Guilherme José de Carvalho Cavalcanti
+  slug: guilherme-jose-de-carvalho-cavalcanti
+  disciplinas:
+  - nome: Análise e Projeto de Software
+    periodo: 4
+    semestre: '2028.2'
+  - nome: Qualidade de Software
+    periodo: 6
+    semestre: '2029.2'
+- nome: Hitalo Oliveira da Silva
+  slug: hitalo-oliveira-da-silva
+  disciplinas:
+  - nome: Introdução à Computação
+    periodo: 1
+    semestre: '2027.1'
+  - nome: Organização e Arquitetura de Computadores
+    periodo: 2
+    semestre: '2027.2'
+  - nome: Redes de Computadores
+    periodo: 4
+    semestre: '2028.2'
+  - nome: Inteligência Computacional
+    periodo: 5
+    semestre: '2029.1'
+- nome: José Almir Freire de Moura Júnior
+  slug: jose-almir-freire-de-moura-junior
+  disciplinas:
+  - nome: Trabalho de Conclusão de Curso
+    periodo: 6
+    semestre: '2029.2'
+- nome: João Samarone Alves de Lima
+  slug: joao-samarone-alves-de-lima
+  disciplinas:
+  - nome: Banco de Dados
+    periodo: 2
+    semestre: '2027.2'
+  - nome: Projeto de Banco de Dados
+    periodo: 3
+    semestre: '2028.1'
+- nome: Karlucy Farias de Sousa
+  slug: karlucy-farias-de-sousa
+  disciplinas:
+  - nome: Língua Inglesa
+    periodo: 1
+    semestre: '2027.1'
+- nome: Levy de Souza Silva
+  slug: levy-de-souza-silva
+  disciplinas:
+  - nome: Programação Imperativa
+    periodo: 2
+    semestre: '2027.2'
+  - nome: Verificação e Validação de Software
+    periodo: 4
+    semestre: '2028.2'
+  - nome: Arquitetura de Software
+    periodo: 5
+    semestre: '2029.1'
+- nome: Lucas Sampaio Leite
+  slug: lucas-sampaio-leite
+  disciplinas:
+  - nome: Programação Orientada a Objetos
+    periodo: 3
+    semestre: '2028.1'
+  - nome: Algoritmos e Estruturas de Dados
+    periodo: 4
+    semestre: '2028.2'
+  - nome: Segurança de Sistemas
+    periodo: 5
+    semestre: '2029.1'
+  - nome: Programação para Dispositivos Móveis
+    periodo: 6
+    semestre: '2029.2'
+- nome: Pedro Felipe dos Santos Barros
+  slug: pedro-felipe-dos-santos-barros
+  disciplinas:
+  - nome: Ética, Normas e Postura Profissional
+    periodo: 1
+    semestre: '2027.1'
+- nome: Francisco Ariaildo da Costa Sá Lucena
+  slug: ''
+  disciplinas:
+  - nome: Fundamentos Matemáticos
+    periodo: 1
+    semestre: '2027.1'
+- nome: GEORGE
+  slug: ''
+  disciplinas:
+  - nome: Metodologia Científica
+    periodo: 5
+    semestre: '2029.1'
+- nome: João Almeida e Silva
+  slug: ''
+  disciplinas:
+  - nome: Empreendedorismo e Inovação
+    periodo: 2
+    semestre: '2027.2'
+  - nome: Sistemas Operacionais
+    periodo: 3
+    semestre: '2028.1'
+- nome: LEANDRO
+  slug: ''
+  disciplinas:
+  - nome: Matemática para Computação
+    periodo: 2
+    semestre: '2027.2'
+- nome: Nielso Candido de Oliveira Junior
+  slug: ''
+  disciplinas:
+  - nome: Processo de Desenvolvimento de Software
+    periodo: 2
+    semestre: '2027.2'
+  - nome: Projeto Integrador II
+    periodo: 6
+    semestre: '2029.2'
+- nome: TAFFAREL
+  slug: ''
+  disciplinas:
+  - nome: Comunicação e Expressão
+    periodo: 1
+    semestre: '2027.1'

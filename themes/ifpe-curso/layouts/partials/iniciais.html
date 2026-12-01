@@ -1,0 +1,10 @@
+{{- $nome := . -}}
+{{- $partes := split $nome " " -}}
+{{- $primeiro := index $partes 0 -}}
+{{- $ultimo := index $partes (sub (len $partes) 1) -}}
+{{- if in (slice "Júnior" "Junior" "Neto" "Filho" "Sobrinho") $ultimo -}}
+  {{- $ultimo = index $partes (sub (len $partes) 2) -}}
+{{- end -}}
+{{- $a := upper (replaceRE "^(.{1}).*$" "$1" $primeiro) -}}
+{{- $b := upper (replaceRE "^(.{1}).*$" "$1" $ultimo) -}}
+{{- return printf "%s%s" $a $b -}}

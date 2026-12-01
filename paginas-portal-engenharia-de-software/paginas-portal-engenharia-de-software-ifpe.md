@@ -294,7 +294,7 @@ A coordenação didático-pedagógica do Bacharelado em Engenharia de Software �
 * **Coordenador do Curso**: Prof. Me. João Almeida e Silva.
 * **Espaço Físico**: Sala da Coordenação do Bloco de Engenharia de Software / ADS (Bloco A).
 * **Carga Horária Dedicada**: 20 horas semanais exclusivas para a gestão do curso.
-* **Contato Institucional**: E-mail: `joao.almeida@belojardim.ifpe.edu.br` / `coord.engenharia@belojardim.ifpe.edu.br` | Telefone: (81) 3726-8700.
+* **Contato Institucional**: E-mail: `joao.almeida@belojardim.ifpe.edu.br` / `cces@belojardim.ifpe.edu.br` | Telefone: (81) 3726-8700.
 
 #### Núcleo Docente Estruturante (NDE)
 * **Portaria de Instituição**: Portaria CBLJ/IFPE nº 30/2026.

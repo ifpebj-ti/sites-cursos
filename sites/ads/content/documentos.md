@@ -28,4 +28,4 @@ Enquanto isso, consulte:
 
 ## Como sugerir correções
 
-O portal é versionado no GitHub e aceita contribuições da comunidade acadêmica. Se você encontrar divergência em um documento ou informação, entre em contato com a coordenação do curso pelo e-mail [coord.ads@belojardim.ifpe.edu.br](mailto:coord.ads@belojardim.ifpe.edu.br).
+O portal é versionado no GitHub e aceita contribuições da comunidade acadêmica. Se você encontrar divergência em um documento ou informação, entre em contato com a coordenação do curso pelo e-mail [ccads@belojardim.ifpe.edu.br](mailto:ccads@belojardim.ifpe.edu.br).

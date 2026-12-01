@@ -1,0 +1,76 @@
+name: Importar planilhas de horários
+
+on:
+  push:
+    paths:
+      - "planilhas/**"
+  workflow_dispatch:
+    inputs:
+      semestre:
+        description: "Semestre no formato AAAA.S (vazio: pasta mais recente)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: importar-planilhas
+  cancel-in-progress: true
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install -r scripts/requirements.txt
+
+      - name: Ler planilhas e gerar os dados do site
+        env:
+          SEMESTRE: ${{ inputs.semestre }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "${SEMESTRE:-}" ]; then
+            args+=(--semestre "$SEMESTRE")
+          fi
+          python scripts/importar_planilhas.py "${args[@]}"
+
+      - name: Commitar dados gerados
+        id: commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git add sites/*/data/horarios.yaml sites/*/data/distribuicao.yaml
+          if [ -f sites/ads/data/planejamento.yaml ]; then
+            git add sites/ads/data/planejamento.yaml
+          fi
+          if git diff --cached --quiet; then
+            echo "changes=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: importa horários e distribuição docente"
+          git push
+          echo "changes=true" >> "$GITHUB_OUTPUT"
+
+      - name: Disparar publicação
+        if: steps.commit.outputs.changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml

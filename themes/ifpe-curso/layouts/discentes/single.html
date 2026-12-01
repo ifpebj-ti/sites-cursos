@@ -1,0 +1,156 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+{{- $data := site.Data.discentes | default (dict) -}}
+{{- $discentes := $data.discentes | default (slice) -}}
+{{- $honrarias := $data.honrarias | default (slice) -}}
+{{- $cursando := slice -}}
+{{- $egressos := slice -}}
+{{- range $discentes -}}
+  {{- if eq (lower (.situacao | default "cursando")) "egresso" -}}
+    {{- $egressos = $egressos | append . -}}
+  {{- else -}}
+    {{- $cursando = $cursando | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $turmas := slice -}}
+{{- range $discentes -}}
+  {{- with .turma -}}{{ if not (in $turmas .) }}{{ $turmas = $turmas | append . }}{{ end }}{{ end -}}
+{{- end -}}
+<div class="container page-body student-page">
+  {{- if and (not $discentes) (not $honrarias) }}
+  <div class="callout callout--info">
+    <p class="callout__title">Informações de discentes em atualização</p>
+    <p>
+      A coordenação ainda não publicou a relação de turmas, egressos e honrarias deste curso.
+      As informações serão incluídas à medida que forem autorizadas pelos estudantes.
+    </p>
+    {{- with site.Data.curso.curso.coordenacao }}
+    <p><a href="mailto:{{ .email }}">Fale com a coordenação</a></p>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- if or $discentes $honrarias }}
+  <div class="student-stats" aria-label="Resumo dos discentes">
+    <div class="student-stat"><strong>{{ len $cursando }}</strong><span>em curso</span></div>
+    <div class="student-stat"><strong>{{ len $egressos }}</strong><span>egressos</span></div>
+    <div class="student-stat"><strong>{{ len $turmas }}</strong><span>turmas</span></div>
+    <div class="student-stat"><strong>{{ len $honrarias }}</strong><span>honrarias</span></div>
+  </div>
+  {{- end }}
+
+  {{- if $cursando }}
+  {{- $anos := slice -}}
+  {{- range $cursando -}}
+    {{- if not (in $anos .ano_ingresso) -}}{{- $anos = $anos | append .ano_ingresso -}}{{- end -}}
+  {{- end -}}
+  <section class="student-section" id="turmas">
+    <h2>Turmas em andamento</h2>
+    <p class="small">Estudantes matriculados, organizados por ano de ingresso e turma.</p>
+    {{- range collections.Reverse (sort $anos) }}
+    {{- $ano := . }}
+    {{- $doAno := where $cursando "ano_ingresso" $ano }}
+    <section class="student-year">
+      <h3>{{ with $ano }}Ingresso {{ . }}{{ else }}Ano de ingresso não informado{{ end }}</h3>
+      {{- $turmasAno := slice -}}
+      {{- range $doAno -}}
+        {{- if not (in $turmasAno .turma) -}}{{- $turmasAno = $turmasAno | append .turma -}}{{- end -}}
+      {{- end -}}
+      {{- range collections.Reverse (sort $turmasAno) }}
+      {{- $turma := . }}
+      {{- $daTurma := where $doAno "turma" $turma }}
+      <div class="student-turma">
+        <header class="student-turma__head">
+          <h4>Turma {{ $turma }}</h4>
+          <span>{{ len $daTurma }} {{ if eq (len $daTurma) 1 }}discente{{ else }}discentes{{ end }}</span>
+        </header>
+        <ul class="student-grid">
+          {{- range sort $daTurma "nome" }}
+          {{- $slug := partial "slug.html" .nome }}
+          <li id="aluno-{{ $slug }}">
+            <article class="student-card">
+              <span class="student-avatar" aria-hidden="true">{{ partial "iniciais.html" .nome }}</span>
+              <div class="student-card__body">
+                <h5 class="student-card__name">{{ .nome }}</h5>
+                <p class="student-card__meta">
+                  Turma {{ .turma }} · ingresso {{ .ano_ingresso }}
+                  {{- if eq (lower (.situacao | default "cursando")) "egresso" }} · <span class="tag">Egresso</span>{{ end }}
+                </p>
+                {{ partial "discente-links.html" (dict "nome" .nome "linkedin" .linkedin "orcid" .orcid "lattes" .lattes) }}
+              </div>
+            </article>
+          </li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </section>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- if $egressos }}
+  {{- $anosE := slice -}}
+  {{- range $egressos -}}
+    {{- with .ano_conclusao -}}{{- if not (in $anosE .) -}}{{- $anosE = $anosE | append . -}}{{- end -}}{{- end -}}
+  {{- end -}}
+  <section class="student-section" id="egressos">
+    <h2>Egressos</h2>
+    <p class="small">Estudantes que concluíram o curso, agrupados pelo ano de conclusão.</p>
+    {{- range collections.Reverse (sort $anosE) }}
+    {{- $ano := . }}
+    {{- $doAno := where $egressos "ano_conclusao" $ano }}
+    <section class="student-year">
+      <h3>Conclusão {{ $ano }}</h3>
+      <ul class="student-grid">
+        {{- range sort $doAno "nome" }}
+        {{- $slug := partial "slug.html" .nome }}
+        <li id="aluno-{{ $slug }}">
+          <article class="student-card">
+            <span class="student-avatar" aria-hidden="true">{{ partial "iniciais.html" .nome }}</span>
+            <div class="student-card__body">
+              <h5 class="student-card__name">{{ .nome }}</h5>
+              <p class="student-card__meta">
+                Turma {{ .turma }} · ingresso {{ .ano_ingresso }}
+                {{- with .ano_conclusao }} · conclusão {{ . }}{{ end }}
+              </p>
+              {{ partial "discente-links.html" (dict "nome" .nome "linkedin" .linkedin "orcid" .orcid "lattes" .lattes) }}
+            </div>
+          </article>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- if $honrarias }}
+  <section class="student-section" id="honrarias">
+    <h2>Honrarias</h2>
+    <p class="small">Premiações, menções e reconhecimentos recebidos por estudantes do curso.</p>
+    <div class="honor-grid">
+      {{- range sort $honrarias "ano" "desc" }}
+      <article class="honor-card">
+        <span class="honor-year">{{ .ano }}</span>
+        <h3>{{ .titulo }}</h3>
+        <p class="honor-student">
+          <strong>{{ .discente }}</strong>
+          {{- with .turma }} · Turma {{ . }}{{ end }}
+        </p>
+        {{- with .descricao }}<p>{{ . }}</p>{{ end }}
+      </article>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  <footer class="page-body__footer">
+    <p class="small">
+      Informações publicadas com autorização dos estudantes. Para correções ou atualização de
+      dados, procure a coordenação do curso.
+    </p>
+    <p class="small"><a href="{{ site.Home.RelPermalink }}">Voltar ao início</a></p>
+  </footer>
+</div>
+{{ end }}

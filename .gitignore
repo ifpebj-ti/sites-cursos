@@ -20,3 +20,8 @@ Thumbs.db
 
 # PDFs originais usados como fonte (as cópias publicadas ficam em sites/*/static/documentos)
 /*.pdf
+
+# Cache Python
+__pycache__/
+*.pyc
+.gitignore

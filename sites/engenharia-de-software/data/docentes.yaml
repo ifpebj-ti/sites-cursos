@@ -26,6 +26,11 @@ docentes:
     regime: "Dedicação Exclusiva"
     tempo: 16
     areas: "Programação, Banco de Dados, Testes e IA"
+  - nome: "Gleydson Alves de Brito"
+    titulacao: "Mestrado"
+    regime: "Dedicação Exclusiva"
+    tempo: 14
+    areas: "Desenvolvimento Web, Desenvolvimento Backend, Introdução à Programação, React Framework, IHC, Machine Learning e Engenharia de Software"
   - nome: "Guilherme José de Carvalho Cavalcanti"
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
@@ -71,6 +76,16 @@ docentes:
     regime: "Dedicação Exclusiva"
     tempo: 18
     areas: "Língua Inglesa"
+  - nome: "Levy de Souza Silva"
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 5
+    areas: "Inteligência Artificial, Banco de Dados, Testes de Software e Engenharia de Requisitos"
+  - nome: "Lucas Sampaio Leite"
+    titulacao: "Doutorado"
+    regime: "Dedicação Exclusiva"
+    tempo: 8
+    areas: "Desenvolvimento de Software, Estruturas de Dados, Programação para Dispositivos Móveis e Computação Aplicada"
   - nome: "Rogério Leite Araújo"
     titulacao: "Doutorado"
     regime: "40 horas"
@@ -86,6 +101,9 @@ docentes:
     regime: "Dedicação Exclusiva"
     tempo: 12
     areas: "Estatística Aplicada, Cálculo I, II e Matemática Discreta"
+  - nome: "Matheus Barbosa de Oliveira"
+    titulacao: "Doutorado"
+    regime: "40 horas"
   - nome: "Nielso Candido de Oliveira Junior"
     titulacao: "Mestrado"
     regime: "Dedicação Exclusiva"

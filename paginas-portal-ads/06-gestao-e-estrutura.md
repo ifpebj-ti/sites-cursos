@@ -8,7 +8,7 @@ A gestão didático-pedagógica do curso de ADS é exercida pela Coordenação d
 * **Coordenador**: Prof. Dr. Hitalo Oliveira da Silva 
 * **Atribuição**: Condução das atividades de ensino, atendimento privativo aos discentes e docentes, planejamento acadêmico e articulação junto à Direção de Ensino (DDE) e ao Departamento de Gestão Acadêmica e Produção (DGAP).
 * **Espaço Físico**: Sala da Coordenação no Bloco A do prédio de Engenharia de Software / ADS (12,23 m²).
-* **Contato Institucional**: E-mail: `coord.ads@belojardim.ifpe.edu.br` | Telefone: (81) 3726-8700.
+* **Contato Institucional**: E-mail: `ccads@belojardim.ifpe.edu.br` | Telefone: (81) 3726-8700.
 
 #### Núcleo Docente Estruturante (NDE)
 * **Ato de Designação**: Portaria CBLJ/IFPE nº ######.

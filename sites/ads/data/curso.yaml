@@ -28,7 +28,7 @@ curso:
   componentes_detalhe: 35 obrigatórios + 2 optativos
   coordenacao:
     nome: Prof. Dr. Hitalo Oliveira da Silva
-    email: coord.ads@belojardim.ifpe.edu.br
+    email: ccads@belojardim.ifpe.edu.br
     telefone: (81) 3726-8700
     sala: Bloco A — Sala da Coordenação (12,23 m²)
   endereco: Av. Sebastião Rodrigues da Costa, s/n — Bairro São Pedro, Belo Jardim – PE
@@ -78,6 +78,10 @@ nav:
   url: matriz/
   icone: grid
   descricao: 'Matriz interativa: componentes, pré-requisitos, áreas e optativas.'
+- label: "Horários"
+  url: "horarios/"
+  icone: "clock"
+  descricao: "Horário das turmas e distribuição de disciplinas por docente no semestre."
 - label: Perfil profissional
   url: perfil/
   icone: user
@@ -90,6 +94,10 @@ nav:
   url: docentes/
   icone: users
   descricao: Corpo docente, titulações, regimes de trabalho e áreas de atuação.
+- label: "Discentes"
+  url: "discentes/"
+  icone: "graduation"
+  descricao: "Turmas em andamento, egressos e honrarias dos estudantes."
 - label: Documentos
   url: documentos/
   icone: file

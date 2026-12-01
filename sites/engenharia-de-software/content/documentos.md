@@ -28,4 +28,4 @@ Enquanto isso, consulte:
 
 ## Como sugerir correções
 
-O portal é versionado no GitHub e aceita contribuições da comunidade acadêmica. Se você encontrar divergência em um documento ou informação, entre em contato com a coordenação pelo e-mail [coord.engenharia@belojardim.ifpe.edu.br](mailto:coord.engenharia@belojardim.ifpe.edu.br).
+O portal é versionado no GitHub e aceita contribuições da comunidade acadêmica. Se você encontrar divergência em um documento ou informação, entre em contato com a coordenação pelo e-mail [cces@belojardim.ifpe.edu.br](mailto:cces@belojardim.ifpe.edu.br).

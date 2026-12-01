@@ -1,0 +1,196 @@
+{{ define "main" }}
+{{ partial "page-header.html" . }}
+{{- $h := site.Data.horarios | default (dict) -}}
+{{- $d := site.Data.distribuicao | default (dict) -}}
+{{- $plan := site.Data.planejamento | default (dict) -}}
+{{- $planMeta := $plan.meta | default (dict) -}}
+{{- $meta := $h.meta | default (dict) -}}
+{{- $sem := $meta.semestre | default "—" -}}
+<div class="container page-body schedule-page">
+  <div class="schedule-meta">
+    <span class="tag tag--accent">Semestre {{ $sem }}</span>
+    {{- with $meta.gerado_em }}<span class="small">Atualizado em {{ . }}</span>{{ end }}
+  </div>
+
+  {{- if $h.periodos }}
+    {{- with $meta.observacao }}
+    <div class="callout callout--info">
+      <p>{{ . }}</p>
+    </div>
+    {{- end }}
+  {{- end }}
+
+  {{- with $h.periodos }}
+    {{- range . }}
+    <section class="schedule-period" id="periodo-{{ .numero }}">
+      <div class="schedule-period__head">
+        <div>
+          <span class="eyebrow">Turma {{ .turma }}</span>
+          <h2>{{ .numero }}º período</h2>
+        </div>
+      </div>
+
+      {{- range .turnos }}
+      <div class="schedule-turno">
+        <h3>{{ partial "icon.html" "clock" }} {{ .nome }}</h3>
+        <div class="schedule-week">
+          {{- range .dias }}
+          <article class="schedule-day{{ if not .aulas }} schedule-day--empty{{ end }}">
+            <h4>{{ .nome }}</h4>
+            {{- if .aulas }}
+            <ul class="schedule-day__classes">
+              {{- range .aulas }}
+              <li>
+                <span class="schedule-time">{{ .inicio }}–{{ .fim }}</span>
+                <strong class="schedule-discipline">{{ .disciplina }}</strong>
+                {{- if .docente_slug }}
+                <a class="schedule-teacher" href="{{ printf "docentes/%s/" .docente_slug | relURL }}">{{ .professor }}</a>
+                {{- else }}
+                <span class="schedule-teacher">{{ .professor }}</span>
+                {{- end }}
+              </li>
+              {{- end }}
+            </ul>
+            {{- else }}
+            <p class="schedule-empty">Sem aulas</p>
+            {{- end }}
+          </article>
+          {{- end }}
+        </div>
+      </div>
+      {{- end }}
+    </section>
+    {{- end }}
+  {{- else }}
+  <div class="callout callout--warn">
+    <p class="callout__title">Horário ainda não publicado</p>
+    <p>{{ $meta.observacao | default (printf "Não há horário de turmas para este curso no semestre %s. Consulte a coordenação para mais informações." $sem) }}</p>
+  </div>
+  {{- end }}
+
+  {{- with $plan.periodos }}
+  <section class="schedule-planning" id="planejamento">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Turma {{ $planMeta.semestre_entrada }}</span>
+        <h2>Distribuição planejada de disciplinas</h2>
+      </div>
+      <span class="tag">Entrada {{ $planMeta.semestre_entrada }}</span>
+    </div>
+    <p class="small">{{ $planMeta.observacao }}</p>
+    <div class="planning-grid">
+      {{- range . }}
+      <article class="planning-period">
+        <header class="planning-period__head">
+          <span class="eyebrow">{{ .semestre }}</span>
+          <h3>{{ .numero }}º período</h3>
+        </header>
+        <ul class="planning-list">
+          {{- range .disciplinas }}
+          <li>
+            <strong>{{ .nome }}</strong>
+            {{- if .docente_slug }}
+            <a href="{{ printf "docentes/%s/" .docente_slug | relURL }}">{{ .professor }}</a>
+            {{- else }}
+            <span class="muted">{{ .professor }}</span>
+            {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  {{- with $plan.docentes }}
+  <details class="planning-docentes">
+    <summary>Distribuição por docente ({{ len . }})</summary>
+    <div class="table-wrap">
+      <table class="data-table data-table--compact">
+        <thead>
+          <tr><th scope="col">Docente</th><th scope="col">Disciplinas e semestres</th></tr>
+        </thead>
+        <tbody>
+          {{- range . }}
+          <tr>
+            <th scope="row">
+              {{- if .slug }}<a href="{{ printf "docentes/%s/" .slug | relURL }}">{{ .nome }}</a>{{ else }}{{ .nome }}{{ end -}}
+            </th>
+            <td>
+              <ul class="schedule-disciplines">
+                {{- range .disciplinas }}
+                <li>{{ .nome }} <span class="muted">· {{ .periodo }}º período · {{ .semestre }}</span></li>
+                {{- end }}
+              </ul>
+            </td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </details>
+  {{- end }}
+  {{- end }}
+
+  {{- with $d.docentes }}
+  <section class="schedule-distribution" id="distribuicao">
+    <div class="section-heading">
+      <div>
+        <span class="eyebrow">Organização didática</span>
+        <h2>Distribuição de disciplinas por docente</h2>
+      </div>
+      <p class="small">Semestre {{ $sem }}</p>
+    </div>
+    <p class="small">
+      Disciplinas atribuídas e carga horária do semestre. A carga pode incluir atividades de
+      orientação, extensão e outras atribuições além das aulas semanais.
+    </p>
+    <div class="table-wrap">
+      <table class="data-table data-table--compact">
+        <thead>
+          <tr>
+            <th scope="col">Docente</th>
+            <th scope="col">Disciplinas no semestre</th>
+            <th scope="col">Carga horária</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{- range . }}
+          <tr>
+            <th scope="row">
+              {{- if .slug }}<a href="{{ printf "docentes/%s/" .slug | relURL }}">{{ .nome }}</a>{{ else }}{{ .nome }}{{ end -}}
+            </th>
+            <td data-label="Disciplinas">
+              {{- if .disciplinas }}
+              <ul class="schedule-disciplines">
+                {{- range .disciplinas }}
+                <li>{{ .nome }} <span class="muted">· {{ .periodo }}º período · turma {{ .turma }}</span></li>
+                {{- end }}
+              </ul>
+              {{- else }}
+              <span class="muted">Sem aulas atribuídas no horário</span>
+              {{- end }}
+            </td>
+            <td data-label="Carga horária" class="schedule-load">
+              {{- with .carga_horaria_semestre }}
+              <strong>{{ partial "num.html" .ha }} h/a</strong><br><span class="muted">{{ partial "num.html" .hr }} h/r</span>
+              {{- else }}—{{ end }}
+            </td>
+          </tr>
+          {{- end }}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  {{- end }}
+
+  <footer class="schedule-footer">
+    <p class="small">
+      Fonte: {{ $meta.fonte | default "planilhas oficiais do curso" }} · semestre {{ $sem }}.
+      {{- with $planMeta.fonte }} Planejamento: {{ . }}.{{ end }}
+      Horários e atribuições podem sofrer alterações ao longo do semestre; confirme com a coordenação.
+    </p>
+    <p class="small"><a href="{{ "docentes/" | relURL }}">Ver corpo docente</a> · <a href="{{ site.Home.RelPermalink }}">Voltar ao início</a></p>
+  </footer>
+</div>
+{{ end }}

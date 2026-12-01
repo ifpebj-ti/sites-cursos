@@ -1,0 +1,65 @@
+name: Atualizar resumos dos docentes
+
+on:
+  schedule:
+    # Todo dia 1º, às 06:00 UTC (03:00 em Recife).
+    - cron: "0 6 1 * *"
+  workflow_dispatch:
+    inputs:
+      only_name:
+        description: "Processar apenas um docente (nome exato; opcional)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: atualizar-resumos
+  cancel-in-progress: true
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install -r scripts/requirements.txt
+
+      - name: Gerar resumos a partir de ORCID e Lattes
+        env:
+          ONLY_NAME: ${{ inputs.only_name }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "${ONLY_NAME:-}" ]; then
+            args+=(--only-name "$ONLY_NAME")
+          fi
+          python scripts/atualizar_resumos.py "${args[@]}"
+
+      - name: Commitar alterações
+        id: commit
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "chore: atualiza resumos acadêmicos (ORCID/Lattes)"
+          file_pattern: "sites/*/data/resumos.yaml"
+          commit_user_name: "github-actions[bot]"
+          commit_user_email: "github-actions[bot]@users.noreply.github.com"
+
+      - name: Disparar publicação
+        if: steps.commit.outputs.changes_detected == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml

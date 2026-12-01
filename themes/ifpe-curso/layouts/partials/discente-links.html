@@ -1,0 +1,35 @@
+{{- $nome := .nome -}}
+{{- $linkedin := "" -}}{{ with .linkedin }}{{ $linkedin = printf "%v" . }}{{ end -}}
+{{- $orcid := "" -}}{{ with .orcid }}{{ $orcid = printf "%v" . }}{{ end -}}
+{{- $lattes := "" -}}{{ with .lattes }}{{ $lattes = printf "%v" . }}{{ end -}}
+{{- if or $linkedin $orcid $lattes -}}
+<div class="faculty-card__links student-links">
+  {{- with $linkedin }}
+    {{- $url := . }}
+    {{- if hasPrefix . "http" }}{{ else if strings.Contains . "linkedin.com" }}{{ $url = printf "https://%s" . }}{{ else }}{{ $url = printf "https://www.linkedin.com/in/%s" . }}{{ end }}
+    <a class="faculty-link faculty-link--linkedin" href="{{ $url }}" target="_blank" rel="noopener" title="LinkedIn de {{ $nome }}">
+      <span class="faculty-link__mark" aria-hidden="true">in</span>
+      LinkedIn
+      <span class="sr-only">(abre em nova aba)</span>
+    </a>
+  {{- end }}
+  {{- with $orcid }}
+    {{- $url := . }}
+    {{- if hasPrefix . "http" }}{{ else if hasPrefix . "orcid.org" }}{{ $url = printf "https://%s" . }}{{ else }}{{ $url = printf "https://orcid.org/%s" . }}{{ end }}
+    <a class="faculty-link faculty-link--orcid" href="{{ $url }}" target="_blank" rel="noopener me" title="ORCID de {{ $nome }}">
+      <span class="faculty-link__mark" aria-hidden="true">iD</span>
+      ORCID
+      <span class="sr-only">(abre em nova aba)</span>
+    </a>
+  {{- end }}
+  {{- with $lattes }}
+    {{- $url := . }}
+    {{- if hasPrefix . "http" }}{{ else if hasPrefix . "lattes.cnpq.br" }}{{ $url = printf "https://%s" . }}{{ else }}{{ $url = printf "http://lattes.cnpq.br/%s" . }}{{ end }}
+    <a class="faculty-link faculty-link--lattes" href="{{ $url }}" target="_blank" rel="noopener" title="Currículo Lattes de {{ $nome }}">
+      <span class="faculty-link__mark" aria-hidden="true">CV</span>
+      Lattes
+      <span class="sr-only">(abre em nova aba)</span>
+    </a>
+  {{- end }}
+</div>
+{{- end -}}

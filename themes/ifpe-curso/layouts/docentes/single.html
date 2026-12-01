@@ -213,6 +213,8 @@
       <li>
         {{- if .url }}<a href="{{ .url }}" target="_blank" rel="noopener">{{ .titulo }}</a>{{ else }}{{ .titulo }}{{ end }}
         {{- with .ano }} <span class="muted">({{ . }})</span>{{ end }}
+        {{- with .tipo }} <span class="muted">· {{ . }}</span>{{ end }}
+        {{- with .veiculo }} <span class="muted">· {{ . }}</span>{{ end }}
       </li>
       {{- end }}
     </ul>

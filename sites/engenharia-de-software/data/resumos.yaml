@@ -1,4 +1,59 @@
 # Resumos acadêmicos gerados a partir de ORCID e Lattes.
 # Atualizado por scripts/atualizar_resumos.py (workflow "Atualizar resumos dos docentes").
-atualizado_em: ''
-docentes: []
+atualizado_em: '2026-12-01'
+docentes:
+- nome: Hitalo Oliveira da Silva
+  resumo: 'Formação registrada no ORCID: Master of Science — Universidade de Pernambuco; PhD — Universidade de Pernambuco; Bacharelor in computer engineering — Universidade de Pernambuco.'
+  lattes_resumo: Possui titulação de Doutorado. Atua nas áreas de Engenharia de Software, Redes de Computadores, Redes Neurais, Robótica, Mecatrônica e Automação, Sistemas de Telecomunicações. Participa do(s) grupo(s) de pesquisa Tecnologia, Educação e Acessibilidade (IFPE); Ai4Life - Inteligência Artificial para Ciências da vida (UPE); IoT & Data Atelier (UFPE). Currículo Lattes atualizado em 31/10/2026.
+  formacao:
+  - Master of Science — Universidade de Pernambuco
+  - PhD — Universidade de Pernambuco
+  - Bacharelor in computer engineering — Universidade de Pernambuco
+  - Titulação em Doutorado (Lattes)
+  areas:
+  - Engenharia de Software
+  - Redes de Computadores
+  - Redes Neurais
+  - Robótica, Mecatrônica e Automação
+  - Sistemas de Telecomunicações
+  atuacao:
+  - Instituto Federal de Pernambuco (2017–atual)
+  grupos:
+  - Tecnologia, Educação e Acessibilidade (IFPE)
+  - Ai4Life - Inteligência Artificial para Ciências da vida (UPE)
+  - IoT & Data Atelier (UFPE)
+  producao:
+  - titulo: 'Beyond classification: a systematic review of advanced predictive methodologies in retinal image analysis'
+    ano: '2026'
+    url: https://doi.org/10.1007/s42600-026-00499-7
+    tipo: Artigo em periódico
+    veiculo: RESEARCH ON BIOMEDICAL ENGINEERING
+  - titulo: Deep Learning Echocardiographic Trajectories of Heart Failure With Preserved Ejection Fraction
+    ano: '2026'
+    url: https://doi.org/10.1016/j.jacadv.2026.102659
+    tipo: Artigo em periódico
+    veiculo: 'JACC: Advances'
+  - titulo: The impact of the social exposome in cardiovascular health and disease
+    ano: '2025'
+    url: https://doi.org/10.1016/j.premed.2025.100015
+    tipo: Artigo em periódico
+    veiculo: 'The Journal of Precision Medicine: Health and Disease'
+  - titulo: Inter-domain routing for communication networks using Hierarchical Hopfield Neural Networks
+    ano: '2018'
+    url: https://doi.org/10.1016/j.engappai.2018.02.002
+    tipo: Artigo em periódico
+    veiculo: ENGINEERING APPLICATIONS OF ARTIFICIAL INTELLIGENCE
+  - titulo: On Inter-Application Reuse of Exception Handling Aspects
+    ano: '2010'
+    url: ''
+    tipo: Trabalho em anais
+    veiculo: Workshop on Empirical Evaluation of Software Composition Techniques (ESCOT'2010)
+  fontes:
+  - ORCID
+  - Lattes
+  orcid: 0000-0002-1559-8776
+  lattes: '2588224608722394'
+  orcid_atualizado_em: '2026-12-01'
+  lattes_atualizado_em: 31/10/2026
+  atualizado_em: '2026-12-01'
+  slug: hitalo-oliveira-da-silva

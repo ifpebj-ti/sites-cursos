@@ -360,13 +360,16 @@ Lattes continuam funcionando como links independentes.
 O resumo acadêmico é composto automaticamente a partir de duas fontes públicas:
 
 - **ORCID** (`https://pub.orcid.org/v3.0/<id>/record`): biografia, formação, atuação, palavras-chave
-  e as cinco produções mais recentes.
-- **Lattes** (espelho público do DGP/CNPq em `https://dgp.cnpq.br/dgp/espelhorh/<id>`): titulação,
-  áreas de atuação, grupos de pesquisa e data de atualização do currículo.
+  e produções recentes.
+- **Lattes**: o endpoint público de produção do Busca Textual
+  (`https://busca-cv-lattes-api.cnpq.br/busca-textual-api/v1/busca-curriculo/cv/<id>/producao`)
+  fornece a produção bibliográfica; o espelho do DGP/CNPq
+  (`https://dgp.cnpq.br/dgp/espelhorh/<id>`) fornece titulação, áreas, grupos e data de atualização.
 
-O Lattes não disponibiliza uma API pública do currículo completo; por isso o resumo usa o espelho
-institucional do DGP/CNPq, que é estável e verificável. O script também confere se o nome retornado
-pelo Lattes é compatível com o docente cadastrado, evitando associar um identificador errado.
+As **cinco principais publicações** são escolhidas priorizando o marcador de relevância do Lattes,
+o ano, as citações e o tipo (artigo em periódico, livro/capítulo, trabalho em anais). Se o Lattes
+não retornar produção, o ORCID é usado como fallback. O script confere o nome retornado pelo Lattes
+com o cadastro do docente para evitar associar um identificador errado.
 
 O script [atualizar_resumos.py](scripts/atualizar_resumos.py) grava
 `sites/<curso>/data/resumos.yaml`, preservando o resumo anterior quando uma fonte falha. O workflow

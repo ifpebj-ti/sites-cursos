@@ -37,6 +37,7 @@ USER_AGENT = (
 TIMEOUT = 30
 TODAY = dt.date.today().isoformat()
 SLEEP_BETWEEN_PEOPLE = 0.8
+LATTES_API = "https://busca-cv-lattes-api.cnpq.br/busca-textual-api/v1/busca-curriculo/cv"
 
 
 # ---------------------------------------------------------------------------
@@ -233,8 +234,139 @@ def names_compatible(expected: str, found: str) -> bool:
     return len(expected_tokens & found_tokens) >= min(2, len(expected_tokens))
 
 
+def publication_url(value: Any) -> str:
+    url = clean_text(value)
+    if not url:
+        return ""
+    if url.startswith("http"):
+        return url
+    if url.startswith("10."):
+        return "https://doi.org/" + url
+    return url
+
+
+def publication_type(item: dict[str, Any]) -> str:
+    subtype = clean_text(item.get("subTipoproducao"))
+    mapping = {
+        "Artigos Completos publicados em periódicos": "Artigo em periódico",
+        "Artigos Aceitos para publicação": "Artigo aceito",
+        "Livros e Capítulos": "Livro ou capítulo",
+        "Trabalhos publicados em anais de congressos": "Trabalho em anais",
+        "Resumos publicados em anais de congressos": "Resumo em anais",
+        "Resumos expandidos publicados em anais de congressos": "Resumo expandido",
+        "Apresentações de Trabalho": "Apresentação de trabalho",
+    }
+    return mapping.get(subtype, subtype)
+
+
+def publication_venue(item: dict[str, Any]) -> str:
+    return clean_text(
+        item.get("tituloPeriodicoPublic")
+        or item.get("nmePeriodico")
+        or item.get("nomeEvento")
+        or item.get("tituloDosAnaisOuProcedings")
+        or item.get("nomeEditora")
+    )
+
+
+def publication_citations(item: dict[str, Any]) -> int:
+    total = 0
+    for citation in item.get("citacoes") or []:
+        value = citation.get("nroCitacoes")
+        if isinstance(value, int):
+            total += value
+    return total
+
+
+def fetch_lattes_producao(session: requests.Session, lattes_id: str) -> list[dict[str, Any]]:
+    try:
+        response = request(
+            session,
+            f"{LATTES_API}/{lattes_id}/producao",
+            headers={"Accept": "application/json"},
+        )
+        items = response.json()
+    except Exception as exc:  # noqa: BLE001
+        print(f"  ! Lattes {lattes_id}: produção indisponível ({exc})", file=sys.stderr)
+        return []
+    if not isinstance(items, list):
+        return []
+
+    priority = {
+        "Artigo em periódico": 0,
+        "Artigo aceito": 0,
+        "Livro ou capítulo": 1,
+        "Trabalho em anais": 2,
+        "Resumo expandido": 3,
+        "Resumo em anais": 4,
+        "Apresentação de trabalho": 5,
+    }
+    selected: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for item in items:
+        if clean_text(item.get("tipoProducao")) != "Produção Bibliográfica":
+            continue
+        title = clean_text(item.get("tituloProducao"))
+        if not title:
+            continue
+        key = unicodedata.normalize("NFKD", title).casefold()
+        if key in seen:
+            continue
+        seen.add(key)
+        selected.append(item)
+
+    def sort_key(item: dict[str, Any]) -> tuple:
+        year = str(item.get("anoProducao") or "0")
+        year_number = int(year) if year.isdigit() else 0
+        relevant = 1 if clean_text(item.get("staRelevancia")).upper() == "SIM" else 0
+        kind = publication_type(item)
+        return (
+            -relevant,
+            -year_number,
+            -publication_citations(item),
+            priority.get(kind, 9),
+            title_key(item),
+        )
+
+    def title_key(item: dict[str, Any]) -> str:
+        return unicodedata.normalize("NFKD", clean_text(item.get("tituloProducao"))).casefold()
+
+    selected.sort(key=sort_key)
+    result: list[dict[str, Any]] = []
+    for item in selected[:5]:
+        result.append(
+            {
+                "titulo": clean_text(item.get("tituloProducao")),
+                "ano": clean_text(item.get("anoProducao")),
+                "url": publication_url(item.get("urlProducao")),
+                "tipo": publication_type(item),
+                "veiculo": publication_venue(item),
+            }
+        )
+    return result
+
+
 def fetch_lattes(session: requests.Session, lattes_id: str, expected_name: str) -> dict[str, Any] | None:
-    response = request(session, f"https://dgp.cnpq.br/dgp/espelhorh/{lattes_id}")
+    producao = fetch_lattes_producao(session, lattes_id)
+    try:
+        response = request(session, f"https://dgp.cnpq.br/dgp/espelhorh/{lattes_id}")
+    except Exception as exc:  # noqa: BLE001
+        if producao:
+            print(
+                f"  ! Lattes {lattes_id}: metadados do DGP indisponíveis; usando produção do Lattes.",
+                file=sys.stderr,
+            )
+            return {
+                "lattes": lattes_id,
+                "nome": expected_name,
+                "titulacao": "",
+                "areas": [],
+                "grupos": [],
+                "atualizado_lattes": "",
+                "producao": producao,
+                "consultado_em": TODAY,
+            }
+        raise RuntimeError(f"Lattes indisponível: {exc}") from exc
     soup = BeautifulSoup(response.content, "html.parser")
 
     headings = [clean_text(item.get_text(" ")) for item in soup.find_all("h1")]
@@ -268,6 +400,21 @@ def fetch_lattes(session: requests.Session, lattes_id: str, expected_name: str) 
                 groups.append(f"{cells[0]} ({cells[1]})" if cells[1] else cells[0])
 
     if not fields and not areas and not groups:
+        if producao:
+            print(
+                f"  ! Lattes {lattes_id}: DGP sem metadados; usando produção do Lattes.",
+                file=sys.stderr,
+            )
+            return {
+                "lattes": lattes_id,
+                "nome": expected_name,
+                "titulacao": "",
+                "areas": [],
+                "grupos": [],
+                "atualizado_lattes": "",
+                "producao": producao,
+                "consultado_em": TODAY,
+            }
         print(f"  ! Lattes {lattes_id}: página sem dados reconhecíveis.", file=sys.stderr)
         return None
 
@@ -278,6 +425,7 @@ def fetch_lattes(session: requests.Session, lattes_id: str, expected_name: str) 
         "areas": areas,
         "grupos": dedupe(groups, 8),
         "atualizado_lattes": fields.get("Última atualização do Currículo Lattes", ""),
+        "producao": producao,
         "consultado_em": TODAY,
     }
 
@@ -325,7 +473,12 @@ def build_summary(
     orcid_text = orcid_paragraph(orcid)
     lattes_text = lattes_paragraph(lattes)
     if not orcid_text and not lattes_text:
-        return None
+        if lattes and lattes.get("producao"):
+            orcid_text = "Publicações recuperadas do Currículo Lattes."
+        elif orcid and orcid.get("producao"):
+            orcid_text = "Produção recuperada do ORCID."
+        else:
+            return None
 
     resumo = orcid_text or lattes_text
     lattes_resumo = ""
@@ -342,7 +495,19 @@ def build_summary(
         12,
     )
     grupos = dedupe(lattes.get("grupos", []) if lattes else [], 8)
-    producao = orcid.get("producao", []) if orcid else []
+    producao: list[dict[str, Any]] = []
+    seen_publications: set[str] = set()
+    for item in (lattes.get("producao", []) if lattes else []) + (orcid.get("producao", []) if orcid else []):
+        title = clean_text(item.get("titulo"))
+        if not title:
+            continue
+        key = unicodedata.normalize("NFKD", title).casefold()
+        if key in seen_publications:
+            continue
+        seen_publications.add(key)
+        producao.append(item)
+        if len(producao) >= 5:
+            break
 
     fontes: list[str] = []
     if orcid:

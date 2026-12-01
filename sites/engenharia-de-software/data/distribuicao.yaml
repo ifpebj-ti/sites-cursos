@@ -6,47 +6,6 @@ meta:
   fonte_planejamento: PLANEJAMENTO docentes TI - 8 períodos.xlsx
   gerado_em: '2026-12-01'
 docentes:
-- nome: João Almeida e Silva
-  slug: joao-almeida-e-silva
-  carga_horaria_semestre:
-    ha: 6.0
-    hr: 4.5
-  carga_aulas:
-    ha: 6.0
-    hr: 4.5
-  disciplinas:
-  - nome: SISTEMAS OPERACIONAIS
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  - nome: SEGURANÇA E AUDITORIA
-    periodo: 7
-    turma: '2023.2'
-    turno: Tarde
-  dias:
-  - nome: Segunda
-    aulas:
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: SEGURANÇA E AUDITORIA
-      periodo: 7
-      turma: '2023.2'
-      turno: Tarde
-  - nome: Terça
-    aulas:
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: SISTEMAS OPERACIONAIS
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-    - inicio: '15:10'
-      fim: '16:40'
-      disciplina: SEGURANÇA E AUDITORIA
-      periodo: 7
-      turma: '2023.2'
-      turno: Tarde
-  semestre: '2026.2'
 - nome: Elton Bezerra Torres
   slug: elton-bezerra-torres
   carga_horaria_semestre:
@@ -300,29 +259,6 @@ docentes:
       turma: '2026.1'
       turno: Manhã
   semestre: '2026.2'
-- nome: João Samarone Alves de Lima
-  slug: joao-samarone-alves-de-lima
-  carga_horaria_semestre:
-    ha: 11.0
-    hr: 9.0
-  carga_aulas:
-    ha: 2.0
-    hr: 1.5
-  disciplinas:
-  - nome: ÉTICA, NORMAS
-    periodo: 1
-    turma: '2026.1'
-    turno: Manhã
-  dias:
-  - nome: Terça
-    aulas:
-    - inicio: '10:45'
-      fim: '12:15'
-      disciplina: ÉTICA, NORMAS
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-  semestre: '2026.2'
 - nome: Joacy Vicente Ferreira
   slug: joacy-vicente-ferreira
   carga_horaria_semestre:
@@ -353,6 +289,70 @@ docentes:
       periodo: 3
       turma: '2025.2'
       turno: Tarde
+  semestre: '2026.2'
+- nome: João Almeida e Silva
+  slug: joao-almeida-e-silva
+  carga_horaria_semestre:
+    ha: 6.0
+    hr: 4.5
+  carga_aulas:
+    ha: 6.0
+    hr: 4.5
+  disciplinas:
+  - nome: SISTEMAS OPERACIONAIS
+    periodo: 3
+    turma: '2025.2'
+    turno: Tarde
+  - nome: SEGURANÇA E AUDITORIA
+    periodo: 7
+    turma: '2023.2'
+    turno: Tarde
+  dias:
+  - nome: Segunda
+    aulas:
+    - inicio: '13:30'
+      fim: '15:00'
+      disciplina: SEGURANÇA E AUDITORIA
+      periodo: 7
+      turma: '2023.2'
+      turno: Tarde
+  - nome: Terça
+    aulas:
+    - inicio: '13:30'
+      fim: '15:00'
+      disciplina: SISTEMAS OPERACIONAIS
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+    - inicio: '15:10'
+      fim: '16:40'
+      disciplina: SEGURANÇA E AUDITORIA
+      periodo: 7
+      turma: '2023.2'
+      turno: Tarde
+  semestre: '2026.2'
+- nome: João Samarone Alves de Lima
+  slug: joao-samarone-alves-de-lima
+  carga_horaria_semestre:
+    ha: 11.0
+    hr: 9.0
+  carga_aulas:
+    ha: 2.0
+    hr: 1.5
+  disciplinas:
+  - nome: ÉTICA, NORMAS
+    periodo: 1
+    turma: '2026.1'
+    turno: Manhã
+  dias:
+  - nome: Terça
+    aulas:
+    - inicio: '10:45'
+      fim: '12:15'
+      disciplina: ÉTICA, NORMAS
+      periodo: 1
+      turma: '2026.1'
+      turno: Manhã
   semestre: '2026.2'
 - nome: José Almir Freire de Moura Júnior
   slug: jose-almir-freire-de-moura-junior
@@ -599,6 +599,35 @@ docentes:
       turma: '2025.2'
       turno: Tarde
   semestre: '2026.2'
+- nome: Matheus Barbosa de Oliveira
+  slug: matheus-barbosa-de-oliveira
+  carga_horaria_semestre:
+    ha: 8.0
+    hr: 6.33
+  carga_aulas:
+    ha: 4.0
+    hr: 3.0
+  disciplinas:
+  - nome: ARQUITETURA DE SOFTWARE
+    periodo: 5
+    turma: '2024.2'
+    turno: Manhã
+  dias:
+  - nome: Quarta
+    aulas:
+    - inicio: '07:30'
+      fim: 09:00
+      disciplina: ARQUITETURA DE SOFTWARE
+      periodo: 5
+      turma: '2024.2'
+      turno: Manhã
+    - inicio: '09:15'
+      fim: '10:45'
+      disciplina: ARQUITETURA DE SOFTWARE
+      periodo: 5
+      turma: '2024.2'
+      turno: Manhã
+  semestre: '2026.2'
 - nome: Rogério Leite Araújo
   slug: rogerio-leite-araujo
   carga_horaria_semestre:
@@ -645,35 +674,6 @@ docentes:
       periodo: 7
       turma: '2023.2'
       turno: Tarde
-  semestre: '2026.2'
-- nome: Matheus Barbosa de Oliveira
-  slug: matheus-barbosa-de-oliveira
-  carga_horaria_semestre:
-    ha: 8.0
-    hr: 6.33
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: ARQUITETURA DE SOFTWARE
-    periodo: 5
-    turma: '2024.2'
-    turno: Manhã
-  dias:
-  - nome: Quarta
-    aulas:
-    - inicio: '07:30'
-      fim: 09:00
-      disciplina: ARQUITETURA DE SOFTWARE
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-    - inicio: '09:15'
-      fim: '10:45'
-      disciplina: ARQUITETURA DE SOFTWARE
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
   semestre: '2026.2'
 - nome: JOSEFA
   slug: ''

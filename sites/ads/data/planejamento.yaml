@@ -3,15 +3,10 @@ meta:
   curso: Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
   semestre_entrada: '2027.1'
   fonte: PLANEJAMENTO docentes TI - 8 períodos.xlsx
-<<<<<<< HEAD
   gerado_em: '2026-12-01'
-  observacao: Distribuição planejada para a turma que ingressa em 2027.1. É um planejamento sujeito a alterações; o horário semanal será publicado quando as aulas começarem.
-=======
-  gerado_em: '2026-11-30'
   semestres_publicados:
   - '2027.1'
   observacao: Distribuição planejada para a turma que ingressa em 2027.1. São exibidos apenas os períodos com planilha publicada; os semestres seguintes aparecerão após o envio das respectivas planilhas.
->>>>>>> 039470c (centralização das informações dos docente.)
 periodos:
 - numero: 1
   semestre: '2027.1'

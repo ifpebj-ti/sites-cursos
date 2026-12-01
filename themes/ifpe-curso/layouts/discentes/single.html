@@ -1,8 +1,30 @@
 {{ define "main" }}
 {{ partial "page-header.html" . }}
 {{- $data := site.Data.discentes | default (dict) -}}
-{{- $discentes := $data.discentes | default (slice) -}}
-{{- $honrarias := $data.honrarias | default (slice) -}}
+{{- $consent := $data.consentimento | default (dict) -}}
+{{- $termo := false -}}
+{{- with $consent.termo -}}{{ $termo = site.GetPage . }}{{- end -}}
+{{- $consentOK := false -}}
+{{- if and (eq ($consent.vigente | default false) true) $termo -}}
+  {{- if not $termo.Draft -}}{{- $consentOK = true -}}{{- end -}}
+{{- end -}}
+{{- $baseDiscentes := $data.discentes | default (slice) -}}
+{{- $consentData := site.Data.consentimentos | default (dict) -}}
+{{- $consentList := $consentData.discentes | default (slice) -}}
+{{- $consentMap := dict -}}
+{{- range $consentList -}}{{- $consentMap = merge $consentMap (dict .nome .) -}}{{- end -}}
+{{- $discentes := slice -}}
+{{- $honorNames := slice -}}
+{{- range $baseDiscentes -}}
+  {{- $c := index $consentMap .nome -}}
+  {{- if and $c ($c.autorizado | default false) (eq ($c.versao | default "") ($consent.versao | default "")) -}}
+    {{- $discentes = $discentes | append (merge . (dict "consentimento" $c)) -}}
+    {{- $honorNames = $honorNames | append .nome -}}
+  {{- end -}}
+{{- end -}}
+{{- $honrariasBase := $data.honrarias | default (slice) -}}
+{{- $honrarias := slice -}}
+{{- range $honrariasBase -}}{{- if in $honorNames .discente -}}{{- $honrarias = $honrarias | append . -}}{{- end -}}{{- end -}}
 {{- $cursando := slice -}}
 {{- $egressos := slice -}}
 {{- range $discentes -}}
@@ -16,8 +38,44 @@
 {{- range $discentes -}}
   {{- with .turma -}}{{ if not (in $turmas .) }}{{ $turmas = $turmas | append . }}{{ end }}{{ end -}}
 {{- end -}}
+
+{{- if not $consentOK }}
 <div class="container page-body student-page">
-  {{- if and (not $discentes) (not $honrarias) }}
+  <div class="callout callout--warn">
+    <p class="callout__title">Informações de discentes indisponíveis</p>
+    <p>
+      A publicação de informações de discentes, egressos e honrarias depende de um termo de
+      consentimento vigente e publicado no site.
+    </p>
+    {{- with $termo }}
+      {{- if not .Draft }}<p><a href="{{ .RelPermalink }}">Ler o termo de consentimento</a></p>{{ end }}
+    {{- end }}
+  </div>
+  <footer class="page-body__footer">
+    <p class="small">Para mais informações, procure a coordenação do curso.</p>
+    <p class="small"><a href="{{ site.Home.RelPermalink }}">Voltar ao início</a></p>
+  </footer>
+</div>
+{{- else }}
+<div class="container page-body student-page">
+  {{- with $termo }}
+  <p class="small student-consent">
+    Publicação autorizada pelo
+    <a href="{{ .RelPermalink }}">Termo de Consentimento para Publicação de Dados de Discentes</a>
+    {{- with $consent.versao }} — versão {{ . }}{{ end }}.
+  </p>
+  {{- end }}
+
+  {{- if and $baseDiscentes (not $discentes) }}
+  <div class="callout callout--info">
+    <p class="callout__title">Nenhum consentimento aprovado</p>
+    <p>
+      Há estudantes cadastrados, mas nenhum com consentimento aprovado e vigente para
+      publicação. Os dados só aparecem após a revisão do termo assinado.
+    </p>
+    {{- with $termo }}<p><a href="{{ .RelPermalink }}">Ler o termo de consentimento</a></p>{{ end }}
+  </div>
+  {{- else if and (not $baseDiscentes) (not $honrarias) }}
   <div class="callout callout--info">
     <p class="callout__title">Informações de discentes em atualização</p>
     <p>
@@ -69,14 +127,23 @@
           {{- $slug := partial "slug.html" .nome }}
           <li id="aluno-{{ $slug }}">
             <article class="student-card">
-              <span class="student-avatar" aria-hidden="true">{{ partial "iniciais.html" .nome }}</span>
+              <span class="student-avatar" aria-hidden="true">
+                {{ partial "iniciais.html" .nome }}
+                {{- if .consentimento.foto }}
+                  {{- $fotoPos := .foto_posicao }}
+                  {{- with .foto }}
+                    {{- $img := partial "foto.html" (dict "src" . "size" "192x192" "pos" $fotoPos) }}
+                    <img class="student-card__photo" src="{{ $img.url }}" alt="" width="{{ $img.width }}" height="{{ $img.height }}" loading="lazy" decoding="async">
+                  {{- end }}
+                {{- end }}
+              </span>
               <div class="student-card__body">
                 <h5 class="student-card__name">{{ .nome }}</h5>
                 <p class="student-card__meta">
                   Turma {{ .turma }} · ingresso {{ .ano_ingresso }}
                   {{- if eq (lower (.situacao | default "cursando")) "egresso" }} · <span class="tag">Egresso</span>{{ end }}
                 </p>
-                {{ partial "discente-links.html" (dict "nome" .nome "linkedin" .linkedin "orcid" .orcid "lattes" .lattes) }}
+                {{ partial "discente-links.html" (dict "nome" .nome "linkedin" .linkedin "orcid" .orcid "lattes" .lattes "permitido" .consentimento.links) }}
               </div>
             </article>
           </li>
@@ -107,14 +174,23 @@
         {{- $slug := partial "slug.html" .nome }}
         <li id="aluno-{{ $slug }}">
           <article class="student-card">
-            <span class="student-avatar" aria-hidden="true">{{ partial "iniciais.html" .nome }}</span>
+            <span class="student-avatar" aria-hidden="true">
+              {{ partial "iniciais.html" .nome }}
+              {{- if .consentimento.foto }}
+                {{- $fotoPos := .foto_posicao }}
+                {{- with .foto }}
+                  {{- $img := partial "foto.html" (dict "src" . "size" "192x192" "pos" $fotoPos) }}
+                  <img class="student-card__photo" src="{{ $img.url }}" alt="" width="{{ $img.width }}" height="{{ $img.height }}" loading="lazy" decoding="async">
+                {{- end }}
+              {{- end }}
+            </span>
             <div class="student-card__body">
               <h5 class="student-card__name">{{ .nome }}</h5>
               <p class="student-card__meta">
                 Turma {{ .turma }} · ingresso {{ .ano_ingresso }}
                 {{- with .ano_conclusao }} · conclusão {{ . }}{{ end }}
               </p>
-              {{ partial "discente-links.html" (dict "nome" .nome "linkedin" .linkedin "orcid" .orcid "lattes" .lattes) }}
+              {{ partial "discente-links.html" (dict "nome" .nome "linkedin" .linkedin "orcid" .orcid "lattes" .lattes "permitido" .consentimento.links) }}
             </div>
           </article>
         </li>
@@ -153,4 +229,5 @@
     <p class="small"><a href="{{ site.Home.RelPermalink }}">Voltar ao início</a></p>
   </footer>
 </div>
+{{- end }}
 {{ end }}

@@ -1,8 +1,10 @@
 {{- $nome := .nome -}}
+{{- $permitido := true -}}
+{{- if isset . "permitido" }}{{ $permitido = .permitido }}{{ end -}}
 {{- $linkedin := "" -}}{{ with .linkedin }}{{ $linkedin = printf "%v" . }}{{ end -}}
 {{- $orcid := "" -}}{{ with .orcid }}{{ $orcid = printf "%v" . }}{{ end -}}
 {{- $lattes := "" -}}{{ with .lattes }}{{ $lattes = printf "%v" . }}{{ end -}}
-{{- if or $linkedin $orcid $lattes -}}
+{{- if and $permitido (or $linkedin $orcid $lattes) -}}
 <div class="faculty-card__links student-links">
   {{- with $linkedin }}
     {{- $url := . }}

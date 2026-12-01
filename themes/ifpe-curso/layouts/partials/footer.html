@@ -28,6 +28,9 @@
           <li>{{ $curso.curso.resolucao }}</li>
           <li>Processo {{ $curso.curso.processo }}</li>
           <li>Matriz curricular {{ $curso.curso.matriz }}</li>
+          {{- with site.GetPage "termo-de-consentimento-discentes" }}
+          <li><a href="{{ .RelPermalink }}">Consentimento de discentes</a></li>
+          {{- end }}
           <li><a href="{{ $curso.campus.editais_url }}">Editais oficiais do campus</a></li>
           <li><a href="{{ $curso.site.repo }}">Repositório do portal</a></li>
         </ul>

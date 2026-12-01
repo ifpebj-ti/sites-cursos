@@ -1,0 +1,59 @@
+name: Importar fotos
+
+on:
+  push:
+    paths:
+      - "fotos/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: importar-fotos
+  cancel-in-progress: true
+
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install --quiet pyyaml
+
+      - name: Copiar fotos e atualizar vínculos
+        run: python3 scripts/importar_fotos.py
+
+      - name: Commitar imagens e dados atualizados
+        id: commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          git add dados/docentes.yaml sites/*/data/docentes.yaml
+          git add themes/ifpe-curso/assets/img/docentes sites/*/assets/img/discentes
+          if git diff --cached --quiet; then
+            echo "changes=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: importa fotos de docentes e discentes"
+          git push
+          echo "changes=true" >> "$GITHUB_OUTPUT"
+
+      - name: Disparar publicação
+        if: steps.commit.outputs.changes == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy.yml

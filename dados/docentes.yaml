@@ -1,7 +1,7 @@
 # Fonte única dos docentes dos cursos de Tecnologia do IFPE Campus Belo Jardim.
 #
-# Edite apenas este arquivo. Os sites de ADS e Engenharia leem o mesmo cadastro
-# por meio de links simbólicos em sites/*/data/docentes.yaml.
+# Edite apenas este arquivo. O script scripts/sincronizar_docentes.py gera os
+# cadastros filtrados em sites/*/data/docentes.yaml.
 #
 # Campos:
 #   cursos: lista de cursos em que o docente atua.
@@ -9,6 +9,7 @@
 #   coordenacao: cursos em que o docente exerce coordenação (opcional).
 #   titulacao, regime, tempo, areas: dados funcionais.
 #   orcid, lattes, foto: links/arquivo opcionais.
+#   foto_posicao: Center (padrão), Top, Bottom, Left, Right, Smart etc.
 docentes:
 - nome: Elton Bezerra Torres
   cursos:
@@ -69,7 +70,7 @@ docentes:
   titulacao: Doutorado
   regime: Dedicação Exclusiva
   tempo: 9
-  areas: Arquitetura de Computadores, Redes, Sistemas Distribuídos, Internet das Coisas e Inteligência Artificial
+  areas: Arquitetura de Computadores, Redes de Computadores, Sistemas Distribuídos, Internet das Coisas e Inteligência Artificial
 - nome: Hudson Marques da Silva
   cursos:
   - ads

@@ -26,7 +26,8 @@
     var target = event.target;
     if (target && target.classList && (
       target.classList.contains("faculty-card__photo") ||
-      target.classList.contains("docente-hero__photo")
+      target.classList.contains("docente-hero__photo") ||
+      target.classList.contains("student-card__photo")
     )) {
       target.remove();
     }

@@ -25,3 +25,9 @@ Thumbs.db
 __pycache__/
 *.pyc
 .gitignore
+
+# Termos assinados e planilha de consentimentos (dados pessoais, não versionar)
+/termos/*
+!/termos/README.md
+!/termos/modelo/
+!/termos/modelo/**

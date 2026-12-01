@@ -1,0 +1,34 @@
+{{- $src := .src | default "" -}}
+{{- $size := .size | default "400x400" -}}
+{{- $pos := .pos | default "Center" -}}
+{{- $url := "" -}}
+{{- $width := 400 -}}
+{{- $height := 400 -}}
+{{- if $src -}}
+  {{- if hasPrefix $src "http" -}}
+    {{- $url = $src -}}
+  {{- else -}}
+    {{- $path := replaceRE "^/" "" $src -}}
+    {{- $resource := resources.Get $path -}}
+    {{- if $resource -}}
+      {{- $sub := lower $resource.MediaType.SubType -}}
+      {{- if in (slice "jpeg" "png" "webp") $sub -}}
+        {{- $filled := $resource.Fill (printf "%s %s" $size $pos) -}}
+        {{- $processed := $filled.Process "webp q85" -}}
+        {{- $url = $processed.RelPermalink -}}
+        {{- $width = $processed.Width -}}
+        {{- $height = $processed.Height -}}
+      {{- else -}}
+        {{- $url = $resource.RelPermalink -}}
+        {{- with $resource.Width }}{{ $width = . }}{{ end -}}
+        {{- with $resource.Height }}{{ $height = . }}{{ end -}}
+      {{- end -}}
+    {{- else -}}
+      {{- $url = $src | relURL -}}
+      {{- $parts := split $size "x" -}}
+      {{- $width = index $parts 0 | int -}}
+      {{- $height = index $parts 1 | int -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "url" $url "width" $width "height" $height) -}}

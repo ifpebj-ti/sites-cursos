@@ -5,6 +5,7 @@ on:
     branches: [main, master]
     paths-ignore:
       - "dados/**"
+      - "fotos/**"
   workflow_dispatch:
 
 permissions:
@@ -34,8 +35,11 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar dependência do sincronizador
+      - name: Instalar dependências dos scripts
         run: pip install --quiet pyyaml
+
+      - name: Importar fotos das pastas de origem
+        run: python3 scripts/importar_fotos.py
 
       - name: Sincronizar docentes a partir da fonte central
         run: python3 scripts/sincronizar_docentes.py

@@ -1,12 +1,19 @@
 # Discentes e egressos do curso.
 # Publique somente informações autorizadas pelos estudantes.
 #
+# consentimento:
+#   termo: "termo-de-consentimento-discentes"  # página que precisa existir
+#   versao: "2026-11-30"
+#   vigente: true                               # false oculta todos os dados
+#
 # Campos:
 #   nome: nome completo
 #   turma: turma de ingresso, no formato AAAA.S (ex.: "2026.1")
 #   ano_ingresso: ano de ingresso (ex.: 2026)
 #   situacao: "cursando" ou "egresso"
 #   ano_conclusao: ano de conclusão (para egressos)
+#   foto: caminho em assets/, ex.: img/discentes/nome.jpg (opcional)
+#   foto_posicao: Center (padrão), Top, Bottom, Left, Right, Smart etc.
 #   linkedin: URL completa ou identificador do LinkedIn (opcional)
 #   orcid: ID ou URL do ORCID (opcional)
 #   lattes: ID ou URL do Currículo Lattes (opcional)
@@ -33,5 +40,10 @@
 #     turma: "2026.1"
 #     ano: 2026
 #     descricao: "Descrição breve da honraria."
+consentimento:
+  termo: "termo-de-consentimento-discentes"
+  versao: "2026-11-30"
+  vigente: true
+
 discentes: []
 honrarias: []

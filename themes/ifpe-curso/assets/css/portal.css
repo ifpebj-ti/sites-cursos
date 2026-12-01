@@ -2408,6 +2408,14 @@ a.schedule-teacher:hover { color: var(--ifpe-green-dark); text-decoration: under
    -------------------------------------------------------------------------- */
 .student-page { padding-block: clamp(1.5rem, 3vw, 2.5rem) var(--space-6); }
 
+.student-consent {
+  margin: 0 0 var(--space-4);
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--ifpe-green);
+  background: var(--ifpe-green-tint);
+  color: var(--ink-2);
+}
+
 .student-stats {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -2502,17 +2510,29 @@ a.schedule-teacher:hover { color: var(--ifpe-green-dark); text-decoration: under
 }
 
 .student-avatar {
+  position: relative;
   display: grid;
   place-items: center;
   flex: 0 0 auto;
   width: 3rem;
   height: 3rem;
+  overflow: hidden;
   border-radius: 50%;
   background: var(--ifpe-green-soft);
   color: var(--ifpe-green-dark);
   font-family: var(--font-mono);
   font-size: 1rem;
   font-weight: 600;
+}
+
+.student-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  background: var(--white);
 }
 
 .student-card__body {
@@ -2739,7 +2759,15 @@ a.schedule-teacher:hover { color: var(--ifpe-green-dark); text-decoration: under
 }
 
 @media (max-width: 900px) {
-  .student-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-consent {
+  margin: 0 0 var(--space-4);
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--ifpe-green);
+  background: var(--ifpe-green-tint);
+  color: var(--ink-2);
+}
+
+.student-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .student-grid { grid-template-columns: 1fr; }
   .honor-grid { grid-template-columns: 1fr; }
 }

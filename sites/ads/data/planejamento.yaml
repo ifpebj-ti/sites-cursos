@@ -3,11 +3,7 @@ meta:
   curso: Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
   semestre_entrada: '2027.1'
   fonte: PLANEJAMENTO docentes TI - 8 períodos.xlsx
-<<<<<<< HEAD
-  gerado_em: '2026-12-01'
-=======
   gerado_em: '2026-11-30'
->>>>>>> abc41ee (melhor exibição das disciplinas por curso.)
   semestres_publicados:
   - '2027.1'
   observacao: Distribuição planejada para a turma que ingressa em 2027.1. São exibidos apenas os períodos com planilha publicada; os semestres seguintes aparecerão após o envio das respectivas planilhas.

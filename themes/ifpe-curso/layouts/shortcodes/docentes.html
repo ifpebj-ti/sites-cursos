@@ -20,6 +20,7 @@
     {{- $url := printf "docentes/%s/" $slug | relURL -}}
     {{- $iniciais := partial "iniciais.html" $nome -}}
     {{- $foto := .foto -}}
+    {{- $fotoPos := .foto_posicao -}}
     <li>
       <article class="faculty-card">
         <a class="faculty-card__link" href="{{ $url }}" title="Abrir perfil de {{ $nome }}">
@@ -30,9 +31,8 @@
         <div class="faculty-card__media">
           <span class="faculty-card__initials" aria-hidden="true">{{ $iniciais }}</span>
           {{- with $foto }}
-            {{- $src := . }}
-            {{- if not (hasPrefix . "http") }}{{ $src = . | relURL }}{{ end }}
-            <img class="faculty-card__photo" src="{{ $src }}" alt="Foto de {{ $nome }}" width="256" height="256" loading="lazy" decoding="async">
+            {{- $img := partial "foto.html" (dict "src" . "size" "256x256" "pos" $fotoPos) }}
+            <img class="faculty-card__photo" src="{{ $img.url }}" alt="Foto de {{ $nome }}" width="{{ $img.width }}" height="{{ $img.height }}" loading="lazy" decoding="async">
           {{- end }}
         </div>
 

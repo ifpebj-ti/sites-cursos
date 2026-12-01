@@ -59,9 +59,17 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 │   ├── deploy.yml                   # build dos três sites e publicação no Pages
 │   ├── atualizar-resumos.yml        # atualização mensal dos resumos (ORCID/Lattes)
 │   ├── importar-planilhas.yml       # importa horários e distribuição docente
+│   ├── importar-fotos.yml           # copia fotos e atualiza vínculos
 │   └── sincronizar-docentes.yml     # distribui o cadastro central entre os cursos
 ├── dados/
 │   └── docentes.yaml                # fonte única do corpo docente
+├── fotos/
+│   ├── docentes/                    # originais dos docentes
+│   └── discentes/<curso>/           # originais dos discentes
+├── termos/                          # privado: termos assinados e planilha (não versionado)
+│   ├── ads/
+│   ├── engenharia-de-software/
+│   └── modelo/
 ├── planilhas/
 │   └── 2026.2/                      # planilhas originais, versionadas por semestre
 ├── scripts/
@@ -71,6 +79,8 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 │   ├── check_links.py
 │   ├── atualizar_resumos.py         # coleta ORCID/Lattes e grava data/resumos.yaml
 │   ├── importar_planilhas.py        # lê horários/cargas e grava os YAMLs
+│   ├── importar_fotos.py            # copia fotos e atualiza os links nos YAMLs
+│   ├── processar_termos.py          # extrai termos, gera planilha e publica consentimentos
 │   ├── sincronizar_docentes.py      # distribui o cadastro central entre os cursos
 │   └── requirements.txt
 ├── sites/
@@ -90,12 +100,14 @@ sites/ads/
 │   │   ├── _index.md                # listagem do corpo docente
 │   │   └── _content.gotmpl          # gera uma página por docente
 │   ├── discentes.md                 # turmas, egressos e honrarias
+│   ├── termo-de-consentimento-discentes.md  # termo exigido para publicar discentes
 │   └── horarios.md                  # página de horários e distribuição
 ├── data/                            # dados editáveis em YAML
 │   ├── curso.yaml                   # nome, resolução, KPIs, navegação, links
 │   ├── matriz.yaml                  # matriz curricular (fonte única)
 │   ├── docentes.yaml                # gerado a partir de dados/docentes.yaml
 │   ├── discentes.yaml               # turmas, egressos, honrarias e links
+│   ├── consentimentos.yaml          # autorizações aprovadas (gerado)
 │   ├── resumos.yaml                 # resumos automáticos (gerado pelo script)
 │   ├── horarios.yaml                # horário semanal por período (gerado)
 │   ├── distribuicao.yaml            # disciplinas e carga por docente (gerado)
@@ -109,7 +121,7 @@ sites/ads/
 │   └── gestao.yaml
 └── static/
     ├── documentos/                  # PDFs disponíveis para download
-    └── img/                         # Open Graph, logo e fotos em img/docentes/
+    └── img/                         # Open Graph, logo, img/docentes/ e img/discentes/
 ```
 
 ## Pré-visualização local
@@ -214,7 +226,8 @@ Depois de editar, rode `./scripts/check.sh` e confira a matriz no navegador.
 | :--- | :--- |
 | `data/curso.yaml` | Nome do curso, titulação, modalidade, turno, carga horária, vagas, resolução, processo, coordenador, KPIs, destaques e itens da navegação. |
 | `data/docentes.yaml` | **Gerado** a partir de [dados/docentes.yaml](dados/docentes.yaml); não editar. O cadastro central contém `cursos` e `coordenacao` por docente. |
-| `data/discentes.yaml` | Turmas, egressos, honrarias e links opcionais de LinkedIn, ORCID e Lattes dos estudantes. Publique somente dados autorizados. |
+| `data/discentes.yaml` | Turmas, egressos, honrarias, links e configuração do consentimento. Os dados só são renderizados se o termo existir e estiver vigente. |
+| `data/consentimentos.yaml` | **Gerado** por `processar_termos.py`; contém apenas autorizações aprovadas, com versão, data e permissões de foto/links. |
 | `data/resumos.yaml` | Resumos acadêmicos gerados automaticamente a partir de ORCID e Lattes. **Não é necessário editar manualmente**: o workflow mensal atualiza o arquivo. |
 | `data/horarios.yaml` | Horário semanal por período e turma, gerado a partir da planilha do semestre. **Não editar manualmente**. |
 | `data/distribuicao.yaml` | Disciplinas, dias e carga horária por docente no semestre, gerados a partir das planilhas. **Não editar manualmente**. |
@@ -229,26 +242,76 @@ Depois de editar, rode `./scripts/check.sh` e confira a matriz no navegador.
 
 ### Fotos e links acadêmicos dos docentes
 
-A página de docentes exibe os professores em cartões (duas colunas no desktop e uma no celular), com altura uniforme por linha. O cadastro de cada docente aceita três campos opcionais:
+A página de docentes exibe os professores em cartões com altura uniforme. O cadastro central aceita
+campos opcionais de links acadêmicos e foto:
 
 ```yaml
   - nome: "Guilherme José de Carvalho Cavalcanti"
+    cursos:
+      - ads
+      - engenharia-de-software
     titulacao: "Doutorado"
     regime: "Dedicação Exclusiva"
     tempo: 7
     areas: "Desenvolvimento colaborativo de software"
     orcid: "0000-0002-1825-0097"                    # ID ou URL completa
     lattes: "http://lattes.cnpq.br/1234567890123456" # ID ou URL completa
-    foto: "img/docentes/guilherme-cavalcanti.jpg"    # caminho dentro de static/
+    foto: "img/docentes/guilherme-cavalcanti.jpg"    # preenchido automaticamente
+    foto_posicao: "Center"                           # opcional
 ```
 
-- **`orcid`**: aceita o iD (`0000-...`) ou a URL completa. O template monta `https://orcid.org/...` quando necessário.
-- **`lattes`**: aceita o identificador numérico ou a URL completa. O template monta `http://lattes.cnpq.br/...` quando necessário.
-- **`foto`**: caminho relativo à pasta `static/` do site. Exemplo: `img/docentes/nome.jpg`. Use imagem quadrada (recomendado 400×400 px), em JPG, PNG ou WebP, com nome de arquivo sem espaços. Sem foto, o cartão mostra as iniciais do docente.
-- Os links de ORCID e Lattes abrem em nova aba e só aparecem quando o campo correspondente está preenchido.
-- Se a foto não carregar, o `portal.js` remove a imagem e revela as iniciais como fallback.
-- Para um docente que atua nos dois cursos, copie a foto para `sites/ads/static/img/docentes/` e `sites/engenharia-de-software/static/img/docentes/` (ou use `themes/ifpe-curso/static/img/docentes/` para uma única cópia compartilhada).
-- Fotos de pessoas devem ser publicadas com autorização e em conformidade com a LGPD.
+- **`orcid`** e **`lattes`** aceitam ID/handle ou URL; o template normaliza.
+- **`foto`** é preenchido pelo importador a partir do arquivo original em `fotos/docentes/`.
+- **`foto_posicao`** define o ponto focal do recorte (`Center`, `Top`, `Bottom`, `Left`, `Right`, `Smart`).
+- O build recorta em quadrado e gera WebP: **256×256** para o cartão e **448×448** para o perfil.
+- Sem foto, aparecem as iniciais; se a imagem falhar, o JavaScript revela as iniciais.
+- Fotos de pessoas devem ser publicadas com autorização e conforme a LGPD.
+
+#### Enviar a foto de um docente
+
+1. Coloque o original em:
+
+```text
+fotos/docentes/<slug-do-docente>.jpg
+```
+
+2. Rode:
+
+```bash
+python3 scripts/importar_fotos.py
+```
+
+O script copia para `themes/ifpe-curso/assets/img/docentes/`, atualiza `foto` no cadastro central
+e regenera os cadastros dos cursos. O build seguinte faz recorte, WebP e redimensionamento.
+
+### Fotos dos discentes
+
+1. Coloque o original em:
+
+```text
+fotos/discentes/ads/<slug-do-discente>.jpg
+fotos/discentes/engenharia-de-software/<slug-do-discente>.jpg
+```
+
+2. Rode:
+
+```bash
+python3 scripts/importar_fotos.py
+```
+
+O script copia para `sites/<curso>/assets/img/discentes/` e atualiza `foto` no YAML do curso.
+O cartão gera automaticamente **192×192** WebP; sem foto, aparecem as iniciais.
+
+- Extensões aceitas: JPG, JPEG, PNG e WebP.
+- Use o slug que aparece na URL do perfil.
+- `foto_posicao` também vale para discentes.
+- O `./scripts/build.sh` e o `./scripts/dev.sh` executam o importador automaticamente.
+- O workflow [importar-fotos.yml](.github/workflows/importar-fotos.yml) faz o mesmo quando
+  arquivos são enviados para `fotos/**`.
+- Instruções resumidas: [fotos/README.md](fotos/README.md).
+
+> Também é possível apontar `foto` diretamente para um arquivo em `assets/` ou `static/`.
+> Arquivos em `static/` funcionam como fallback, mas não passam pelo recorte automático.
 
 ### Cadastro central de docentes
 
@@ -384,6 +447,11 @@ A página `/discentes/` reúne:
 Os dados ficam em `sites/<curso>/data/discentes.yaml`:
 
 ```yaml
+consentimento:
+  termo: "termo-de-consentimento-discentes"
+  versao: "2026-11-30"
+  vigente: true
+
 discentes:
   - nome: "Nome Completo"
     turma: "2026.1"
@@ -404,9 +472,82 @@ honrarias:
 Para egressos, acrescente `ano_conclusao`. O LinkedIn aceita URL completa ou apenas o identificador;
 ORCID e Lattes aceitam ID ou URL. A página é somente leitura e não cria perfis individuais.
 
-> **Privacidade:** publique apenas nome, turma e links autorizados pelos próprios estudantes.
-> A coordenação pode manter a lista vazia enquanto não houver autorizações; nesse caso a página
-> mostra um aviso de informações em atualização.
+### Consentimento por discente
+
+A página `/discentes/` tem dois níveis de proteção:
+
+1. **Termo institucional publicado e vigente**, configurado em `data/discentes.yaml`.
+2. **Consentimento individual aprovado**, gerado em `data/consentimentos.yaml`.
+
+O termo publicado é apenas o modelo. Cada estudante deve assinar uma via; a coordenação
+mantém essa via em armazenamento restrito. O site recebe somente os campos públicos
+necessários: nome, versão, data, protocolo e permissões de foto/links.
+
+Configuração do termo:
+
+```yaml
+consentimento:
+  termo: "termo-de-consentimento-discentes"
+  versao: "2026-11-30"
+  vigente: true
+```
+
+Registro público gerado:
+
+```yaml
+versao: "2026-11-30"
+discentes:
+  - nome: "Nome Completo"
+    autorizado: true
+    versao: "2026-11-30"
+    data: "2026-11-30"
+    protocolo: "2026.2-001"
+    foto: true
+    links: false
+```
+
+O discente só é exibido se o termo global estiver vigente, o registro individual estiver
+autorizado e a versão coincidir com a versão atual. A foto só aparece se `foto: true`; os
+links acadêmicos só aparecem se `links: true`. Honrarias de estudantes sem consentimento
+aprovado também são omitidas.
+
+### Processamento dos termos assinados
+
+A pasta `termos/` é **privada e ignorada pelo Git**. Ela contém os documentos assinados:
+
+```text
+termos/ads/*.pdf
+termos/engenharia-de-software/*.docx
+```
+
+1. Extrair e consolidar:
+
+```bash
+pip install -r scripts/requirements.txt
+python3 scripts/processar_termos.py
+```
+
+Gera `termos/consolidado-consentimentos.xlsx` com nome, turma, autorização, foto, links,
+versão, data, protocolo e status.
+
+2. Revisar a planilha e marcar cada linha como `Aprovado`, `Rejeitado` ou `Revisar`.
+   A aprovação humana é obrigatória; a extração não publica automaticamente.
+
+3. Publicar os aprovados:
+
+```bash
+python3 scripts/processar_termos.py --publicar
+```
+
+Isso gera `sites/<curso>/data/consentimentos.yaml` sem os arquivos assinados, sem assinaturas
+e sem nomes de documentos. Depois, faça o build/deploy normal.
+
+O modelo de termo está em [termos/modelo/modelo-termo-consentimento.txt](termos/modelo/modelo-termo-consentimento.txt)
+e as instruções em [termos/README.md](termos/README.md).
+
+> PDFs digitalizados sem camada de texto são marcados para revisão manual. O processo não
+> valida juridicamente assinaturas nem substitui a conferência da coordenação. Mantenha os
+> termos assinados fora do repositório público e em conformidade com a LGPD.
 
 As páginas narrativas ficam em `sites/<curso>/content/*.md`. Elas usam shortcodes para inserir os blocos de dados:
 

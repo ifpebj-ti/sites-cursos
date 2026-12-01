@@ -15,6 +15,7 @@ if ! command -v hugo >/dev/null 2>&1; then
   exit 1
 fi
 
+python3 scripts/importar_fotos.py
 python3 scripts/sincronizar_docentes.py
 
 rm -rf public

@@ -17,6 +17,7 @@
   {{- end -}}
 {{- end -}}
 {{- $foto := $p.foto -}}
+{{- $fotoPos := $p.foto_posicao -}}
 {{- $orcid := "" -}}{{ with $p.orcid }}{{ $orcid = printf "%v" . }}{{ end -}}
 {{- $lattes := "" -}}{{ with $p.lattes }}{{ $lattes = printf "%v" . }}{{ end -}}
 {{- $meta := slice -}}
@@ -54,9 +55,8 @@
       <div class="docente-hero__media">
         <span class="docente-hero__initials" aria-hidden="true">{{ $iniciais }}</span>
         {{- with $foto }}
-          {{- $src := . }}
-          {{- if not (hasPrefix . "http") }}{{ $src = . | relURL }}{{ end }}
-          <img class="docente-hero__photo" src="{{ $src }}" alt="Foto de {{ $nome }}" width="448" height="448" loading="eager" decoding="async">
+          {{- $img := partial "foto.html" (dict "src" . "size" "448x448" "pos" $fotoPos) }}
+          <img class="docente-hero__photo" src="{{ $img.url }}" alt="Foto de {{ $nome }}" width="{{ $img.width }}" height="{{ $img.height }}" loading="eager" decoding="async">
         {{- end }}
       </div>
 

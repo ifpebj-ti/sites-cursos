@@ -514,10 +514,8 @@ def build_summary(
     lattes_bio = clean_text((lattes or {}).get("biografia", ""))
     resumo = lattes_bio or orcid_text or lattes_text
     lattes_resumo = ""
-    if lattes_text and lattes_text.strip() != resumo.strip():
+    if not lattes_bio and lattes_text and lattes_text.strip() != resumo.strip():
         lattes_resumo = lattes_text
-    elif orcid_text and orcid_text.strip() != resumo.strip():
-        lattes_resumo = ""
 
     formacao = list(orcid.get("formacao", [])) if orcid else []
     if lattes and lattes.get("titulacao"):
@@ -549,10 +547,9 @@ def build_summary(
     if lattes:
         fontes.append("Lattes")
 
-    return {
+    summary = {
         "nome": name,
         "resumo": resumo,
-        "lattes_resumo": lattes_resumo,
         "formacao": formacao,
         "areas": areas,
         "atuacao": orcid.get("atuacao", []) if orcid else [],
@@ -565,6 +562,9 @@ def build_summary(
         "lattes_atualizado_em": lattes.get("atualizado_lattes", "") if lattes else "",
         "atualizado_em": TODAY,
     }
+    if lattes_resumo:
+        summary["lattes_resumo"] = lattes_resumo
+    return summary
 
 
 # ---------------------------------------------------------------------------

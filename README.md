@@ -368,7 +368,8 @@ O resumo acadêmico é composto automaticamente a partir de duas fontes pública
   - Produção: `.../cv/<id>/producao`
 
 A biografia em português do Lattes é usada como texto principal do resumo; se não existir, o
-ORCID é usado como fallback. As **cinco principais publicações** são escolhidas priorizando o marcador de relevância do Lattes,
+ORCID é usado como fallback. Quando há biografia, o campo secundário `lattes_resumo` não é gerado;
+formação, áreas e grupos continuam em blocos estruturados. As **cinco principais publicações** são escolhidas priorizando o marcador de relevância do Lattes,
 o ano, as citações e o tipo (artigo em periódico, livro/capítulo, trabalho em anais). Se o Lattes
 não retornar produção, o ORCID é usado como fallback. O script confere o nome retornado pelo Lattes
 com o cadastro do docente para evitar associar um identificador errado.

@@ -1912,6 +1912,16 @@ kbd {
 
 .docente-hero .faculty-card__links { margin-top: 0.85rem; }
 
+.docente-crosscourse {
+  max-width: 74ch;
+  margin: 0 0 var(--space-4);
+  padding: 0.55rem 0.75rem;
+  border-left: 3px solid var(--ifpe-green);
+  background: var(--ifpe-green-tint);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+
 .docente-page__back { margin: 0 0 var(--space-2); font-size: 0.85rem; }
 .docente-page__back a { text-decoration: none; font-weight: 600; }
 

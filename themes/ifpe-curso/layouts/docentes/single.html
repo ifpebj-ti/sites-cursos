@@ -1,6 +1,13 @@
 {{ define "main" }}
 {{- $p := .Params -}}
 {{- $nome := $p.nome -}}
+{{- $cursos := $p.cursos | default (slice) -}}
+{{- $cursoID := site.Params.curso_id -}}
+{{- $cursoNome := site.Data.curso.curso.nome_curto | default $cursoID -}}
+{{- $outros := slice -}}
+{{- range $cursos -}}{{ if ne . $cursoID }}{{ $outros = $outros | append . }}{{ end }}{{ end -}}
+{{- $portal := partial "portal-url.html" . -}}
+{{- $nomesCursos := dict "ads" "Análise e Desenvolvimento de Sistemas" "engenharia-de-software" "Engenharia de Software" -}}
 {{- $slug := $p.slug -}}
 {{- $iniciais := partial "iniciais.html" $nome -}}
 {{- $resumo := dict -}}
@@ -75,11 +82,23 @@
       <a href="{{ "docentes/" | relURL }}">← Voltar para o corpo docente</a>
     </p>
 
+    {{- with $outros }}
+    <p class="small docente-crosscourse">
+      Este docente também atua em
+      {{- range $i, $cursoOutro := . -}}
+        {{ if $i }} e {{ end -}}
+        {{- $nomeOutro := index $nomesCursos $cursoOutro | default $cursoOutro -}}
+        <a href="{{ $portal }}{{ $cursoOutro }}/docentes/{{ $slug }}/">{{ $nomeOutro }}</a>
+      {{- end }}.
+      Abra o perfil nesse curso para ver as disciplinas e horários.
+    </p>
+    {{- end }}
+
     {{- if $dist }}
     <section class="docente-semester" aria-labelledby="docente-semestre">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">Atuação no semestre</span>
+          <span class="eyebrow">Atuação no semestre · {{ $cursoNome }}</span>
           <h2 id="docente-semestre">Disciplinas e horários em {{ $sem }}</h2>
         </div>
         {{- with $dist.carga_horaria_semestre }}
@@ -126,7 +145,7 @@
     <section class="docente-semester" aria-labelledby="docente-planejamento">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">Planejamento · Turma {{ $planSem }}</span>
+          <span class="eyebrow">Planejamento · {{ $cursoNome }} · Turma {{ $planSem }}</span>
           <h2 id="docente-planejamento">Disciplinas previstas</h2>
         </div>
       </div>
@@ -143,7 +162,7 @@
     </section>
     {{- else }}
     <div class="callout callout--info">
-      <p class="callout__title">Sem atividades letivas registradas em {{ $sem }}</p>
+      <p class="callout__title">Sem atividades letivas registradas em {{ $sem }} — {{ $cursoNome }}</p>
       {{- if site.Data.horarios.periodos }}
       <p>Não há disciplinas atribuídas a este docente no semestre.</p>
       {{- else }}

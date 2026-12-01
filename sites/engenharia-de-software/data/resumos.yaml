@@ -8,19 +8,10 @@ docentes:
   - Master of Science — Universidade de Pernambuco
   - PhD — Universidade de Pernambuco
   - Bacharelor in computer engineering — Universidade de Pernambuco
-  - Titulação em Doutorado (Lattes)
-  areas:
-  - Engenharia de Software
-  - Redes de Computadores
-  - Redes Neurais
-  - Robótica, Mecatrônica e Automação
-  - Sistemas de Telecomunicações
+  areas: []
   atuacao:
   - Instituto Federal de Pernambuco (2017–atual)
-  grupos:
-  - Tecnologia, Educação e Acessibilidade (IFPE)
-  - Ai4Life - Inteligência Artificial para Ciências da vida (UPE)
-  - IoT & Data Atelier (UFPE)
+  grupos: []
   producao:
   - titulo: 'Beyond classification: a systematic review of advanced predictive methodologies in retinal image analysis'
     ano: '2026'
@@ -53,6 +44,6 @@ docentes:
   orcid: 0000-0002-1559-8776
   lattes: '2588224608722394'
   orcid_atualizado_em: '2026-12-01'
-  lattes_atualizado_em: 31/10/2026
+  lattes_atualizado_em: ''
   atualizado_em: '2026-12-01'
   slug: hitalo-oliveira-da-silva

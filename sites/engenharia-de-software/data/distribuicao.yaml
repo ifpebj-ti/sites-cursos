@@ -4,7 +4,7 @@ meta:
   curso: Curso de Bacharelado em Engenharia de Software
   fonte_horario: HORÁRIO GERAL 2026.2.xlsx
   fonte_planejamento: PLANEJAMENTO docentes TI - 8 períodos.xlsx
-  gerado_em: '2026-11-30'
+  gerado_em: '2026-12-01'
 docentes:
 - nome: João Almeida e Silva
   slug: joao-almeida-e-silva

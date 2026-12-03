@@ -45,3 +45,9 @@ __pycache__/
 /docentes/*.xlsx
 !/docentes/modelo-catalogo.xlsx
 /tccs/*.xlsx
+
+# Pacote para o site do IFPE (artefato de build)
+/dist/
+
+# Ambiente local de teste do WordPress
+/.wp-test/

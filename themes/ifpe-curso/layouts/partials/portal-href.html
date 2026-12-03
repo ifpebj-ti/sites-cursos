@@ -1,0 +1,15 @@
+{{- /*
+  Endereço do portal a partir da página atual.
+
+  No build normal, devolve o caminho absoluto do portal (ex.: /sites-cursos/).
+  No build portátil (site.Params.portatil), devolve o caminho relativo até a
+  raiz do pacote, porque o site do curso fica um nível abaixo do portal.
+*/ -}}
+{{- $href := partial "portal-url.html" . -}}
+{{- if site.Params.portatil -}}
+  {{- $path := strings.Trim (path.Dir .RelPermalink) "/" -}}
+  {{- $depth := 0 -}}
+  {{- if $path -}}{{- $depth = len (split $path "/") -}}{{- end -}}
+  {{- $href = strings.Repeat (add $depth 1) "../" -}}
+{{- end -}}
+{{- return $href -}}

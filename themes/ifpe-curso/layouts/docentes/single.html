@@ -6,7 +6,7 @@
 {{- $cursoNome := site.Data.curso.curso.nome_curto | default $cursoID -}}
 {{- $outros := slice -}}
 {{- range $cursos -}}{{ if ne . $cursoID }}{{ $outros = $outros | append . }}{{ end }}{{ end -}}
-{{- $portal := partial "portal-url.html" . -}}
+{{- $portal := partial "portal-href.html" . -}}
 {{- $nomesCursos := dict "ads" "Análise e Desenvolvimento de Sistemas" "engenharia-de-software" "Engenharia de Software" -}}
 {{- $slug := $p.slug -}}
 {{- $iniciais := partial "iniciais.html" $nome -}}
@@ -44,7 +44,7 @@
   <div class="container">
     <nav class="breadcrumb" aria-label="Trilha de navegação">
       <ol>
-        <li><a href="{{ partial "portal-url.html" . }}">Portal dos cursos</a></li>
+        <li><a href="{{ partial "portal-href.html" . }}">Portal dos cursos</a></li>
         <li><a href="{{ site.Home.RelPermalink }}">Início</a></li>
         <li><a href="{{ "docentes/" | relURL }}">Docentes</a></li>
         <li aria-current="page">{{ $nome }}</li>

@@ -89,6 +89,8 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 ├── scripts/
 │   ├── build.sh                     # gera public/ no mesmo formato do CI
 │   ├── dev.sh                       # pré-visualização local
+│   ├── build_ifpe.sh                # pacote estático para o site do IFPE
+│   ├── gerar_wxr.py                 # gera arquivo WXR para importar no WordPress
 │   ├── check.sh                     # build + verificação de links
 │   ├── check_links.py
 │   ├── atualizar_resumos.py         # coleta ORCID/Lattes e grava data/resumos.yaml
@@ -146,6 +148,32 @@ sites/ads/
     ├── documentos/                  # PDFs disponíveis para download
     └── img/                         # Open Graph, logo, img/docentes/ e img/discentes/
 ```
+
+## Pacote para o site do IFPE (WordPress)
+
+Além do GitHub Pages, os três sites podem ser compilados como um pacote estático para
+incorporar no site institucional:
+
+```bash
+./scripts/build_ifpe.sh                                                      # portátil
+BASE_URL=https://portal.ifpe.edu.br/belojardim/cursos/ ./scripts/build_ifpe.sh  # endereço fixo
+```
+
+Gera `dist/ifpe/` e `dist/ifpe-portais.zip`. O pacote funciona em subdiretório, sem PHP
+nem banco de dados, e preserva a matriz interativa e os demais componentes.
+
+Para importar o conteúdo como páginas do WordPress:
+
+```bash
+python3 scripts/gerar_wxr.py --base-url https://portal.ifpe.edu.br/belojardim/cursos/
+```
+
+Gera `dist/portais-cursos.wxr` (79 páginas, hierarquia preservada, CSS e JS embutidos).
+O fluxo foi testado em WordPress 6.7.2 local: 79/79 páginas, anexos baixados e matriz
+interativa funcionando.
+
+Instruções de integração, tamanho e limitações em
+[docs/ifpe-wordpress/README.md](docs/ifpe-wordpress/README.md).
 
 ## Pré-visualização local
 

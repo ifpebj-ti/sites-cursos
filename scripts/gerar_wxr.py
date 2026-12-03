@@ -38,6 +38,22 @@ SAIDA_PADRAO = pathlib.Path("dist/portais-cursos.wxr")
 
 ATTR = re.compile(r"""(?P<attr>href|src)=("(?P<q>[^"]*)"|'(?P<q2>[^']*)'|(?P<bare>[^\s>]+))""")
 SCRIPT = re.compile(r"<script\b[^>]*\bsrc=(\"[^\"]*\"|'[^']*'|[^\s>]+)[^>]*>\s*</script>", re.I)
+AJUSTE_WORDPRESS = """<style id="portais-ajuste-wordpress">
+/* O tema do WordPress limita a largura do conteúdo, o que espreme grades de
+   duas colunas do portal (hero do curso, ficha rápida). Libera a largura e
+   remove o recuo automático apenas dentro do conteúdo importado. */
+.wp-block-post-content.is-layout-constrained > *,
+.wp-block-post-content .is-layout-constrained > *,
+.entry-content > * {
+  max-width: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.wp-block-post-content { --wp--style--global--content-size: 100%; --wp--style--global--wide-size: 100%; }
+.portais-conteudo { width: 100%; }
+</style>
+"""
+
 DADOS_JSON = re.compile(
     r"<script\b[^>]*type=[\"']?application/json[\"']?[^>]*>.*?</script>", re.I | re.S
 )
@@ -252,6 +268,11 @@ def main() -> int:
         help="Não declarar imagens como anexos (elas permanecem apontando para a origem).",
     )
     parser.add_argument(
+        "--sem-ajuste",
+        action="store_true",
+        help="Não incluir o CSS que libera a largura do conteúdo no tema do WordPress.",
+    )
+    parser.add_argument(
         "--titulos-repetidos",
         choices=("qualificar", "manter"),
         default="qualificar",
@@ -327,6 +348,8 @@ def main() -> int:
 
         pagina_dir = (entrada / rel) if rel else entrada
         fontes = links_externos(dados["css"])
+        if not args.sem_ajuste:
+            fontes = AJUSTE_WORDPRESS + fontes
         if args.css == "inline":
             estilo = inline_css(entrada, pagina_dir, dados["css"])
             total_css += len(estilo)

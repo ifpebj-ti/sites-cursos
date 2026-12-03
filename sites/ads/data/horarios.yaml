@@ -1,8 +1,13 @@
 # Horários gerados por scripts/importar_planilhas.py. Não editar manualmente.
 meta:
   semestre: '2026.2'
+  janela:
+  - '2026.2'
   curso: Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
+  gerado_em: '2026-12-03'
+semestres:
+- semestre: '2026.2'
+  vigente: true
   fonte: HORÁRIO GERAL 2026.2.xlsx
-  gerado_em: '2026-12-01'
   observacao: O curso inicia em 2027.1; não há turmas em andamento em 2026.2. O horário será publicado quando a primeira turma começar.
-periodos: []
+  periodos: []

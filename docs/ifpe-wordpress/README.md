@@ -137,6 +137,7 @@ O fluxo foi validado em uma instalação local limpa, com o plugin oficial
 | Imagens reescritas para `/wp-content/uploads/` | sim |
 | CSS aplicado | sim |
 | Matriz curricular interativa | funciona (filtros, busca, grade) |
+| Portal e páginas de curso em duas colunas | sim, após o ajuste de largura |
 
 Quatro problemas apareceram no teste e estão corrigidos no gerador:
 
@@ -150,6 +151,13 @@ Quatro problemas apareceram no teste e estão corrigidos no gerador:
 4. **`&` virando `&#038;`**: o `wptexturize` transforma `&` em `&#038;` dentro do
    conteúdo, o que quebrava `&&` no JavaScript. O JS e o JSON vão em **base64**,
    decodificados por um carregador mínimo. Use `--js inline` para desativar.
+
+5. **Largura do conteúdo**: o tema do WordPress limita a coluna de conteúdo, o
+   que espremia as grades de duas colunas do portal (hero do curso, ficha rápida)
+   e deixava o texto com uma letra por linha. O gerador inclui um `<style>` que
+   libera a largura dentro do conteúdo importado. Use `--sem-ajuste` para desativar.
+
+Com o ajuste, portal e páginas de curso voltam a renderizar em duas colunas.
 
 > Em rede privada, o WordPress bloqueia o download de anexos por proteção SSRF
 > (`http_request_host_is_external`). Em produção, com URL pública, isso não ocorre.

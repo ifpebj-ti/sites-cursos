@@ -1,708 +1,713 @@
 # Distribuição docente gerada por scripts/importar_planilhas.py. Não editar manualmente.
 meta:
   semestre: '2026.2'
+  janela:
+  - '2026.2'
   curso: Curso de Bacharelado em Engenharia de Software
   fonte_horario: HORÁRIO GERAL 2026.2.xlsx
   fonte_planejamento: PLANEJAMENTO docentes TI - 8 períodos.xlsx
-  gerado_em: '2026-12-01'
-docentes:
-- nome: Elton Bezerra Torres
-  slug: elton-bezerra-torres
-  carga_horaria_semestre:
-    ha: 16.0
-    hr: 12.5
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: TÓP. AVANÇADOS EM REDES
-    periodo: 7
-    turma: '2023.2'
-    turno: Tarde
-  dias:
-  - nome: Quarta
-    aulas:
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: TÓP. AVANÇADOS EM REDES
+  gerado_em: '2026-12-03'
+semestres:
+- semestre: '2026.2'
+  vigente: true
+  docentes:
+  - nome: Elton Bezerra Torres
+    slug: elton-bezerra-torres
+    carga_horaria_semestre:
+      ha: 16.0
+      hr: 12.5
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: TÓP. AVANÇADOS EM REDES
       periodo: 7
       turma: '2023.2'
       turno: Tarde
-    - inicio: '15:10'
-      fim: '16:40'
-      disciplina: TÓP. AVANÇADOS EM REDES
+    dias:
+    - nome: Quarta
+      aulas:
+      - inicio: '13:30'
+        fim: '15:00'
+        disciplina: TÓP. AVANÇADOS EM REDES
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+      - inicio: '15:10'
+        fim: '16:40'
+        disciplina: TÓP. AVANÇADOS EM REDES
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: Fábio Denilson de Oliveira Feliciano
+    slug: fabio-denilson-de-oliveira-feliciano
+    carga_horaria_semestre:
+      ha: 13.0
+      hr: 10.0
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: ENGENHARIA DE SOFTWARE EDUCACIONAL
       periodo: 7
       turma: '2023.2'
       turno: Tarde
-  semestre: '2026.2'
-- nome: Fábio Denilson de Oliveira Feliciano
-  slug: fabio-denilson-de-oliveira-feliciano
-  carga_horaria_semestre:
-    ha: 13.0
-    hr: 10.0
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: ENGENHARIA DE SOFTWARE EDUCACIONAL
-    periodo: 7
-    turma: '2023.2'
-    turno: Tarde
-  dias:
-  - nome: Segunda
-    aulas:
-    - inicio: '15:10'
-      fim: '18:10'
-      disciplina: ENGENHARIA DE SOFTWARE EDUCACIONAL
+    dias:
+    - nome: Segunda
+      aulas:
+      - inicio: '15:10'
+        fim: '18:10'
+        disciplina: ENGENHARIA DE SOFTWARE EDUCACIONAL
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: George Henrique Camelo Guimarães
+    slug: george-henrique-camelo-guimaraes
+    carga_horaria_semestre:
+      ha: 4.0
+      hr: 3.0
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: ESTATÍSTICA E PROBABILIDADES
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+    dias:
+    - nome: Terça
+      aulas:
+      - inicio: '16:40'
+        fim: '18:10'
+        disciplina: ESTATÍSTICA E PROBABILIDADES
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+    - nome: Quarta
+      aulas:
+      - inicio: '15:10'
+        fim: '16:40'
+        disciplina: ESTATÍSTICA E PROBABILIDADES
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: Gleydson Alves de Brito
+    slug: gleydson-alves-de-brito
+    carga_horaria_semestre:
+      ha: 17.0
+      hr: 13.17
+    carga_aulas:
+      ha: 6.0
+      hr: 4.5
+    disciplinas:
+    - nome: INTRODUÇÃO À PROGRAMAÇÃO
+      periodo: 1
+      turma: '2026.1'
+      turno: Manhã
+    dias:
+    - nome: Segunda
+      aulas:
+      - inicio: '10:45'
+        fim: '12:15'
+        disciplina: INTRODUÇÃO À PROGRAMAÇÃO
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+    - nome: Quarta
+      aulas:
+      - inicio: '07:30'
+        fim: 09:00
+        disciplina: INTRODUÇÃO À PROGRAMAÇÃO
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+      - inicio: '09:15'
+        fim: '10:45'
+        disciplina: INTRODUÇÃO À PROGRAMAÇÃO
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+    semestre: '2026.2'
+  - nome: Guilherme José de Carvalho Cavalcanti
+    slug: guilherme-jose-de-carvalho-cavalcanti
+    carga_horaria_semestre:
+      ha: 16.0
+      hr: 12.0
+    carga_aulas:
+      ha: 10.0
+      hr: 7.5
+    disciplinas:
+    - nome: PROGRAMAÇÃO ORIENTADA À OBJETOS
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+    - nome: PADRÕES DE PROJETO DE SOFTWARE
+      periodo: 5
+      turma: '2024.2'
+      turno: Manhã
+    dias:
+    - nome: Quinta
+      aulas:
+      - inicio: '07:30'
+        fim: 09:00
+        disciplina: PADRÕES DE PROJETO DE SOFTWARE
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+    - nome: Sexta
+      aulas:
+      - inicio: '10:45'
+        fim: '12:15'
+        disciplina: PADRÕES DE PROJETO DE SOFTWARE
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+      - inicio: '13:30'
+        fim: '15:00'
+        disciplina: PROGRAMAÇÃO ORIENTADA À OBJETOS
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+      - inicio: '15:10'
+        fim: '18:10'
+        disciplina: PROGRAMAÇÃO ORIENTADA À OBJETOS
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: Hitalo Oliveira da Silva
+    slug: hitalo-oliveira-da-silva
+    carga_horaria_semestre:
+      ha: 18.0
+      hr: 13.5
+    carga_aulas:
+      ha: 12.0
+      hr: 9.0
+    disciplinas:
+    - nome: SISTEMAS DIGITAIS
+      periodo: 1
+      turma: '2026.1'
+      turno: Manhã
+    - nome: REDES DE COMPUTADORES II
+      periodo: 5
+      turma: '2024.2'
+      turno: Manhã
+    - nome: REDES DE COMPUTADORES II
       periodo: 7
       turma: '2023.2'
       turno: Tarde
-  semestre: '2026.2'
-- nome: George Henrique Camelo Guimarães
-  slug: george-henrique-camelo-guimaraes
-  carga_horaria_semestre:
-    ha: 4.0
-    hr: 3.0
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: ESTATÍSTICA E PROBABILIDADES
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  dias:
-  - nome: Terça
-    aulas:
-    - inicio: '16:40'
-      fim: '18:10'
-      disciplina: ESTATÍSTICA E PROBABILIDADES
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  - nome: Quarta
-    aulas:
-    - inicio: '15:10'
-      fim: '16:40'
-      disciplina: ESTATÍSTICA E PROBABILIDADES
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  semestre: '2026.2'
-- nome: Gleydson Alves de Brito
-  slug: gleydson-alves-de-brito
-  carga_horaria_semestre:
-    ha: 17.0
-    hr: 13.17
-  carga_aulas:
-    ha: 6.0
-    hr: 4.5
-  disciplinas:
-  - nome: INTRODUÇÃO À PROGRAMAÇÃO
-    periodo: 1
-    turma: '2026.1'
-    turno: Manhã
-  dias:
-  - nome: Segunda
-    aulas:
-    - inicio: '10:45'
-      fim: '12:15'
-      disciplina: INTRODUÇÃO À PROGRAMAÇÃO
+    dias:
+    - nome: Quinta
+      aulas:
+      - inicio: '09:15'
+        fim: '12:15'
+        disciplina: REDES DE COMPUTADORES II
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+      - inicio: '15:10'
+        fim: '16:40'
+        disciplina: REDES DE COMPUTADORES II
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+    - nome: Sexta
+      aulas:
+      - inicio: '07:30'
+        fim: 09:00
+        disciplina: SISTEMAS DIGITAIS
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+      - inicio: '09:15'
+        fim: '10:45'
+        disciplina: SISTEMAS DIGITAIS
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+      - inicio: '15:10'
+        fim: '16:40'
+        disciplina: REDES DE COMPUTADORES II
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: Ivonildo Pereira Gomes Neto
+    slug: ivonildo-pereira-gomes-neto
+    carga_horaria_semestre:
+      ha: 13.0
+      hr: 10.17
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: INTRODUÇÃO À ENG. DE SOFTWARE
       periodo: 1
       turma: '2026.1'
       turno: Manhã
-  - nome: Quarta
-    aulas:
-    - inicio: '07:30'
-      fim: 09:00
-      disciplina: INTRODUÇÃO À PROGRAMAÇÃO
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-    - inicio: '09:15'
-      fim: '10:45'
-      disciplina: INTRODUÇÃO À PROGRAMAÇÃO
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-  semestre: '2026.2'
-- nome: Guilherme José de Carvalho Cavalcanti
-  slug: guilherme-jose-de-carvalho-cavalcanti
-  carga_horaria_semestre:
-    ha: 16.0
-    hr: 12.0
-  carga_aulas:
-    ha: 10.0
-    hr: 7.5
-  disciplinas:
-  - nome: PROGRAMAÇÃO ORIENTADA À OBJETOS
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  - nome: PADRÕES DE PROJETO DE SOFTWARE
-    periodo: 5
-    turma: '2024.2'
-    turno: Manhã
-  dias:
-  - nome: Quinta
-    aulas:
-    - inicio: '07:30'
-      fim: 09:00
-      disciplina: PADRÕES DE PROJETO DE SOFTWARE
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-  - nome: Sexta
-    aulas:
-    - inicio: '10:45'
-      fim: '12:15'
-      disciplina: PADRÕES DE PROJETO DE SOFTWARE
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: PROGRAMAÇÃO ORIENTADA À OBJETOS
+    dias:
+    - nome: Quinta
+      aulas:
+      - inicio: '07:30'
+        fim: 09:00
+        disciplina: INTRODUÇÃO À ENG. DE SOFTWARE
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+      - inicio: '09:15'
+        fim: '10:45'
+        disciplina: INTRODUÇÃO À ENG. DE SOFTWARE
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+    semestre: '2026.2'
+  - nome: Joacy Vicente Ferreira
+    slug: joacy-vicente-ferreira
+    carga_horaria_semestre:
+      ha: 4.0
+      hr: 3.0
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: METODOLOGIA CIENTÍFICA
       periodo: 3
       turma: '2025.2'
       turno: Tarde
-    - inicio: '15:10'
-      fim: '18:10'
-      disciplina: PROGRAMAÇÃO ORIENTADA À OBJETOS
+    dias:
+    - nome: Quarta
+      aulas:
+      - inicio: '16:40'
+        fim: '18:10'
+        disciplina: METODOLOGIA CIENTÍFICA
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+    - nome: Quinta
+      aulas:
+      - inicio: '13:30'
+        fim: '15:00'
+        disciplina: METODOLOGIA CIENTÍFICA
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: João Almeida e Silva
+    slug: joao-almeida-e-silva
+    carga_horaria_semestre:
+      ha: 6.0
+      hr: 4.5
+    carga_aulas:
+      ha: 6.0
+      hr: 4.5
+    disciplinas:
+    - nome: SISTEMAS OPERACIONAIS
       periodo: 3
       turma: '2025.2'
       turno: Tarde
-  semestre: '2026.2'
-- nome: Hitalo Oliveira da Silva
-  slug: hitalo-oliveira-da-silva
-  carga_horaria_semestre:
-    ha: 18.0
-    hr: 13.5
-  carga_aulas:
-    ha: 12.0
-    hr: 9.0
-  disciplinas:
-  - nome: SISTEMAS DIGITAIS
-    periodo: 1
-    turma: '2026.1'
-    turno: Manhã
-  - nome: REDES DE COMPUTADORES II
-    periodo: 5
-    turma: '2024.2'
-    turno: Manhã
-  - nome: REDES DE COMPUTADORES II
-    periodo: 7
-    turma: '2023.2'
-    turno: Tarde
-  dias:
-  - nome: Quinta
-    aulas:
-    - inicio: '09:15'
-      fim: '12:15'
-      disciplina: REDES DE COMPUTADORES II
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-    - inicio: '15:10'
-      fim: '16:40'
-      disciplina: REDES DE COMPUTADORES II
+    - nome: SEGURANÇA E AUDITORIA
       periodo: 7
       turma: '2023.2'
       turno: Tarde
-  - nome: Sexta
-    aulas:
-    - inicio: '07:30'
-      fim: 09:00
-      disciplina: SISTEMAS DIGITAIS
+    dias:
+    - nome: Segunda
+      aulas:
+      - inicio: '13:30'
+        fim: '15:00'
+        disciplina: SEGURANÇA E AUDITORIA
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+    - nome: Terça
+      aulas:
+      - inicio: '13:30'
+        fim: '15:00'
+        disciplina: SISTEMAS OPERACIONAIS
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+      - inicio: '15:10'
+        fim: '16:40'
+        disciplina: SEGURANÇA E AUDITORIA
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: João Samarone Alves de Lima
+    slug: joao-samarone-alves-de-lima
+    carga_horaria_semestre:
+      ha: 11.0
+      hr: 9.0
+    carga_aulas:
+      ha: 2.0
+      hr: 1.5
+    disciplinas:
+    - nome: ÉTICA, NORMAS
       periodo: 1
       turma: '2026.1'
       turno: Manhã
-    - inicio: '09:15'
-      fim: '10:45'
-      disciplina: SISTEMAS DIGITAIS
+    dias:
+    - nome: Terça
+      aulas:
+      - inicio: '10:45'
+        fim: '12:15'
+        disciplina: ÉTICA, NORMAS
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+    semestre: '2026.2'
+  - nome: José Almir Freire de Moura Júnior
+    slug: jose-almir-freire-de-moura-junior
+    carga_horaria_semestre:
+      ha: 14.0
+      hr: 10.5
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: BANCO DE DADOS
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+    dias:
+    - nome: Quinta
+      aulas:
+      - inicio: '15:10'
+        fim: '18:10'
+        disciplina: BANCO DE DADOS
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: Josival dos Santos Silva
+    slug: josival-dos-santos-silva
+    carga_horaria_semestre:
+      ha: 9.0
+      hr: 7.17
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: MODELAGEM DE PROCESSOS DE NEGÓCIOS
+      periodo: 5
+      turma: '2024.2'
+      turno: Manhã
+    dias:
+    - nome: Terça
+      aulas:
+      - inicio: '10:00'
+        fim: '11:30'
+        disciplina: MODELAGEM DE PROCESSOS DE NEGÓCIOS
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+    - nome: Quarta
+      aulas:
+      - inicio: '10:45'
+        fim: '12:15'
+        disciplina: MODELAGEM DE PROCESSOS DE NEGÓCIOS
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+    semestre: '2026.2'
+  - nome: Karlucy Farias de Sousa
+    slug: karlucy-farias-de-sousa
+    carga_horaria_semestre:
+      ha: 6.0
+      hr: 4.5
+    carga_aulas:
+      ha: 6.0
+      hr: 4.5
+    disciplinas:
+    - nome: LÍNGUA INGLESA I
       periodo: 1
       turma: '2026.1'
       turno: Manhã
-    - inicio: '15:10'
-      fim: '16:40'
-      disciplina: REDES DE COMPUTADORES II
+    - nome: LÍNGUA INGLESA III
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+    - nome: LÍNGUA INGLESA V
+      periodo: 5
+      turma: '2024.2'
+      turno: Manhã
+    dias:
+    - nome: Segunda
+      aulas:
+      - inicio: '10:45'
+        fim: '12:15'
+        disciplina: LÍNGUA INGLESA V
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+      - inicio: '13:30'
+        fim: '15:00'
+        disciplina: LÍNGUA INGLESA III
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+    - nome: Terça
+      aulas:
+      - inicio: '07:30'
+        fim: 09:00
+        disciplina: LÍNGUA INGLESA I
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+    semestre: '2026.2'
+  - nome: Leandro Sales Almeida de Oliveira
+    slug: leandro-sales-almeida-de-oliveira
+    carga_horaria_semestre:
+      ha: 4.0
+      hr: 3.0
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: MATEMÁTICA DISCRETA
+      periodo: 1
+      turma: '2026.1'
+      turno: Manhã
+    dias:
+    - nome: Segunda
+      aulas:
+      - inicio: '09:15'
+        fim: '10:45'
+        disciplina: MATEMÁTICA DISCRETA
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+    - nome: Quarta
+      aulas:
+      - inicio: '10:45'
+        fim: '12:15'
+        disciplina: MATEMÁTICA DISCRETA
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+    semestre: '2026.2'
+  - nome: Levy de Souza Silva
+    slug: levy-de-souza-silva
+    carga_horaria_semestre:
+      ha: 14.0
+      hr: 10.83
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: ENGENHARIA DE REQUISITOS
+      periodo: 3
+      turma: '2025.2'
+      turno: Tarde
+    dias:
+    - nome: Segunda
+      aulas:
+      - inicio: '15:10'
+        fim: '16:40'
+        disciplina: ENGENHARIA DE REQUISITOS
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+    - nome: Terça
+      aulas:
+      - inicio: '15:10'
+        fim: '16:40'
+        disciplina: ENGENHARIA DE REQUISITOS
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: Lucas Sampaio Leite
+    slug: lucas-sampaio-leite
+    carga_horaria_semestre:
+      ha: 16.0
+      hr: 12.0
+    carga_aulas:
+      ha: 10.0
+      hr: 7.5
+    disciplinas:
+    - nome: PROGRAMAÇÃO PARA DISP. MÓVEIS
+      periodo: 5
+      turma: '2024.2'
+      turno: Manhã
+    - nome: TÓP. AVANÇADOS EM PROGRAMAÇÃO
       periodo: 7
       turma: '2023.2'
       turno: Tarde
-  semestre: '2026.2'
-- nome: Ivonildo Pereira Gomes Neto
-  slug: ivonildo-pereira-gomes-neto
-  carga_horaria_semestre:
-    ha: 13.0
-    hr: 10.17
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: INTRODUÇÃO À ENG. DE SOFTWARE
-    periodo: 1
-    turma: '2026.1'
-    turno: Manhã
-  dias:
-  - nome: Quinta
-    aulas:
-    - inicio: '07:30'
-      fim: 09:00
-      disciplina: INTRODUÇÃO À ENG. DE SOFTWARE
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-    - inicio: '09:15'
-      fim: '10:45'
-      disciplina: INTRODUÇÃO À ENG. DE SOFTWARE
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-  semestre: '2026.2'
-- nome: Joacy Vicente Ferreira
-  slug: joacy-vicente-ferreira
-  carga_horaria_semestre:
-    ha: 4.0
-    hr: 3.0
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: METODOLOGIA CIENTÍFICA
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  dias:
-  - nome: Quarta
-    aulas:
-    - inicio: '16:40'
-      fim: '18:10'
-      disciplina: METODOLOGIA CIENTÍFICA
+    dias:
+    - nome: Segunda
+      aulas:
+      - inicio: '08:15'
+        fim: '09:00'
+        disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+      - inicio: '09:15'
+        fim: '10:45'
+        disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+    - nome: Terça
+      aulas:
+      - inicio: '07:30'
+        fim: 09:00
+        disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+      - inicio: '09:15'
+        fim: '10:00'
+        disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+      - inicio: '16:40'
+        fim: '18:10'
+        disciplina: TÓP. AVANÇADOS EM PROGRAMAÇÃO
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+    - nome: Quarta
+      aulas:
+      - inicio: '16:40'
+        fim: '18:10'
+        disciplina: TÓP. AVANÇADOS EM PROGRAMAÇÃO
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: Luiz Felipe de Sousa
+    slug: luiz-felipe-de-sousa
+    carga_horaria_semestre:
+      ha: 4.0
+      hr: 3.0
+    carga_aulas:
+      ha: 2.0
+      hr: 1.5
+    disciplinas:
+    - nome: SISTEMAS OPERACIONAIS
       periodo: 3
       turma: '2025.2'
       turno: Tarde
-  - nome: Quinta
-    aulas:
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: METODOLOGIA CIENTÍFICA
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  semestre: '2026.2'
-- nome: João Almeida e Silva
-  slug: joao-almeida-e-silva
-  carga_horaria_semestre:
-    ha: 6.0
-    hr: 4.5
-  carga_aulas:
-    ha: 6.0
-    hr: 4.5
-  disciplinas:
-  - nome: SISTEMAS OPERACIONAIS
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  - nome: SEGURANÇA E AUDITORIA
-    periodo: 7
-    turma: '2023.2'
-    turno: Tarde
-  dias:
-  - nome: Segunda
-    aulas:
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: SEGURANÇA E AUDITORIA
+    dias:
+    - nome: Quarta
+      aulas:
+      - inicio: '13:30'
+        fim: '15:00'
+        disciplina: SISTEMAS OPERACIONAIS
+        periodo: 3
+        turma: '2025.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: Matheus Barbosa de Oliveira
+    slug: matheus-barbosa-de-oliveira
+    carga_horaria_semestre:
+      ha: 8.0
+      hr: 6.33
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: ARQUITETURA DE SOFTWARE
+      periodo: 5
+      turma: '2024.2'
+      turno: Manhã
+    dias:
+    - nome: Quarta
+      aulas:
+      - inicio: '07:30'
+        fim: 09:00
+        disciplina: ARQUITETURA DE SOFTWARE
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+      - inicio: '09:15'
+        fim: '10:45'
+        disciplina: ARQUITETURA DE SOFTWARE
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+    semestre: '2026.2'
+  - nome: Rogério Leite Araújo
+    slug: rogerio-leite-araujo
+    carga_horaria_semestre:
+      ha: 12.0
+      hr: 9.33
+    carga_aulas:
+      ha: 8.0
+      hr: 6.0
+    disciplinas:
+    - nome: GERÊNCIA DE PROJETOS DE SOFTWARES
+      periodo: 5
+      turma: '2024.2'
+      turno: Manhã
+    - nome: EMPREENDEDORISMO E INOVAÇÃO
       periodo: 7
       turma: '2023.2'
       turno: Tarde
-  - nome: Terça
-    aulas:
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: SISTEMAS OPERACIONAIS
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-    - inicio: '15:10'
-      fim: '16:40'
-      disciplina: SEGURANÇA E AUDITORIA
-      periodo: 7
-      turma: '2023.2'
-      turno: Tarde
-  semestre: '2026.2'
-- nome: João Samarone Alves de Lima
-  slug: joao-samarone-alves-de-lima
-  carga_horaria_semestre:
-    ha: 11.0
-    hr: 9.0
-  carga_aulas:
-    ha: 2.0
-    hr: 1.5
-  disciplinas:
-  - nome: ÉTICA, NORMAS
-    periodo: 1
-    turma: '2026.1'
-    turno: Manhã
-  dias:
-  - nome: Terça
-    aulas:
-    - inicio: '10:45'
-      fim: '12:15'
-      disciplina: ÉTICA, NORMAS
+    dias:
+    - nome: Quinta
+      aulas:
+      - inicio: '13:30'
+        fim: '15:00'
+        disciplina: EMPREENDEDORISMO E INOVAÇÃO
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+    - nome: Sexta
+      aulas:
+      - inicio: '07:30'
+        fim: 09:00
+        disciplina: GERÊNCIA DE PROJETOS DE SOFTWARES
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+      - inicio: '09:15'
+        fim: '10:45'
+        disciplina: GERÊNCIA DE PROJETOS DE SOFTWARES
+        periodo: 5
+        turma: '2024.2'
+        turno: Manhã
+      - inicio: '13:30'
+        fim: '15:00'
+        disciplina: EMPREENDEDORISMO E INOVAÇÃO
+        periodo: 7
+        turma: '2023.2'
+        turno: Tarde
+    semestre: '2026.2'
+  - nome: JOSEFA
+    slug: ''
+    carga_horaria_semestre:
+      ha: 4.0
+      hr: 3.0
+    carga_aulas:
+      ha: 4.0
+      hr: 3.0
+    disciplinas:
+    - nome: COMUNICAÇÃO E EXPRESSÃO
       periodo: 1
       turma: '2026.1'
       turno: Manhã
-  semestre: '2026.2'
-- nome: José Almir Freire de Moura Júnior
-  slug: jose-almir-freire-de-moura-junior
-  carga_horaria_semestre:
-    ha: 14.0
-    hr: 10.5
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: BANCO DE DADOS
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  dias:
-  - nome: Quinta
-    aulas:
-    - inicio: '15:10'
-      fim: '18:10'
-      disciplina: BANCO DE DADOS
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  semestre: '2026.2'
-- nome: Josival dos Santos Silva
-  slug: josival-dos-santos-silva
-  carga_horaria_semestre:
-    ha: 9.0
-    hr: 7.17
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: MODELAGEM DE PROCESSOS DE NEGÓCIOS
-    periodo: 5
-    turma: '2024.2'
-    turno: Manhã
-  dias:
-  - nome: Terça
-    aulas:
-    - inicio: '10:00'
-      fim: '11:30'
-      disciplina: MODELAGEM DE PROCESSOS DE NEGÓCIOS
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-  - nome: Quarta
-    aulas:
-    - inicio: '10:45'
-      fim: '12:15'
-      disciplina: MODELAGEM DE PROCESSOS DE NEGÓCIOS
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-  semestre: '2026.2'
-- nome: Karlucy Farias de Sousa
-  slug: karlucy-farias-de-sousa
-  carga_horaria_semestre:
-    ha: 6.0
-    hr: 4.5
-  carga_aulas:
-    ha: 6.0
-    hr: 4.5
-  disciplinas:
-  - nome: LÍNGUA INGLESA I
-    periodo: 1
-    turma: '2026.1'
-    turno: Manhã
-  - nome: LÍNGUA INGLESA III
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  - nome: LÍNGUA INGLESA V
-    periodo: 5
-    turma: '2024.2'
-    turno: Manhã
-  dias:
-  - nome: Segunda
-    aulas:
-    - inicio: '10:45'
-      fim: '12:15'
-      disciplina: LÍNGUA INGLESA V
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: LÍNGUA INGLESA III
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  - nome: Terça
-    aulas:
-    - inicio: '07:30'
-      fim: 09:00
-      disciplina: LÍNGUA INGLESA I
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-  semestre: '2026.2'
-- nome: Leandro Sales Almeida de Oliveira
-  slug: leandro-sales-almeida-de-oliveira
-  carga_horaria_semestre:
-    ha: 4.0
-    hr: 3.0
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: MATEMÁTICA DISCRETA
-    periodo: 1
-    turma: '2026.1'
-    turno: Manhã
-  dias:
-  - nome: Segunda
-    aulas:
-    - inicio: '09:15'
-      fim: '10:45'
-      disciplina: MATEMÁTICA DISCRETA
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-  - nome: Quarta
-    aulas:
-    - inicio: '10:45'
-      fim: '12:15'
-      disciplina: MATEMÁTICA DISCRETA
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-  semestre: '2026.2'
-- nome: Levy de Souza Silva
-  slug: levy-de-souza-silva
-  carga_horaria_semestre:
-    ha: 14.0
-    hr: 10.83
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: ENGENHARIA DE REQUISITOS
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  dias:
-  - nome: Segunda
-    aulas:
-    - inicio: '15:10'
-      fim: '16:40'
-      disciplina: ENGENHARIA DE REQUISITOS
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  - nome: Terça
-    aulas:
-    - inicio: '15:10'
-      fim: '16:40'
-      disciplina: ENGENHARIA DE REQUISITOS
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  semestre: '2026.2'
-- nome: Lucas Sampaio Leite
-  slug: lucas-sampaio-leite
-  carga_horaria_semestre:
-    ha: 16.0
-    hr: 12.0
-  carga_aulas:
-    ha: 10.0
-    hr: 7.5
-  disciplinas:
-  - nome: PROGRAMAÇÃO PARA DISP. MÓVEIS
-    periodo: 5
-    turma: '2024.2'
-    turno: Manhã
-  - nome: TÓP. AVANÇADOS EM PROGRAMAÇÃO
-    periodo: 7
-    turma: '2023.2'
-    turno: Tarde
-  dias:
-  - nome: Segunda
-    aulas:
-    - inicio: '08:15'
-      fim: '09:00'
-      disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-    - inicio: '09:15'
-      fim: '10:45'
-      disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-  - nome: Terça
-    aulas:
-    - inicio: '07:30'
-      fim: 09:00
-      disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-    - inicio: '09:15'
-      fim: '10:00'
-      disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-    - inicio: '16:40'
-      fim: '18:10'
-      disciplina: TÓP. AVANÇADOS EM PROGRAMAÇÃO
-      periodo: 7
-      turma: '2023.2'
-      turno: Tarde
-  - nome: Quarta
-    aulas:
-    - inicio: '16:40'
-      fim: '18:10'
-      disciplina: TÓP. AVANÇADOS EM PROGRAMAÇÃO
-      periodo: 7
-      turma: '2023.2'
-      turno: Tarde
-  semestre: '2026.2'
-- nome: Luiz Felipe de Sousa
-  slug: luiz-felipe-de-sousa
-  carga_horaria_semestre:
-    ha: 4.0
-    hr: 3.0
-  carga_aulas:
-    ha: 2.0
-    hr: 1.5
-  disciplinas:
-  - nome: SISTEMAS OPERACIONAIS
-    periodo: 3
-    turma: '2025.2'
-    turno: Tarde
-  dias:
-  - nome: Quarta
-    aulas:
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: SISTEMAS OPERACIONAIS
-      periodo: 3
-      turma: '2025.2'
-      turno: Tarde
-  semestre: '2026.2'
-- nome: Matheus Barbosa de Oliveira
-  slug: matheus-barbosa-de-oliveira
-  carga_horaria_semestre:
-    ha: 8.0
-    hr: 6.33
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: ARQUITETURA DE SOFTWARE
-    periodo: 5
-    turma: '2024.2'
-    turno: Manhã
-  dias:
-  - nome: Quarta
-    aulas:
-    - inicio: '07:30'
-      fim: 09:00
-      disciplina: ARQUITETURA DE SOFTWARE
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-    - inicio: '09:15'
-      fim: '10:45'
-      disciplina: ARQUITETURA DE SOFTWARE
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-  semestre: '2026.2'
-- nome: Rogério Leite Araújo
-  slug: rogerio-leite-araujo
-  carga_horaria_semestre:
-    ha: 12.0
-    hr: 9.33
-  carga_aulas:
-    ha: 8.0
-    hr: 6.0
-  disciplinas:
-  - nome: GERÊNCIA DE PROJETOS DE SOFTWARES
-    periodo: 5
-    turma: '2024.2'
-    turno: Manhã
-  - nome: EMPREENDEDORISMO E INOVAÇÃO
-    periodo: 7
-    turma: '2023.2'
-    turno: Tarde
-  dias:
-  - nome: Quinta
-    aulas:
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: EMPREENDEDORISMO E INOVAÇÃO
-      periodo: 7
-      turma: '2023.2'
-      turno: Tarde
-  - nome: Sexta
-    aulas:
-    - inicio: '07:30'
-      fim: 09:00
-      disciplina: GERÊNCIA DE PROJETOS DE SOFTWARES
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-    - inicio: '09:15'
-      fim: '10:45'
-      disciplina: GERÊNCIA DE PROJETOS DE SOFTWARES
-      periodo: 5
-      turma: '2024.2'
-      turno: Manhã
-    - inicio: '13:30'
-      fim: '15:00'
-      disciplina: EMPREENDEDORISMO E INOVAÇÃO
-      periodo: 7
-      turma: '2023.2'
-      turno: Tarde
-  semestre: '2026.2'
-- nome: JOSEFA
-  slug: ''
-  carga_horaria_semestre:
-    ha: 4.0
-    hr: 3.0
-  carga_aulas:
-    ha: 4.0
-    hr: 3.0
-  disciplinas:
-  - nome: COMUNICAÇÃO E EXPRESSÃO
-    periodo: 1
-    turma: '2026.1'
-    turno: Manhã
-  dias:
-  - nome: Segunda
-    aulas:
-    - inicio: '07:30'
-      fim: 09:00
-      disciplina: COMUNICAÇÃO E EXPRESSÃO
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-  - nome: Terça
-    aulas:
-    - inicio: '09:15'
-      fim: '10:45'
-      disciplina: COMUNICAÇÃO E EXPRESSÃO
-      periodo: 1
-      turma: '2026.1'
-      turno: Manhã
-  semestre: '2026.2'
+    dias:
+    - nome: Segunda
+      aulas:
+      - inicio: '07:30'
+        fim: 09:00
+        disciplina: COMUNICAÇÃO E EXPRESSÃO
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+    - nome: Terça
+      aulas:
+      - inicio: '09:15'
+        fim: '10:45'
+        disciplina: COMUNICAÇÃO E EXPRESSÃO
+        periodo: 1
+        turma: '2026.1'
+        turno: Manhã
+    semestre: '2026.2'

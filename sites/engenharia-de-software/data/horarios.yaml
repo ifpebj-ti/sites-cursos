@@ -1,318 +1,323 @@
 # Horários gerados por scripts/importar_planilhas.py. Não editar manualmente.
 meta:
   semestre: '2026.2'
+  janela:
+  - '2026.2'
   curso: Curso de Bacharelado em Engenharia de Software
+  gerado_em: '2026-12-03'
+semestres:
+- semestre: '2026.2'
+  vigente: true
   fonte: HORÁRIO GERAL 2026.2.xlsx
-  gerado_em: '2026-12-01'
   observacao: Horário do semestre letivo em andamento. Consulte a coordenação antes de tomar decisões com base nestes dados; alterações podem ocorrer durante o semestre.
-periodos:
-- numero: 1
-  turma: '2026.1'
-  turnos:
-  - nome: Manhã
-    dias:
-    - nome: Segunda
-      aulas:
-      - inicio: '07:30'
-        fim: 09:00
-        disciplina: COMUNICAÇÃO E EXPRESSÃO
-        professor: JOSEFA
-        docente_slug: ''
-      - inicio: '09:15'
-        fim: '10:45'
-        disciplina: MATEMÁTICA DISCRETA
-        professor: Leandro Sales Almeida de Oliveira
-        docente_slug: leandro-sales-almeida-de-oliveira
-      - inicio: '10:45'
-        fim: '12:15'
-        disciplina: INTRODUÇÃO À PROGRAMAÇÃO
-        professor: Gleydson Alves de Brito
-        docente_slug: gleydson-alves-de-brito
-    - nome: Terça
-      aulas:
-      - inicio: '07:30'
-        fim: 09:00
-        disciplina: LÍNGUA INGLESA I
-        professor: Karlucy Farias de Sousa
-        docente_slug: karlucy-farias-de-sousa
-      - inicio: '09:15'
-        fim: '10:45'
-        disciplina: COMUNICAÇÃO E EXPRESSÃO
-        professor: JOSEFA
-        docente_slug: ''
-      - inicio: '10:45'
-        fim: '12:15'
-        disciplina: ÉTICA, NORMAS
-        professor: João Samarone Alves de Lima
-        docente_slug: joao-samarone-alves-de-lima
-    - nome: Quarta
-      aulas:
-      - inicio: '07:30'
-        fim: 09:00
-        disciplina: INTRODUÇÃO À PROGRAMAÇÃO
-        professor: Gleydson Alves de Brito
-        docente_slug: gleydson-alves-de-brito
-      - inicio: '09:15'
-        fim: '10:45'
-        disciplina: INTRODUÇÃO À PROGRAMAÇÃO
-        professor: Gleydson Alves de Brito
-        docente_slug: gleydson-alves-de-brito
-      - inicio: '10:45'
-        fim: '12:15'
-        disciplina: MATEMÁTICA DISCRETA
-        professor: Leandro Sales Almeida de Oliveira
-        docente_slug: leandro-sales-almeida-de-oliveira
-    - nome: Quinta
-      aulas:
-      - inicio: '07:30'
-        fim: 09:00
-        disciplina: INTRODUÇÃO À ENG. DE SOFTWARE
-        professor: Ivonildo Pereira Gomes Neto
-        docente_slug: ivonildo-pereira-gomes-neto
-      - inicio: '09:15'
-        fim: '10:45'
-        disciplina: INTRODUÇÃO À ENG. DE SOFTWARE
-        professor: Ivonildo Pereira Gomes Neto
-        docente_slug: ivonildo-pereira-gomes-neto
-    - nome: Sexta
-      aulas:
-      - inicio: '07:30'
-        fim: 09:00
-        disciplina: SISTEMAS DIGITAIS
-        professor: Hitalo Oliveira da Silva
-        docente_slug: hitalo-oliveira-da-silva
-      - inicio: '09:15'
-        fim: '10:45'
-        disciplina: SISTEMAS DIGITAIS
-        professor: Hitalo Oliveira da Silva
-        docente_slug: hitalo-oliveira-da-silva
-- numero: 3
-  turma: '2025.2'
-  turnos:
-  - nome: Tarde
-    dias:
-    - nome: Segunda
-      aulas:
-      - inicio: '13:30'
-        fim: '15:00'
-        disciplina: LÍNGUA INGLESA III
-        professor: Karlucy Farias de Sousa
-        docente_slug: karlucy-farias-de-sousa
-      - inicio: '15:10'
-        fim: '16:40'
-        disciplina: ENGENHARIA DE REQUISITOS
-        professor: Levy de Souza Silva
-        docente_slug: levy-de-souza-silva
-    - nome: Terça
-      aulas:
-      - inicio: '13:30'
-        fim: '15:00'
-        disciplina: SISTEMAS OPERACIONAIS
-        professor: João Almeida e Silva
-        docente_slug: joao-almeida-e-silva
-      - inicio: '15:10'
-        fim: '16:40'
-        disciplina: ENGENHARIA DE REQUISITOS
-        professor: Levy de Souza Silva
-        docente_slug: levy-de-souza-silva
-      - inicio: '16:40'
-        fim: '18:10'
-        disciplina: ESTATÍSTICA E PROBABILIDADES
-        professor: George Henrique Camelo Guimarães
-        docente_slug: george-henrique-camelo-guimaraes
-    - nome: Quarta
-      aulas:
-      - inicio: '13:30'
-        fim: '15:00'
-        disciplina: SISTEMAS OPERACIONAIS
-        professor: Luiz Felipe de Sousa
-        docente_slug: luiz-felipe-de-sousa
-      - inicio: '15:10'
-        fim: '16:40'
-        disciplina: ESTATÍSTICA E PROBABILIDADES
-        professor: George Henrique Camelo Guimarães
-        docente_slug: george-henrique-camelo-guimaraes
-      - inicio: '16:40'
-        fim: '18:10'
-        disciplina: METODOLOGIA CIENTÍFICA
-        professor: Joacy Vicente Ferreira
-        docente_slug: joacy-vicente-ferreira
-    - nome: Quinta
-      aulas:
-      - inicio: '13:30'
-        fim: '15:00'
-        disciplina: METODOLOGIA CIENTÍFICA
-        professor: Joacy Vicente Ferreira
-        docente_slug: joacy-vicente-ferreira
-      - inicio: '15:10'
-        fim: '18:10'
-        disciplina: BANCO DE DADOS
-        professor: José Almir Freire de Moura Júnior
-        docente_slug: jose-almir-freire-de-moura-junior
-    - nome: Sexta
-      aulas:
-      - inicio: '13:30'
-        fim: '15:00'
-        disciplina: PROGRAMAÇÃO ORIENTADA À OBJETOS
-        professor: Guilherme José de Carvalho Cavalcanti
-        docente_slug: guilherme-jose-de-carvalho-cavalcanti
-      - inicio: '15:10'
-        fim: '18:10'
-        disciplina: PROGRAMAÇÃO ORIENTADA À OBJETOS
-        professor: Guilherme José de Carvalho Cavalcanti
-        docente_slug: guilherme-jose-de-carvalho-cavalcanti
-- numero: 5
-  turma: '2024.2'
-  turnos:
-  - nome: Manhã
-    dias:
-    - nome: Segunda
-      aulas:
-      - inicio: '08:15'
-        fim: '09:00'
-        disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
-        professor: Lucas Sampaio Leite
-        docente_slug: lucas-sampaio-leite
-      - inicio: '09:15'
-        fim: '10:45'
-        disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
-        professor: Lucas Sampaio Leite
-        docente_slug: lucas-sampaio-leite
-      - inicio: '10:45'
-        fim: '12:15'
-        disciplina: LÍNGUA INGLESA V
-        professor: Karlucy Farias de Sousa
-        docente_slug: karlucy-farias-de-sousa
-    - nome: Terça
-      aulas:
-      - inicio: '07:30'
-        fim: 09:00
-        disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
-        professor: Lucas Sampaio Leite
-        docente_slug: lucas-sampaio-leite
-      - inicio: '09:15'
-        fim: '10:00'
-        disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
-        professor: Lucas Sampaio Leite
-        docente_slug: lucas-sampaio-leite
-      - inicio: '10:00'
-        fim: '11:30'
-        disciplina: MODELAGEM DE PROCESSOS DE NEGÓCIOS
-        professor: Josival dos Santos Silva
-        docente_slug: josival-dos-santos-silva
-    - nome: Quarta
-      aulas:
-      - inicio: '07:30'
-        fim: 09:00
-        disciplina: ARQUITETURA DE SOFTWARE
-        professor: Matheus Barbosa de Oliveira
-        docente_slug: matheus-barbosa-de-oliveira
-      - inicio: '09:15'
-        fim: '10:45'
-        disciplina: ARQUITETURA DE SOFTWARE
-        professor: Matheus Barbosa de Oliveira
-        docente_slug: matheus-barbosa-de-oliveira
-      - inicio: '10:45'
-        fim: '12:15'
-        disciplina: MODELAGEM DE PROCESSOS DE NEGÓCIOS
-        professor: Josival dos Santos Silva
-        docente_slug: josival-dos-santos-silva
-    - nome: Quinta
-      aulas:
-      - inicio: '07:30'
-        fim: 09:00
-        disciplina: PADRÕES DE PROJETO DE SOFTWARE
-        professor: Guilherme José de Carvalho Cavalcanti
-        docente_slug: guilherme-jose-de-carvalho-cavalcanti
-      - inicio: '09:15'
-        fim: '12:15'
-        disciplina: REDES DE COMPUTADORES II
-        professor: Hitalo Oliveira da Silva
-        docente_slug: hitalo-oliveira-da-silva
-    - nome: Sexta
-      aulas:
-      - inicio: '07:30'
-        fim: 09:00
-        disciplina: GERÊNCIA DE PROJETOS DE SOFTWARES
-        professor: Rogério Leite Araújo
-        docente_slug: rogerio-leite-araujo
-      - inicio: '09:15'
-        fim: '10:45'
-        disciplina: GERÊNCIA DE PROJETOS DE SOFTWARES
-        professor: Rogério Leite Araújo
-        docente_slug: rogerio-leite-araujo
-      - inicio: '10:45'
-        fim: '12:15'
-        disciplina: PADRÕES DE PROJETO DE SOFTWARE
-        professor: Guilherme José de Carvalho Cavalcanti
-        docente_slug: guilherme-jose-de-carvalho-cavalcanti
-- numero: 7
-  turma: '2023.2'
-  turnos:
-  - nome: Tarde
-    dias:
-    - nome: Segunda
-      aulas:
-      - inicio: '13:30'
-        fim: '15:00'
-        disciplina: SEGURANÇA E AUDITORIA
-        professor: João Almeida e Silva
-        docente_slug: joao-almeida-e-silva
-      - inicio: '15:10'
-        fim: '18:10'
-        disciplina: ENGENHARIA DE SOFTWARE EDUCACIONAL
-        professor: Fábio Denilson de Oliveira Feliciano
-        docente_slug: fabio-denilson-de-oliveira-feliciano
-    - nome: Terça
-      aulas:
-      - inicio: '15:10'
-        fim: '16:40'
-        disciplina: SEGURANÇA E AUDITORIA
-        professor: João Almeida e Silva
-        docente_slug: joao-almeida-e-silva
-      - inicio: '16:40'
-        fim: '18:10'
-        disciplina: TÓP. AVANÇADOS EM PROGRAMAÇÃO
-        professor: Lucas Sampaio Leite
-        docente_slug: lucas-sampaio-leite
-    - nome: Quarta
-      aulas:
-      - inicio: '13:30'
-        fim: '15:00'
-        disciplina: TÓP. AVANÇADOS EM REDES
-        professor: Elton Bezerra Torres
-        docente_slug: elton-bezerra-torres
-      - inicio: '15:10'
-        fim: '16:40'
-        disciplina: TÓP. AVANÇADOS EM REDES
-        professor: Elton Bezerra Torres
-        docente_slug: elton-bezerra-torres
-      - inicio: '16:40'
-        fim: '18:10'
-        disciplina: TÓP. AVANÇADOS EM PROGRAMAÇÃO
-        professor: Lucas Sampaio Leite
-        docente_slug: lucas-sampaio-leite
-    - nome: Quinta
-      aulas:
-      - inicio: '13:30'
-        fim: '15:00'
-        disciplina: EMPREENDEDORISMO E INOVAÇÃO
-        professor: Rogério Leite Araújo
-        docente_slug: rogerio-leite-araujo
-      - inicio: '15:10'
-        fim: '16:40'
-        disciplina: REDES DE COMPUTADORES II
-        professor: Hitalo Oliveira da Silva
-        docente_slug: hitalo-oliveira-da-silva
-    - nome: Sexta
-      aulas:
-      - inicio: '13:30'
-        fim: '15:00'
-        disciplina: EMPREENDEDORISMO E INOVAÇÃO
-        professor: Rogério Leite Araújo
-        docente_slug: rogerio-leite-araujo
-      - inicio: '15:10'
-        fim: '16:40'
-        disciplina: REDES DE COMPUTADORES II
-        professor: Hitalo Oliveira da Silva
-        docente_slug: hitalo-oliveira-da-silva
+  periodos:
+  - numero: 1
+    turma: '2026.1'
+    turnos:
+    - nome: Manhã
+      dias:
+      - nome: Segunda
+        aulas:
+        - inicio: '07:30'
+          fim: 09:00
+          disciplina: COMUNICAÇÃO E EXPRESSÃO
+          professor: JOSEFA
+          docente_slug: ''
+        - inicio: '09:15'
+          fim: '10:45'
+          disciplina: MATEMÁTICA DISCRETA
+          professor: Leandro Sales Almeida de Oliveira
+          docente_slug: leandro-sales-almeida-de-oliveira
+        - inicio: '10:45'
+          fim: '12:15'
+          disciplina: INTRODUÇÃO À PROGRAMAÇÃO
+          professor: Gleydson Alves de Brito
+          docente_slug: gleydson-alves-de-brito
+      - nome: Terça
+        aulas:
+        - inicio: '07:30'
+          fim: 09:00
+          disciplina: LÍNGUA INGLESA I
+          professor: Karlucy Farias de Sousa
+          docente_slug: karlucy-farias-de-sousa
+        - inicio: '09:15'
+          fim: '10:45'
+          disciplina: COMUNICAÇÃO E EXPRESSÃO
+          professor: JOSEFA
+          docente_slug: ''
+        - inicio: '10:45'
+          fim: '12:15'
+          disciplina: ÉTICA, NORMAS
+          professor: João Samarone Alves de Lima
+          docente_slug: joao-samarone-alves-de-lima
+      - nome: Quarta
+        aulas:
+        - inicio: '07:30'
+          fim: 09:00
+          disciplina: INTRODUÇÃO À PROGRAMAÇÃO
+          professor: Gleydson Alves de Brito
+          docente_slug: gleydson-alves-de-brito
+        - inicio: '09:15'
+          fim: '10:45'
+          disciplina: INTRODUÇÃO À PROGRAMAÇÃO
+          professor: Gleydson Alves de Brito
+          docente_slug: gleydson-alves-de-brito
+        - inicio: '10:45'
+          fim: '12:15'
+          disciplina: MATEMÁTICA DISCRETA
+          professor: Leandro Sales Almeida de Oliveira
+          docente_slug: leandro-sales-almeida-de-oliveira
+      - nome: Quinta
+        aulas:
+        - inicio: '07:30'
+          fim: 09:00
+          disciplina: INTRODUÇÃO À ENG. DE SOFTWARE
+          professor: Ivonildo Pereira Gomes Neto
+          docente_slug: ivonildo-pereira-gomes-neto
+        - inicio: '09:15'
+          fim: '10:45'
+          disciplina: INTRODUÇÃO À ENG. DE SOFTWARE
+          professor: Ivonildo Pereira Gomes Neto
+          docente_slug: ivonildo-pereira-gomes-neto
+      - nome: Sexta
+        aulas:
+        - inicio: '07:30'
+          fim: 09:00
+          disciplina: SISTEMAS DIGITAIS
+          professor: Hitalo Oliveira da Silva
+          docente_slug: hitalo-oliveira-da-silva
+        - inicio: '09:15'
+          fim: '10:45'
+          disciplina: SISTEMAS DIGITAIS
+          professor: Hitalo Oliveira da Silva
+          docente_slug: hitalo-oliveira-da-silva
+  - numero: 3
+    turma: '2025.2'
+    turnos:
+    - nome: Tarde
+      dias:
+      - nome: Segunda
+        aulas:
+        - inicio: '13:30'
+          fim: '15:00'
+          disciplina: LÍNGUA INGLESA III
+          professor: Karlucy Farias de Sousa
+          docente_slug: karlucy-farias-de-sousa
+        - inicio: '15:10'
+          fim: '16:40'
+          disciplina: ENGENHARIA DE REQUISITOS
+          professor: Levy de Souza Silva
+          docente_slug: levy-de-souza-silva
+      - nome: Terça
+        aulas:
+        - inicio: '13:30'
+          fim: '15:00'
+          disciplina: SISTEMAS OPERACIONAIS
+          professor: João Almeida e Silva
+          docente_slug: joao-almeida-e-silva
+        - inicio: '15:10'
+          fim: '16:40'
+          disciplina: ENGENHARIA DE REQUISITOS
+          professor: Levy de Souza Silva
+          docente_slug: levy-de-souza-silva
+        - inicio: '16:40'
+          fim: '18:10'
+          disciplina: ESTATÍSTICA E PROBABILIDADES
+          professor: George Henrique Camelo Guimarães
+          docente_slug: george-henrique-camelo-guimaraes
+      - nome: Quarta
+        aulas:
+        - inicio: '13:30'
+          fim: '15:00'
+          disciplina: SISTEMAS OPERACIONAIS
+          professor: Luiz Felipe de Sousa
+          docente_slug: luiz-felipe-de-sousa
+        - inicio: '15:10'
+          fim: '16:40'
+          disciplina: ESTATÍSTICA E PROBABILIDADES
+          professor: George Henrique Camelo Guimarães
+          docente_slug: george-henrique-camelo-guimaraes
+        - inicio: '16:40'
+          fim: '18:10'
+          disciplina: METODOLOGIA CIENTÍFICA
+          professor: Joacy Vicente Ferreira
+          docente_slug: joacy-vicente-ferreira
+      - nome: Quinta
+        aulas:
+        - inicio: '13:30'
+          fim: '15:00'
+          disciplina: METODOLOGIA CIENTÍFICA
+          professor: Joacy Vicente Ferreira
+          docente_slug: joacy-vicente-ferreira
+        - inicio: '15:10'
+          fim: '18:10'
+          disciplina: BANCO DE DADOS
+          professor: José Almir Freire de Moura Júnior
+          docente_slug: jose-almir-freire-de-moura-junior
+      - nome: Sexta
+        aulas:
+        - inicio: '13:30'
+          fim: '15:00'
+          disciplina: PROGRAMAÇÃO ORIENTADA À OBJETOS
+          professor: Guilherme José de Carvalho Cavalcanti
+          docente_slug: guilherme-jose-de-carvalho-cavalcanti
+        - inicio: '15:10'
+          fim: '18:10'
+          disciplina: PROGRAMAÇÃO ORIENTADA À OBJETOS
+          professor: Guilherme José de Carvalho Cavalcanti
+          docente_slug: guilherme-jose-de-carvalho-cavalcanti
+  - numero: 5
+    turma: '2024.2'
+    turnos:
+    - nome: Manhã
+      dias:
+      - nome: Segunda
+        aulas:
+        - inicio: '08:15'
+          fim: '09:00'
+          disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
+          professor: Lucas Sampaio Leite
+          docente_slug: lucas-sampaio-leite
+        - inicio: '09:15'
+          fim: '10:45'
+          disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
+          professor: Lucas Sampaio Leite
+          docente_slug: lucas-sampaio-leite
+        - inicio: '10:45'
+          fim: '12:15'
+          disciplina: LÍNGUA INGLESA V
+          professor: Karlucy Farias de Sousa
+          docente_slug: karlucy-farias-de-sousa
+      - nome: Terça
+        aulas:
+        - inicio: '07:30'
+          fim: 09:00
+          disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
+          professor: Lucas Sampaio Leite
+          docente_slug: lucas-sampaio-leite
+        - inicio: '09:15'
+          fim: '10:00'
+          disciplina: PROGRAMAÇÃO PARA DISP. MÓVEIS
+          professor: Lucas Sampaio Leite
+          docente_slug: lucas-sampaio-leite
+        - inicio: '10:00'
+          fim: '11:30'
+          disciplina: MODELAGEM DE PROCESSOS DE NEGÓCIOS
+          professor: Josival dos Santos Silva
+          docente_slug: josival-dos-santos-silva
+      - nome: Quarta
+        aulas:
+        - inicio: '07:30'
+          fim: 09:00
+          disciplina: ARQUITETURA DE SOFTWARE
+          professor: Matheus Barbosa de Oliveira
+          docente_slug: matheus-barbosa-de-oliveira
+        - inicio: '09:15'
+          fim: '10:45'
+          disciplina: ARQUITETURA DE SOFTWARE
+          professor: Matheus Barbosa de Oliveira
+          docente_slug: matheus-barbosa-de-oliveira
+        - inicio: '10:45'
+          fim: '12:15'
+          disciplina: MODELAGEM DE PROCESSOS DE NEGÓCIOS
+          professor: Josival dos Santos Silva
+          docente_slug: josival-dos-santos-silva
+      - nome: Quinta
+        aulas:
+        - inicio: '07:30'
+          fim: 09:00
+          disciplina: PADRÕES DE PROJETO DE SOFTWARE
+          professor: Guilherme José de Carvalho Cavalcanti
+          docente_slug: guilherme-jose-de-carvalho-cavalcanti
+        - inicio: '09:15'
+          fim: '12:15'
+          disciplina: REDES DE COMPUTADORES II
+          professor: Hitalo Oliveira da Silva
+          docente_slug: hitalo-oliveira-da-silva
+      - nome: Sexta
+        aulas:
+        - inicio: '07:30'
+          fim: 09:00
+          disciplina: GERÊNCIA DE PROJETOS DE SOFTWARES
+          professor: Rogério Leite Araújo
+          docente_slug: rogerio-leite-araujo
+        - inicio: '09:15'
+          fim: '10:45'
+          disciplina: GERÊNCIA DE PROJETOS DE SOFTWARES
+          professor: Rogério Leite Araújo
+          docente_slug: rogerio-leite-araujo
+        - inicio: '10:45'
+          fim: '12:15'
+          disciplina: PADRÕES DE PROJETO DE SOFTWARE
+          professor: Guilherme José de Carvalho Cavalcanti
+          docente_slug: guilherme-jose-de-carvalho-cavalcanti
+  - numero: 7
+    turma: '2023.2'
+    turnos:
+    - nome: Tarde
+      dias:
+      - nome: Segunda
+        aulas:
+        - inicio: '13:30'
+          fim: '15:00'
+          disciplina: SEGURANÇA E AUDITORIA
+          professor: João Almeida e Silva
+          docente_slug: joao-almeida-e-silva
+        - inicio: '15:10'
+          fim: '18:10'
+          disciplina: ENGENHARIA DE SOFTWARE EDUCACIONAL
+          professor: Fábio Denilson de Oliveira Feliciano
+          docente_slug: fabio-denilson-de-oliveira-feliciano
+      - nome: Terça
+        aulas:
+        - inicio: '15:10'
+          fim: '16:40'
+          disciplina: SEGURANÇA E AUDITORIA
+          professor: João Almeida e Silva
+          docente_slug: joao-almeida-e-silva
+        - inicio: '16:40'
+          fim: '18:10'
+          disciplina: TÓP. AVANÇADOS EM PROGRAMAÇÃO
+          professor: Lucas Sampaio Leite
+          docente_slug: lucas-sampaio-leite
+      - nome: Quarta
+        aulas:
+        - inicio: '13:30'
+          fim: '15:00'
+          disciplina: TÓP. AVANÇADOS EM REDES
+          professor: Elton Bezerra Torres
+          docente_slug: elton-bezerra-torres
+        - inicio: '15:10'
+          fim: '16:40'
+          disciplina: TÓP. AVANÇADOS EM REDES
+          professor: Elton Bezerra Torres
+          docente_slug: elton-bezerra-torres
+        - inicio: '16:40'
+          fim: '18:10'
+          disciplina: TÓP. AVANÇADOS EM PROGRAMAÇÃO
+          professor: Lucas Sampaio Leite
+          docente_slug: lucas-sampaio-leite
+      - nome: Quinta
+        aulas:
+        - inicio: '13:30'
+          fim: '15:00'
+          disciplina: EMPREENDEDORISMO E INOVAÇÃO
+          professor: Rogério Leite Araújo
+          docente_slug: rogerio-leite-araujo
+        - inicio: '15:10'
+          fim: '16:40'
+          disciplina: REDES DE COMPUTADORES II
+          professor: Hitalo Oliveira da Silva
+          docente_slug: hitalo-oliveira-da-silva
+      - nome: Sexta
+        aulas:
+        - inicio: '13:30'
+          fim: '15:00'
+          disciplina: EMPREENDEDORISMO E INOVAÇÃO
+          professor: Rogério Leite Araújo
+          docente_slug: rogerio-leite-araujo
+        - inicio: '15:10'
+          fim: '16:40'
+          disciplina: REDES DE COMPUTADORES II
+          professor: Hitalo Oliveira da Silva
+          docente_slug: hitalo-oliveira-da-silva

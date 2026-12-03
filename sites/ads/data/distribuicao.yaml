@@ -1,8 +1,13 @@
 # Distribuição docente gerada por scripts/importar_planilhas.py. Não editar manualmente.
 meta:
   semestre: '2026.2'
+  janela:
+  - '2026.2'
   curso: Curso Superior de Tecnologia em Análise e Desenvolvimento de Sistemas
   fonte_horario: HORÁRIO GERAL 2026.2.xlsx
   fonte_planejamento: PLANEJAMENTO docentes TI - 8 períodos.xlsx
-  gerado_em: '2026-12-01'
-docentes: []
+  gerado_em: '2026-12-03'
+semestres:
+- semestre: '2026.2'
+  vigente: true
+  docentes: []

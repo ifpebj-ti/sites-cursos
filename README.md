@@ -533,6 +533,26 @@ honrarias:
 Para egressos, acrescente `ano_conclusao`. O LinkedIn aceita URL completa ou apenas o identificador;
 ORCID e Lattes aceitam ID ou URL. A página é somente leitura e não cria perfis individuais.
 
+### Janela de semestres nos horários
+
+A página `/horarios/` mostra o **semestre vigente** e, quando existir planilha publicada,
+o **imediatamente anterior** e o **imediatamente posterior**.
+
+```bash
+python3 scripts/importar_planilhas.py --vigente 2026.2
+```
+
+- A janela considera apenas semestres com pasta em `planilhas/<AAAA.S>/`.
+- Sem `--vigente`, vale o semestre mais recente com pasta (ou `--semestre`, por compatibilidade).
+- Cada semestre é exibido em sua própria seção, com etiqueta *Vigente*, *Anterior* ou *Seguinte*.
+- A tabela de distribuição lista **apenas docentes com disciplina atribuída** naquele
+  semestre; quem tem apenas carga prevista, sem aula, não aparece.
+- A prévia do planejamento da primeira turma de ADS continua visível, porque o curso ainda
+  não tem turma em andamento.
+
+Os dados ficam em `data/horarios.yaml` e `data/distribuicao.yaml`, com a chave
+`semestres:` (lista). O formato antigo, de um semestre só, continua aceito pelos templates.
+
 ### TCCs
 
 A página `/tccs/` está disponível nos dois cursos e consulta o catálogo local, que pode

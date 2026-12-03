@@ -2123,6 +2123,21 @@ kbd {
   margin-bottom: var(--space-3);
 }
 
+.schedule-semester { margin-bottom: var(--space-6); }
+.schedule-semester:last-child { margin-bottom: 0; }
+
+.schedule-semester__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: var(--space-3);
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.schedule-semester__head .eyebrow { margin: 0; }
+
 .schedule-period {
   margin-top: var(--space-6);
   padding-top: var(--space-4);

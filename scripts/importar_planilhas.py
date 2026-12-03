@@ -699,31 +699,36 @@ def available_semesters() -> set[str]:
 
 
 def latest_semester() -> str:
-    folders = [
-        item.name
-        for item in (ROOT / "planilhas").iterdir()
-        if item.is_dir() and re.fullmatch(r"\d{4}\.[12]", item.name)
-    ]
-    if not folders:
+    pastas = available_semesters()
+    if not pastas:
         raise SystemExit("Nenhuma pasta de semestre em planilhas/")
-    return sorted(folders, key=lambda value: (int(value[:4]), int(value[-1])))[-1]
+    return sorted(pastas, key=lambda v: (int(v[:4]), int(v[-1])))[-1]
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--semestre", help="Semestre no formato AAAA.S (padrão: o mais recente).")
-    parser.add_argument("--dry-run", action="store_true", help="Não grava os arquivos.")
-    args = parser.parse_args()
+def shift_semester(semester: str, delta: int) -> str:
+    """Semestre anterior (-1) ou seguinte (+1)."""
+    ano, periodo = int(semester[:4]), int(semester[-1])
+    periodo += delta
+    if periodo < 1:
+        ano, periodo = ano - 1, 2
+    elif periodo > 2:
+        ano, periodo = ano + 1, 1
+    return f"{ano}.{periodo}"
 
-    semester = args.semestre or latest_semester()
+
+def janela_semestres(vigente: str) -> list[str]:
+    """Semestre vigente e os vizinhos imediatos que já têm planilha publicada."""
+    pastas = available_semesters()
+    candidatos = [shift_semester(vigente, -1), vigente, shift_semester(vigente, 1)]
+    return [sem for sem in candidatos if sem in pastas]
+
+
+def load_books(semester: str) -> dict[str, Any]:
+    """Abre as planilhas de horário e de planejamento de um semestre."""
     folder = ROOT / "planilhas" / semester
-    if not folder.is_dir():
-        print(f"Pasta não encontrada: {folder}", file=sys.stderr)
-        return 1
     files = sorted(folder.glob("*.xlsx"))
     if not files:
-        print(f"Nenhuma planilha em {folder}", file=sys.stderr)
-        return 1
+        return {"timetable": None, "timetable_file": None, "planning": None, "planning_file": None}
 
     timetable_book = None
     timetable_file = None
@@ -731,11 +736,10 @@ def main() -> int:
     planning_file = None
     for path in files:
         workbook = load_workbook(path, data_only=True)
-        names = workbook.sheetnames
-        normalized = [normalize(name) for name in names]
+        names = [normalize(name) for name in workbook.sheetnames]
         is_planning = any(
             "RESUMO CARGA HORARIA" in name or "DISCIPLINASXPROFXPERIODO" in name
-            for name in normalized
+            for name in names
         )
         is_timetable = any(
             ("ENG" in name and "SOFTWARE" in name)
@@ -744,23 +748,92 @@ def main() -> int:
             or name.startswith("HORARIO")
             or ("ADS" in name and "SEMESTRE" in name)
             or ("ANALISE" in name and "DESENVOLVIMENTO" in name and "SEMESTRE" in name)
-            for name in normalized
+            for name in names
         )
         if is_planning:
-            planning_book = workbook
-            planning_file = path
+            planning_book, planning_file = workbook, path
         if is_timetable:
-            timetable_book = workbook
-            timetable_file = path
-    if timetable_book is None:
-        print("Planilha de horário não identificada.", file=sys.stderr)
-        return 1
+            timetable_book, timetable_file = workbook, path
+    return {
+        "timetable": timetable_book,
+        "timetable_file": timetable_file,
+        "planning": planning_book,
+        "planning_file": planning_file,
+    }
 
-    source_name = timetable_file.name if timetable_file else ""
+
+def build_semester(semester: str, books: dict[str, Any], all_matcher: ProfessorMatcher) -> dict[str, Any]:
+    """Extrai períodos e distribuição de um semestre, por curso."""
+    timetable_book = books["timetable"]
+    planning_book = books["planning"]
+    resultado: dict[str, Any] = {}
+    for site, site_dir in SITES.items():
+        docentes = load_docentes(site_dir)
+        slugs_do_site = {
+            clean(doc.get("slug")) or slugify(clean(doc.get("nome")))
+            for doc in docentes
+            if clean(doc.get("nome"))
+        }
+        worksheet = find_schedule_sheet(timetable_book, site) if timetable_book else None
+        periods = ScheduleParser(worksheet, all_matcher).periodos() if worksheet else []
+        for period in periods:
+            for turn in period.get("turnos", []):
+                for day in turn.get("dias", []):
+                    for lesson in day.get("aulas", []):
+                        if lesson.get("docente_slug") and lesson["docente_slug"] not in slugs_do_site:
+                            lesson["docente_slug"] = ""
+        classes = schedule_classes(periods)
+        workload = (
+            parse_workload(planning_book, semester, ProfessorMatcher(docentes))
+            if planning_book
+            else {}
+        )
+        distribution = build_distribution(
+            docentes, classes, workload if periods else {}, semester
+        )
+        distribution += build_extra_distribution(classes, semester)
+        # Só entram docentes com disciplina atribuída neste semestre.
+        distribution = [item for item in distribution if item.get("disciplinas")]
+        resultado[site] = {
+            "periodos": periods,
+            "docentes": distribution,
+            "fonte": books["timetable_file"].name if books["timetable_file"] else "",
+        }
+    return resultado
+
+
+def observacao(site: str, semester: str, tem_periodos: bool) -> str:
+    if tem_periodos:
+        return (
+            "Horário do semestre letivo em andamento. Consulte a coordenação antes de "
+            "tomar decisões com base nestes dados; alterações podem ocorrer durante o semestre."
+        )
+    if site == "ads":
+        return (
+            "O curso inicia em 2027.1; não há turmas em andamento em 2026.2. "
+            "O horário será publicado quando a primeira turma começar."
+        )
+    return "Não há horário de turmas publicado para este curso neste semestre."
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--semestre", help="Semestre no formato AAAA.S (padrão: o mais recente).")
+    parser.add_argument(
+        "--vigente",
+        help="Semestre em andamento. A página mostra este e os vizinhos que tiverem planilha.",
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Não grava os arquivos.")
+    args = parser.parse_args()
+
+    vigente = args.vigente or args.semestre or latest_semester()
+    janela = janela_semestres(vigente)
+    if not janela:
+        print(f"Nenhuma planilha publicada em torno de {vigente}.", file=sys.stderr)
+        return 1
+    print(f"Semestre vigente: {vigente} · janela: {', '.join(janela)}")
 
     # O horário pode citar docentes que lecionam em outro curso do campus.
-    # Usamos o cadastro combinado apenas para reconhecer o nome; o link para o
-    # perfil só é publicado quando o docente também faz parte do site atual.
     all_docentes: list[dict[str, Any]] = []
     seen_names: set[str] = set()
     for site_dir in SITES.values():
@@ -771,75 +844,58 @@ def main() -> int:
                 all_docentes.append(doc)
     all_matcher = ProfessorMatcher(all_docentes)
 
-    classes_by_site: dict[str, list[dict[str, Any]]] = {}
-    periods_by_site: dict[str, list[dict[str, Any]]] = {}
-
-    for site, site_dir in SITES.items():
-        docentes = load_docentes(site_dir)
-        site_slugs = {
-            clean(doc.get("slug")) or slugify(clean(doc.get("nome")))
-            for doc in docentes
-            if clean(doc.get("nome"))
-        }
-        worksheet = find_schedule_sheet(timetable_book, site)
-        periods = ScheduleParser(worksheet, all_matcher).periodos() if worksheet else []
-        for period in periods:
-            for turn in period.get("turnos", []):
-                for day in turn.get("dias", []):
-                    for lesson in day.get("aulas", []):
-                        if lesson.get("docente_slug") and lesson["docente_slug"] not in site_slugs:
-                            lesson["docente_slug"] = ""
-        periods_by_site[site] = periods
-        classes_by_site[site] = schedule_classes(periods)
-
-    workload_by_site = {}
-    for site, site_dir in SITES.items():
-        docentes = load_docentes(site_dir)
-        matcher = ProfessorMatcher(docentes)
-        workload_by_site[site] = parse_workload(planning_book, semester, matcher) if planning_book else {}
+    dados: dict[str, list[dict[str, Any]]] = {site: [] for site in SITES}
+    livros: dict[str, dict[str, Any]] = {}
+    for semester in janela:
+        books = load_books(semester)
+        livros[semester] = books
+        for site, bloco in build_semester(semester, books, all_matcher).items():
+            dados[site].append({"semestre": semester, **bloco})
 
     for site, site_dir in SITES.items():
         course = (yaml.safe_load((site_dir / "data" / "curso.yaml").read_text()) or {}).get("curso", {}) or {}
         course_name = clean(course.get("nome"))
-        periods = periods_by_site[site]
-        if periods:
-            observation = (
-                "Horário do semestre letivo em andamento. Consulte a coordenação antes de "
-                "tomar decisões com base nestes dados; alterações podem ocorrer durante o semestre."
-            )
-        elif site == "ads":
-            observation = (
-                "O curso inicia em 2027.1; não há turmas em andamento em 2026.2. "
-                "O horário será publicado quando a primeira turma começar."
-            )
-        else:
-            observation = "Não há horário de turmas publicado para este curso neste semestre."
+        blocos = dados[site]
+        vigente_bloco = next((b for b in blocos if b["semestre"] == vigente), None)
         horarios = {
             "meta": {
-                "semestre": semester,
+                "semestre": vigente,
+                "janela": janela,
                 "curso": course_name,
-                "fonte": source_name,
                 "gerado_em": TODAY,
-                "observacao": observation,
             },
-            "periodos": periods,
+            "semestres": [
+                {
+                    "semestre": bloco["semestre"],
+                    "vigente": bloco["semestre"] == vigente,
+                    "fonte": bloco["fonte"],
+                    "observacao": observacao(site, bloco["semestre"], bool(bloco["periodos"])),
+                    "periodos": bloco["periodos"],
+                }
+                for bloco in blocos
+            ],
         }
-        distribution = build_distribution(
-            load_docentes(site_dir),
-            classes_by_site[site],
-            workload_by_site[site] if periods else {},
-            semester,
-        )
-        distribution += build_extra_distribution(classes_by_site[site], semester)
         distribution_doc = {
             "meta": {
-                "semestre": semester,
+                "semestre": vigente,
+                "janela": janela,
                 "curso": course_name,
-                "fonte_horario": source_name,
-                "fonte_planejamento": planning_file.name if planning_file else "",
+                "fonte_horario": (vigente_bloco or {}).get("fonte", ""),
+                "fonte_planejamento": (
+                    livros.get(vigente, {}).get("planning_file").name
+                    if livros.get(vigente, {}).get("planning_file")
+                    else ""
+                ),
                 "gerado_em": TODAY,
             },
-            "docentes": distribution,
+            "semestres": [
+                {
+                    "semestre": bloco["semestre"],
+                    "vigente": bloco["semestre"] == vigente,
+                    "docentes": bloco["docentes"],
+                }
+                for bloco in blocos
+            ],
         }
         changed_h = write_yaml(
             site_dir / "data" / "horarios.yaml",
@@ -847,52 +903,58 @@ def main() -> int:
             "# Horários gerados por scripts/importar_planilhas.py. Não editar manualmente.\n",
             args.dry_run,
         )
+        total_docentes = sum(len(b["docentes"]) for b in blocos)
         changed_d = write_yaml(
             site_dir / "data" / "distribuicao.yaml",
             distribution_doc,
             "# Distribuição docente gerada por scripts/importar_planilhas.py. Não editar manualmente.\n",
             args.dry_run,
         )
+        resumo = ", ".join(f"{b['semestre']}: {len(b['periodos'])} período(s)" for b in blocos)
         print(
-            f"{site}: {len(periods)} período(s), {len(distribution)} docente(s) · "
+            f"{site}: {resumo} · {total_docentes} docente(s) · "
             f"{'alterado' if changed_h or changed_d else 'sem alterações'}"
             + (" (dry-run)" if args.dry_run else "")
         )
 
     # Planejamento da primeira turma de ADS (aba ADS-T1-2027.1).
-    ads_docentes = load_docentes(SITES["ads"])
-    ads_slugs = {
-        clean(doc.get("slug")) or slugify(clean(doc.get("nome")))
-        for doc in ads_docentes
-        if clean(doc.get("nome"))
-    }
-    ads_planning = parse_ads_planning(
-        find_ads_planning_sheet(planning_book),
-        all_matcher,
-        ads_slugs,
-        planning_file.name if planning_file else "",
-        available_semesters(),
-    )
-    if ads_planning:
-        ads_course = (yaml.safe_load((SITES["ads"] / "data" / "curso.yaml").read_text()) or {}).get("curso", {}) or {}
-        ads_planning["meta"]["curso"] = clean(ads_course.get("nome"))
-        changed_p = write_yaml(
-            SITES["ads"] / "data" / "planejamento.yaml",
-            ads_planning,
-            "# Planejamento de disciplinas por docente gerado por scripts/importar_planilhas.py. Não editar manualmente.\n",
-            args.dry_run,
+    vigente_books = livros.get(vigente, {})
+    planning_book = vigente_books.get("planning")
+    planning_file = vigente_books.get("planning_file")
+    if planning_book is not None:
+        ads_docentes = load_docentes(SITES["ads"])
+        ads_slugs = {
+            clean(doc.get("slug")) or slugify(clean(doc.get("nome")))
+            for doc in ads_docentes
+            if clean(doc.get("nome"))
+        }
+        ads_planning = parse_ads_planning(
+            find_ads_planning_sheet(planning_book),
+            all_matcher,
+            ads_slugs,
+            planning_file.name if planning_file else "",
+            available_semesters(),
         )
-        print(
-            f"ads: planejamento {ads_planning['meta']['semestre_entrada']} · "
-            f"{len(ads_planning['docentes'])} docente(s) · "
-            f"{'alterado' if changed_p else 'sem alterações'}"
-            + (" (dry-run)" if args.dry_run else "")
-        )
+        if ads_planning:
+            ads_course = (yaml.safe_load((SITES["ads"] / "data" / "curso.yaml").read_text()) or {}).get("curso", {}) or {}
+            ads_planning["meta"]["curso"] = clean(ads_course.get("nome"))
+            changed_p = write_yaml(
+                SITES["ads"] / "data" / "planejamento.yaml",
+                ads_planning,
+                "# Planejamento de disciplinas por docente gerado por scripts/importar_planilhas.py. Não editar manualmente.\n",
+                args.dry_run,
+            )
+            print(
+                f"ads: planejamento {ads_planning['meta']['semestre_entrada']} · "
+                f"{len(ads_planning['docentes'])} docente(s) · "
+                f"{'alterado' if changed_p else 'sem alterações'}"
+                + (" (dry-run)" if args.dry_run else "")
+            )
 
-    if timetable_book:
-        timetable_book.close()
-    if planning_book:
-        planning_book.close()
+    for books in livros.values():
+        for key in ("timetable", "planning"):
+            if books.get(key):
+                books[key].close()
     return 0
 
 

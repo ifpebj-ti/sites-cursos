@@ -25,8 +25,16 @@
 {{- with $p.regime }}{{ if eq . "Dedicação Exclusiva" }}{{ $meta = $meta | append "DE" }}{{ else }}{{ $meta = $meta | append . }}{{ end }}{{ end -}}
 {{- with $p.tempo }}{{ $meta = $meta | append (printf "%v anos de docência" .) }}{{ end -}}
 {{- $dist := dict -}}
+{{- $distSem := "" -}}
 {{- with site.Data.distribuicao -}}
-  {{- with .docentes -}}
+  {{- $docentesDist := .docentes -}}
+  {{- /* Formato novo: uma lista por semestre. Usa o vigente. */ -}}
+  {{- with .semestres -}}
+    {{- range . -}}
+      {{- if and .vigente (not $docentesDist) -}}{{- $docentesDist = .docentes -}}{{- $distSem = .semestre -}}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $docentesDist -}}
     {{- range where . "nome" $nome -}}{{- $dist = . -}}{{- end -}}
   {{- end -}}
 {{- end -}}

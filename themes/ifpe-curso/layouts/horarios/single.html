@@ -44,7 +44,7 @@
       <section class="schedule-period" id="periodo-{{ $semId }}-{{ .numero }}">
         <div class="schedule-period__head">
           <div>
-            <span class="eyebrow">Turma {{ .turma }}</span>
+            <span class="eyebrow">Turma de ingresso {{ .turma }}</span>
             <h2>{{ .numero }}º período</h2>
           </div>
         </div>
@@ -173,8 +173,10 @@
       </p>
     </div>
     <p class="small">
-      Disciplinas atribuídas e carga horária do semestre. A carga pode incluir atividades de
-      orientação, extensão e outras atribuições além das aulas semanais.
+      Disciplinas atribuídas e carga horária do semestre. A turma indicada é a <strong>turma de
+      ingresso</strong> — a que entrou no curso naquele semestre — e o período é o que ela cursa
+      agora. A carga pode incluir atividades de orientação, extensão e outras atribuições além
+      das aulas semanais.
       {{- if not $dbloco.vigente }} Semestre sem aulas em andamento: a lista mostra apenas quem
       tem disciplina atribuída nesse período.{{ end }}
     </p>
@@ -196,7 +198,7 @@
             <td data-label="Disciplinas">
               <ul class="schedule-disciplines">
                 {{- range .disciplinas }}
-                <li>{{ .nome }} <span class="muted">· {{ .periodo }}º período · turma {{ .turma }}</span></li>
+                <li>{{ .nome }} <span class="muted">· {{ .periodo }}º período · turma de ingresso {{ .turma }}</span></li>
                 {{- end }}
               </ul>
             </td>

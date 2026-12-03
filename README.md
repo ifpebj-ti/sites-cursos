@@ -44,6 +44,7 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 - **Página de Horários** por curso, com o horário semanal de cada período/turma e a distribuição de disciplinas por docente.
 - **Horário individual nos perfis docentes**, com disciplinas, dias, horários e carga horária do semestre.
 - **Página de Discentes** com turmas em andamento por ano de ingresso, egressos, honrarias e links opcionais de LinkedIn, ORCID e Lattes.
+- **Equipe técnico-administrativa (TAEs)** na página de gestão, com setor, atribuições, foto e canais de atendimento.
 - **Página de TCCs** para ADS e Engenharia, com catálogo local, PDFs, autores, orientadores, documentos e instruções de depósito.
 - **Retorno ao portal dos cursos** no cabeçalho, na trilha de navegação e no rodapé de todas as páginas dos cursos.
 - Página **Componentes curriculares** com tabela completa por período e ementário em `<details>` (funciona sem JavaScript e é adequada para impressão).
@@ -65,7 +66,8 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 │   ├── validar-tccs.yml             # audita catálogo, PDFs e fluxo público
 │   └── sincronizar-docentes.yml     # distribui o cadastro central entre os cursos
 ├── dados/
-│   └── docentes.yaml                # fonte única do corpo docente
+│   ├── docentes.yaml                # fonte única do corpo docente
+│   └── taes.yaml                    # fonte única dos TAEs
 ├── docentes/                        # privado: planilha de trabalho (ignorada pelo Git)
 │   └── modelo-catalogo.xlsx         # modelo vazio, versionado
 ├── discentes/                       # privado: planilha de trabalho (ignorada pelo Git)
@@ -104,6 +106,7 @@ Se o repositório tiver outro nome ou for uma conta de usuário/organização di
 │   ├── avaliar_tccs.py              # audita a completude do fluxo de TCCs
 │   ├── catalogo_comum.py            # utilitários de planilha compartilhados
 │   ├── sincronizar_docentes.py      # distribui o cadastro central entre os cursos
+│   ├── sincronizar_taes.py          # distribui os TAEs entre os cursos
 │   └── requirements.txt
 ├── sites/
 │   ├── portal/                      # portal de entrada
@@ -129,6 +132,7 @@ sites/ads/
 │   ├── curso.yaml                   # nome, resolução, KPIs, navegação, links
 │   ├── matriz.yaml                  # matriz curricular (fonte única)
 │   ├── docentes.yaml                # gerado a partir de dados/docentes.yaml
+│   ├── taes.yaml                    # gerado a partir de dados/taes.yaml
 │   ├── discentes.yaml               # gerado: apenas estudantes autorizados
 │   ├── discentes_agregados.yaml     # gerado: apenas contagens
 │   ├── consentimentos.yaml          # autorizações aprovadas (gerado)
@@ -711,6 +715,47 @@ O único campo sensível à grafia é o **nome**, usado para localizar a autoriz
 A conversão é uma etapa **local e explícita**: `build.sh`, `dev.sh` e o deploy não a executam,
 porque a planilha não existe no repositório. Instruções completas em
 [docs/discentes/README.md](docs/discentes/README.md).
+
+### TAEs (equipe técnico-administrativa)
+
+Os servidores técnico-administrativos ficam em [dados/taes.yaml](dados/taes.yaml), com a
+mesma lógica do corpo docente: um campo `cursos` indica em quais cursos a pessoa atua.
+
+```yaml
+taes:
+  - nome: "Nome Completo"
+    cargo: "Técnico em Assuntos Educacionais"
+    setor: "Secretaria Acadêmica"
+    cursos: [ads, engenharia-de-software]
+    email: "secretaria@belojardim.ifpe.edu.br"
+    telefone: "(81) 3726-8700"
+    atendimento: "Segunda a sexta, das 8h às 12h"
+    atribuicoes: "Matrícula, histórico escolar e declarações."
+```
+
+Depois de editar:
+
+```bash
+python3 scripts/sincronizar_taes.py
+```
+
+O script gera `sites/<curso>/data/taes.yaml` com apenas quem atua no curso e valida
+nomes duplicados, ausência de cursos e identificadores inválidos. O script roda no
+`build.sh`, no `dev.sh` e no deploy.
+
+A lista aparece como seção **Equipe técnico-administrativa** dentro de
+`/gestao-e-estrutura/`, não como item de menu próprio: o menu já tem 13 itens e os TAEs
+fazem parte da estrutura administrativa, ao lado de coordenação, NDE e colegiado.
+
+Cada servidor vira um cartão com cargo, setor, atribuições, e-mail, telefone e horário de
+atendimento. Sem registros, a seção mostra o aviso de atualização.
+
+**Fotos:** salve em `fotos/taes/<slug-do-nome>.jpg` e rode `python3 scripts/importar_fotos.py`.
+O script copia para `themes/ifpe-curso/assets/img/taes/`, grava o campo `foto` em
+`dados/taes.yaml` e o Hugo gera o recorte quadrado em WebP. `foto_posicao` ajusta o
+enquadramento (Center, Top, Bottom, Left, Right, Smart).
+
+Campos opcionais: `foto`, `foto_posicao`, `lattes` e `orcid`.
 
 ### Consentimento por discente
 

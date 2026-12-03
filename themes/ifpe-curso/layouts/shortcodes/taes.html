@@ -1,0 +1,69 @@
+{{- $cursoID := site.Params.curso_id -}}
+{{- $taes := slice -}}
+{{- range site.Data.taes.taes -}}
+  {{- if in (.cursos | default (slice)) $cursoID -}}
+    {{- $taes = $taes | append . -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if $taes }}
+<section class="data-section" aria-label="Equipe técnico-administrativa">
+  <p class="data-note">
+    {{ len $taes }} {{ if eq (len $taes) 1 }}servidor técnico-administrativo atua{{ else }}servidores
+    técnico-administrativos atuam{{ end }} diretamente no atendimento ao curso. Procure o setor
+    indicado para matrícula, registros acadêmicos, laboratórios e apoio administrativo.
+  </p>
+
+  <ul class="tae-grid">
+    {{- range $taes }}
+    {{- $nome := .nome -}}
+    {{- $iniciais := partial "iniciais.html" $nome -}}
+    <li>
+      <article class="tae-card">
+        <span class="tae-card__avatar" aria-hidden="true">
+          {{ $iniciais }}
+          {{- $fotoPos := .foto_posicao }}
+          {{- with .foto }}
+            {{- $img := partial "foto.html" (dict "src" . "size" "160x160" "pos" $fotoPos) }}
+            <img class="tae-card__photo" src="{{ $img.url }}" alt="Foto de {{ $nome }}" width="{{ $img.width }}" height="{{ $img.height }}" loading="lazy" decoding="async">
+          {{- end }}
+        </span>
+
+        <div class="tae-card__body">
+          <h3 class="tae-card__name">{{ $nome }}</h3>
+          {{- with .cargo }}<p class="tae-card__cargo">{{ . }}</p>{{ end }}
+          {{- with .setor }}<p class="tae-card__setor">{{ partial "icon.html" "building" }} {{ . }}</p>{{ end }}
+
+          {{- with .atribuicoes }}<p class="tae-card__desc">{{ . }}</p>{{ end }}
+
+          <ul class="tae-card__contact">
+            {{- with .email }}
+            <li>{{ partial "icon.html" "mail" }} <a href="mailto:{{ . }}">{{ . }}</a></li>
+            {{- end }}
+            {{- with .telefone }}
+            <li>{{ partial "icon.html" "phone" }} {{ . }}</li>
+            {{- end }}
+            {{- with .atendimento }}
+            <li>{{ partial "icon.html" "clock" }} {{ . }}</li>
+            {{- end }}
+          </ul>
+
+          {{ partial "docente-links.html" (dict "nome" $nome "orcid" .orcid "lattes" .lattes) }}
+        </div>
+      </article>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- else }}
+<div class="callout callout--info">
+  <p class="callout__title">Informações dos TAEs em atualização</p>
+  <p>
+    A relação dos servidores técnico-administrativos que atuam no curso ainda não foi publicada.
+    Enquanto isso, procure a coordenação para ser encaminhado ao setor responsável.
+  </p>
+  {{- with site.Data.curso.curso.coordenacao }}
+  <p><a href="mailto:{{ .email }}">Fale com a coordenação</a></p>
+  {{- end }}
+</div>
+{{- end }}

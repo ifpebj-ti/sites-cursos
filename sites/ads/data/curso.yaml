@@ -90,8 +90,8 @@ nav:
   url: informacoes-basicas/
   icone: info
   descricao: Titulação, carga horária, vagas, prazos e formas de ingresso.
-- label: Docentes
-  url: docentes/
+- label: "Docentes"
+  url: "docentes/"
   icone: users
   descricao: Corpo docente, titulações, regimes de trabalho e áreas de atuação.
 - label: "Discentes"

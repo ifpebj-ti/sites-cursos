@@ -25,6 +25,23 @@ A Biblioteca Central possui 322,36 m², cabines de estudo individual, mesas para
 
 O campus conta com acessibilidade universal — rampas conforme a NBR 9050, sanitários adaptados e sinalização tátil e em Braille — e apoio do **NAPNE**, com tradutores e intérpretes de Libras.
 
+## Equipe técnico-administrativa
+
+Os TAEs (Técnicos Administrativos em Educação) sustentam o funcionamento do curso nos setores de
+registros acadêmicos, laboratórios, biblioteca e apoio à coordenação. Esta seção reúne os
+servidores que atendem diretamente estudantes e docentes do curso.
+
+{{< taes >}}
+
+### Onde procurar
+
+| Assunto | Setor responsável |
+| --- | --- |
+| Matrícula, histórico, declarações e diplomas | Registros acadêmicos |
+| Laboratórios e equipamentos | Coordenação de laboratórios |
+| Empréstimo e acervo | Biblioteca |
+| Estágio, extensão e bolsas | Coordenação do curso |
+
 ## Atendimento à comunidade acadêmica
 
 {{< contato >}}

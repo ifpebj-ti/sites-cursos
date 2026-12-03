@@ -2607,6 +2607,81 @@ a.schedule-teacher:hover { color: var(--ifpe-green-dark); text-decoration: under
 
 .faculty-link--linkedin .faculty-link__mark { background: #0a66c2; color: #fff; }
 
+/* --------------------------------------------------------------------------
+   TAEs (equipe técnico-administrativa)
+   -------------------------------------------------------------------------- */
+.tae-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tae-grid > li { margin: 0; min-width: 0; }
+.tae-grid > li::marker { content: none; }
+
+.tae-card {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-4);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+.tae-card__avatar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  background: var(--ifpe-green-soft);
+  color: var(--ifpe-green-dark);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  overflow: hidden;
+}
+
+.tae-card__photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tae-card__body { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+.tae-card__name { margin: 0; font-size: 1.05rem; line-height: 1.35; }
+.tae-card__cargo { margin: 0; color: var(--ink-2); font-size: 0.86rem; }
+.tae-card__setor {
+  display: flex; align-items: center; gap: 0.35rem;
+  margin: 0; color: var(--ink-3);
+  font-family: var(--font-mono); font-size: 0.68rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.tae-card__setor .icon { width: 14px; height: 14px; }
+.tae-card__desc { margin: 0.15rem 0 0; color: var(--ink-2); font-size: 0.88rem; line-height: 1.5; }
+
+.tae-card__contact {
+  display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem;
+  margin: 0.35rem 0 0; padding: 0; list-style: none;
+  font-size: 0.82rem;
+}
+.tae-card__contact li { display: flex; align-items: center; gap: 0.3rem; margin: 0; color: var(--ink-2); }
+.tae-card__contact .icon { width: 14px; height: 14px; color: var(--ink-3); }
+.tae-card__contact a { color: var(--ifpe-green-dark); }
+
+@media (max-width: 520px) {
+  .tae-card { grid-template-columns: 1fr; }
+}
+
 .honor-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

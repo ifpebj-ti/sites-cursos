@@ -1,0 +1,14 @@
+Fotos dos TAEs
+==============
+
+Salve as imagens com o nome em minúsculas, sem acentos e separado por hífen,
+seguindo o nome do servidor em dados/taes.yaml:
+
+  fotos/taes/maria-da-silva.jpg
+
+Depois rode:
+
+  python3 scripts/importar_fotos.py
+
+O script copia para themes/ifpe-curso/assets/img/taes/ e grava o campo
+`foto` em dados/taes.yaml.

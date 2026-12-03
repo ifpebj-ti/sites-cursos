@@ -25,6 +25,8 @@ PHOTOS = ROOT / "fotos"
 DOCENTES_SOURCE = PHOTOS / "docentes"
 DISCRETES_SOURCE = PHOTOS / "discentes"
 DOCENTES_DATA = ROOT / "dados" / "docentes.yaml"
+TAES_SOURCE = PHOTOS / "taes"
+TAES_DATA = ROOT / "dados" / "taes.yaml"
 SITES = {
     "ads": ROOT / "sites" / "ads",
     "engenharia-de-software": ROOT / "sites" / "engenharia-de-software",
@@ -140,6 +142,24 @@ def main() -> int:
             changed += 1
             print(f"docente: {doc['nome']} -> {photo}")
 
+    # TAEs: fonte central e assets compartilhados do tema.
+    if TAES_DATA.exists():
+        taes_data = load_yaml(TAES_DATA)
+        taes = taes_data.get("taes") or []
+        taes_assets = ROOT / "themes" / "ifpe-curso" / "assets" / "img" / "taes"
+        for source in images(TAES_SOURCE):
+            slug = slugify(source.stem)
+            tae = find_by_slug(taes, slug)
+            if tae is None:
+                print(f"! TAE não encontrado para {source.name} (slug: {slug})", file=sys.stderr)
+                continue
+            destination = copy_image(source, taes_assets, slug)
+            photo = f"img/taes/{destination.name}"
+            old_photo = str(tae.get("foto") or "")
+            if update_photo(TAES_DATA, "taes", tae["nome"], photo, old_photo, taes_assets):
+                changed += 1
+                print(f"tae: {tae['nome']} -> {photo}")
+
     # Discentes: uma pasta de origem e um cadastro por curso.
     for course, site_dir in SITES.items():
         source_dir = DISCRETES_SOURCE / course
@@ -161,6 +181,12 @@ def main() -> int:
             if update_photo(data_path, "discentes", student["nome"], photo, old_photo, assets_dir):
                 changed += 1
                 print(f"discente {course}: {student['nome']} -> {photo}")
+
+    if changed and TAES_DATA.exists():
+        subprocess.run(
+            [sys.executable, str(ROOT / "scripts" / "sincronizar_taes.py")],
+            cwd=ROOT, text=True, capture_output=True,
+        )
 
     # Regenera os cadastros por curso depois de atualizar a fonte central.
     if changed or any(images(DOCENTES_SOURCE)):

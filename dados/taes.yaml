@@ -1,0 +1,28 @@
+# Fonte central dos TAEs (Técnicos Administrativos em Educação) que atuam nos cursos.
+# Edite aqui e rode: python3 scripts/sincronizar_taes.py
+#
+# Campos:
+#   nome: nome completo
+#   cargo: cargo/função, ex.: "Técnico em Assuntos Educacionais"
+#   setor: unidade onde atende, ex.: "Secretaria Acadêmica"
+#   cursos: cursos em que atua (ads, engenharia-de-software)
+#   email: e-mail institucional
+#   telefone: telefone ou ramal (opcional)
+#   atendimento: horário de atendimento ao público (opcional)
+#   atribuicoes: texto curto sobre o que faz no curso (opcional)
+#   foto: caminho em assets, ex.: img/taes/nome.jpg (opcional)
+#   foto_posicao: Center (padrão), Top, Bottom, Left, Right, Smart (opcional)
+#   lattes: identificador do Currículo Lattes (opcional)
+#   orcid: identificador ORCID (opcional)
+#
+# Exemplo:
+# taes:
+#   - nome: "Nome Completo"
+#     cargo: "Técnico em Assuntos Educacionais"
+#     setor: "Secretaria Acadêmica"
+#     cursos: [ads, engenharia-de-software]
+#     email: "secretaria@belojardim.ifpe.edu.br"
+#     telefone: "(81) 3726-8700"
+#     atendimento: "Segunda a sexta, das 8h às 12h e das 13h às 17h"
+#     atribuicoes: "Matrícula, histórico escolar, declarações e apoio à coordenação."
+taes: []

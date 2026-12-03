@@ -50,6 +50,9 @@ jobs:
       - name: Sincronizar docentes a partir da fonte central
         run: python3 scripts/sincronizar_docentes.py
 
+      - name: Sincronizar TAEs a partir da fonte central
+        run: python3 scripts/sincronizar_taes.py
+
       - name: Gerar catálogo de TCCs
         run: python3 scripts/vincular_tccs.py
 

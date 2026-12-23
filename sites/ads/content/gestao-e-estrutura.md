@@ -13,16 +13,6 @@ A gestão didático-pedagógica do curso é exercida pela Coordenação do Curso
 
 {{< gestao >}}
 
-## Infraestrutura e laboratórios
-
-O curso utiliza as instalações do Bloco de Engenharia de Software e do Centro Tecnológico do campus, com salas exclusivas, laboratórios de informática, inovação e prototipagem, laboratório maker e espaços de apoio ao estudante.
-
-{{< infraestrutura >}}
-
-## Biblioteca e acessibilidade
-
-A Biblioteca Central do campus possui mais de 300 m², cabines de estudo, acervo físico e digital e acesso ao sistema **Q-Biblio**. O campus conta ainda com rampas de acesso conforme a NBR 9050, sanitários adaptados, sinalização tátil e em Braille e apoio do **NAPNE** (Núcleo de Apoio às Pessoas com Necessidades Educacionais Específicas), incluindo tradutores e intérpretes de Libras.
-
 ## Equipe técnico-administrativa
 
 Os TAEs (Técnicos Administrativos em Educação) sustentam o funcionamento do curso nos setores de
@@ -39,6 +29,16 @@ servidores que atendem diretamente estudantes e docentes do curso.
 | Laboratórios e equipamentos | Coordenação de laboratórios |
 | Empréstimo e acervo | Biblioteca |
 | Estágio, extensão e bolsas | Coordenação do curso |
+
+## Infraestrutura e laboratórios
+
+O curso utiliza as instalações do Bloco de Engenharia de Software e do Centro Tecnológico do campus, com salas exclusivas, laboratórios de informática, inovação e prototipagem, laboratório maker e espaços de apoio ao estudante.
+
+{{< infraestrutura >}}
+
+## Biblioteca e acessibilidade
+
+A Biblioteca Central do campus possui mais de 300 m², cabines de estudo, acervo físico e digital e acesso ao sistema **Q-Biblio**. O campus conta ainda com rampas de acesso conforme a NBR 9050, sanitários adaptados, sinalização tátil e em Braille e apoio do **NAPNE** (Núcleo de Apoio às Pessoas com Necessidades Educacionais Específicas), incluindo tradutores e intérpretes de Libras.
 
 ## Procedimentos docentes
 

@@ -1,3 +1,18 @@
 # ARQUIVO GERADO a partir de dados/taes.yaml.
 # Não edite manualmente: altere a fonte central e rode scripts/sincronizar_taes.py.
-taes: []
+taes:
+- nome: Tarciana dos Santos Silva
+  cargo: Assistente em Administração
+  setor: Secretaria Acadêmica
+  cursos:
+  - engenharia-de-software
+  email: tarciana.santos@belojardim.ifpe.edu.br
+  atendimento: 'Presencial: 7h30 às 13h30. Remoto (PGD): 14h às 17h.'
+  atribuicoes: Atuação na área administrativa do curso de Engenharia de Software com acompanhamento das demandas de patrimônio, infraestrutura, gestão documental, elaboração e acompanhamento de processos administrativos, com atendimento a docentes e discentes, dando suporte às atividades acadêmicas.
+- nome: Francisca Márcia Lima Bandeira
+  cargo: Técnica em Assuntos Educacionais (TAE)
+  setor: Coordenação do Curso
+  cursos:
+  - engenharia-de-software
+  atendimento: 'Atendimento presencial: segunda a quinta-feira, das 13h às 19h.'
+  atribuicoes: 'Questões acadêmicas e pedagógicas do curso: documentação acadêmica, organização curricular, acompanhamento de normas institucionais, Colegiado, NDE, avaliação do curso e organização do trabalho pedagógico.'

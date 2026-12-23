@@ -24,8 +24,11 @@
     <div class="tcc-intro__actions">
       <a class="btn btn--primary" href="#documentos">Documentos e modelos</a>
       <a class="btn btn--secondary" href="#deposito">Como depositar</a>
+      <a class="btn btn--secondary" href="#fluxo">Fluxograma</a>
     </div>
   </section>
+
+  {{ partial "fluxo-tcc.html" . }}
 
   {{- if $tccs }}
   <div class="tcc-stats" aria-label="Resumo dos TCCs">

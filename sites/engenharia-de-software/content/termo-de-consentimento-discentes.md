@@ -59,6 +59,19 @@ direcionam para serviços externos, sujeitos às políticas de privacidade dessa
 
 O acesso à edição dos arquivos é restrito às pessoas responsáveis pela manutenção do portal.
 
+## Modelo para preenchimento
+
+O termo é preenchido e assinado pelo(a) estudante (ou pelo responsável legal, quando menor de 18
+anos) e entregue à coordenação. O documento abaixo é editável:
+
+- [Termo de consentimento — estudante maior de 18 anos (DOCX)](/documentos/modelo-termo-consentimento-discente.docx)
+- [Termo de consentimento — estudante maior de 18 anos (ODT)](/documentos/modelo-termo-consentimento-discente.odt)
+- [Termo de consentimento — estudante menor de 18 anos, com responsável legal (DOCX)](/documentos/modelo-termo-consentimento-responsavel.docx)
+- [Termo de consentimento — estudante menor de 18 anos, com responsável legal (ODT)](/documentos/modelo-termo-consentimento-responsavel.odt)
+
+O modelo foi elaborado a partir da *Declaração de Autorização de Uso de Imagem e Voz para fins
+institucionais* do IFPE e da Lei nº 13.709/2018 (LGPD).
+
 ## Contato
 
 Para autorizar, corrigir ou revogar a publicação, procure a coordenação do curso pelos canais

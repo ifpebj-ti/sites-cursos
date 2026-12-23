@@ -1,0 +1,225 @@
+{{- $ads := eq site.Params.curso_id "ads" -}}
+{{- $fase1 := "" -}}
+{{- $fase2 := "" -}}
+{{- if $ads -}}
+  {{- $fase1 = "TCC 1 — Projeto (Metodologia Científica, 5º período)" -}}
+  {{- $fase2 = "TCC 2 — Desenvolvimento e defesa (TCC, 6º período)" -}}
+{{- else -}}
+  {{- $fase1 = "TCC 1 — Metodologia da Pesquisa I (7º período)" -}}
+  {{- $fase2 = "TCC 2 — Metodologia da Pesquisa II (8º período)" -}}
+{{- end -}}
+<style>
+.tcc-flow { margin: 2.5rem 0; }
+.tcc-flow__legend { display: flex; flex-wrap: wrap; gap: .45rem; margin: .75rem 0 1.75rem; padding: 0; list-style: none; }
+.tcc-flow__legend li { margin: 0; }
+.flow-role { display: inline-block; padding: .12rem .55rem; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; line-height: 1.6; }
+.flow-role--student { background: #e9f5ee; border-color: #b9dcc5; color: #0b5f34; }
+.flow-role--advisor { background: #eef2fb; border-color: #c4d0ea; color: #24447e; }
+.flow-role--supervision { background: #fdf3e2; border-color: #ecd1a3; color: #7a4a00; }
+.flow-role--board { background: #f4ecfa; border-color: #d9c3ea; color: #5b2d7a; }
+.tcc-flow__phase { margin: 1.25rem 0 1.75rem; }
+.tcc-flow__phase-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem; margin-bottom: 1rem; padding: .5rem .9rem; border-left: 3px solid var(--ifpe-green); background: var(--ifpe-green-soft, #f2f8f3); border-radius: 0 var(--radius) var(--radius) 0; }
+.tcc-flow__phase-head h3 { margin: 0; font-size: 1.1rem; }
+.tcc-flow__steps { margin: 0; padding: 0 0 0 1.75rem; list-style: none; border-left: 2px solid var(--line); }
+.tcc-flow__step { position: relative; margin: 0 0 1.35rem; padding-left: .35rem; }
+.tcc-flow__step:last-child { margin-bottom: 0; }
+.tcc-flow__step::before { content: ""; position: absolute; left: -2.27rem; top: .5rem; width: .8rem; height: .8rem; border: 2px solid var(--ifpe-green); border-radius: 50%; background: var(--white, #fff); }
+.tcc-flow__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin-bottom: .25rem; }
+.flow-moment { color: var(--ink-3, #6b7280); font-family: var(--font-mono); font-size: .62rem; letter-spacing: .07em; text-transform: uppercase; }
+.tcc-flow__step h4 { margin: .1rem 0 .2rem; font-size: 1rem; }
+.tcc-flow__step p { margin: 0; font-size: .92rem; color: var(--ink-2, #374151); }
+.tcc-flow__step .flow-docs { margin: .35rem 0 0; padding-left: 1.1rem; font-size: .85rem; }
+.tcc-flow__gate { display: flex; align-items: center; gap: .6rem; margin: .25rem 0 1.5rem; padding: .55rem .9rem; border: 1px dashed var(--line); border-radius: var(--radius); font-size: .85rem; }
+.tcc-flow__gate::before { content: "↓"; color: var(--ifpe-green); font-weight: 700; }
+.tcc-flow__note { margin: 1.25rem 0 0; padding: .75rem .9rem; border-left: 3px solid var(--line); font-size: .85rem; color: var(--ink-2, #374151); }
+@media (max-width: 560px) { .tcc-flow__steps { padding-left: 1.25rem; } .tcc-flow__step::before { left: -1.77rem; } }
+</style>
+<section class="tcc-flow" id="fluxo" aria-labelledby="fluxo-titulo">
+  <span class="eyebrow">Fluxo acadêmico</span>
+  <h2 id="fluxo-titulo">Fluxograma do TCC — TCC 1 e TCC 2</h2>
+  <p class="small">
+    {{- if $ads -}}
+    No curso de ADS, o TCC é componente curricular do 6º período, com o projeto desenvolvido na
+    Metodologia Científica. As duas etapas abaixo organizam as responsabilidades de estudantes,
+    orientadores(as), supervisão e banca.
+    {{- else -}}
+    O TCC é desenvolvido em duas etapas: TCC 1, na Metodologia da Pesquisa I (7º período), e
+    TCC 2, na Metodologia da Pesquisa II (8º período). O fluxo abaixo indica o que cada pessoa
+    faz e quais documentos entrega.
+    {{- end -}}
+  </p>
+
+  <ul class="tcc-flow__legend" aria-label="Responsáveis pelas etapas">
+    <li><span class="flow-role flow-role--student">Discente</span></li>
+    <li><span class="flow-role flow-role--advisor">Orientador(a)</span></li>
+    <li><span class="flow-role flow-role--supervision">Supervisão</span></li>
+    <li><span class="flow-role flow-role--board">Banca</span></li>
+  </ul>
+
+  <div class="tcc-flow__phase">
+    <header class="tcc-flow__phase-head">
+      <h3>{{ $fase1 }}</h3>
+    </header>
+    <ol class="tcc-flow__steps">
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--student">Discente</span>
+          <span class="flow-moment">Início do semestre</span>
+        </div>
+        <h4>Definir o tema e o orientador</h4>
+        <p>O estudante escolhe o tema entre os eixos temáticos do curso e acorda com o orientador
+        o dia e o horário dos encontros de orientação.</p>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--student">Discente</span>
+          <span class="flow-role flow-role--advisor">Orientador(a)</span>
+          <span class="flow-moment">Início do semestre</span>
+        </div>
+        <h4>Preencher e assinar os documentos iniciais</h4>
+        <p>Na pasta Supervisão, inserir os seguintes documentos devidamente preenchidos e assinados:</p>
+        <ul class="flow-docs">
+          <li><a href="{{ "tccs/documentos/termo-de-compromisso-de-orientacao.docx" | relURL }}">Anexo I — Termo de Compromisso de Orientação</a></li>
+          <li><a href="{{ "tccs/documentos/cronograma-de-atividades-de-encontros.docx" | relURL }}">Anexo III — Cronograma de Atividades de Encontros de Orientação</a></li>
+          <li><a href="{{ "tccs/documentos/termo-de-compromisso-e-responsabilidade-do-orientando.docx" | relURL }}">Anexo VI — Termo de Compromisso e Responsabilidade do Orientando</a></li>
+        </ul>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--advisor">Orientador(a)</span>
+          <span class="flow-moment">Início do semestre</span>
+        </div>
+        <h4>Inserir os documentos na pasta Supervisão</h4>
+        <p>Os três documentos assinados são inseridos na pasta de orientações em andamento, à
+        qual todos(as) os(as) orientadores(as) têm acesso.</p>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--student">Discente</span>
+          <span class="flow-role flow-role--advisor">Orientador(a)</span>
+          <span class="flow-moment">Durante o semestre</span>
+        </div>
+        <h4>Cumprir o cronograma de orientação</h4>
+        <p>Encontros de orientação nos dias e horários acordados. O estudante apresenta o
+        andamento do trabalho e o orientador acompanha e avalia o desenvolvimento.</p>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--advisor">Orientador(a)</span>
+          <span class="flow-moment">Fim do semestre</span>
+        </div>
+        <h4>Avaliar o projeto</h4>
+        <p>O projeto é avaliado e, com a aprovação em {{ if $ads }}Metodologia Científica{{ else }}Metodologia da Pesquisa I{{ end }}, o estudante segue para o TCC 2.</p>
+      </li>
+    </ol>
+  </div>
+
+  <p class="tcc-flow__gate">Aprovado em TCC 1 — o estudante segue para o TCC 2</p>
+
+  <div class="tcc-flow__phase">
+    <header class="tcc-flow__phase-head">
+      <h3>{{ $fase2 }}</h3>
+    </header>
+    <ol class="tcc-flow__steps">
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--student">Discente</span>
+          <span class="flow-role flow-role--advisor">Orientador(a)</span>
+          <span class="flow-moment">Início do semestre</span>
+        </div>
+        <h4>Atualizar o cronograma</h4>
+        <p>Inserir um novo Anexo III (Cronograma de Atividades de Encontros de Orientação).
+        O Anexo VI só é refeito se houver mudança no dia ou no horário dos encontros.
+        O Anexo I não precisa ser refeito quando o(a) orientador(a) é o(a) mesmo(a) de TCC 1;
+        em caso de troca de orientador(a), preencher um novo Anexo I.</p>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--student">Discente</span>
+          <span class="flow-moment">Durante o semestre</span>
+        </div>
+        <h4>Desenvolver o TCC</h4>
+        <p>Desenvolvimento do trabalho conforme o projeto aprovado e as normas da ABNT, com
+        acompanhamento do orientador.</p>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--advisor">Orientador(a)</span>
+          <span class="flow-moment">Antes da defesa</span>
+        </div>
+        <h4>Assinar o Anexo VIII</h4>
+        <p>Termo de Entrega do TCC para Apresentação Pública, assinado pelo(a) orientador(a) e
+        entregue à supervisão. Em atendimento ao art. 19, IX, e ao art. 43, VII, da Resolução
+        nº 195/2023, o Anexo VIII é solicitado para as defesas.</p>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--supervision">Supervisão</span>
+          <span class="flow-moment">Antes da defesa</span>
+        </div>
+        <h4>Organizar a defesa</h4>
+        <p>A supervisão recebe o Anexo VIII, confere a documentação e organiza a banca e o
+        calendário das defesas.</p>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--board">Banca</span>
+          <span class="flow-moment">Defesa</span>
+        </div>
+        <h4>Defesa pública</h4>
+        <p>Banca examinadora composta por orientador(a), examinador(a) interno(a) e
+        examinador(a) externo(a). O estudante apresenta e defende o TCC.</p>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--board">Banca</span>
+          <span class="flow-role flow-role--student">Discente</span>
+          <span class="flow-moment">Após a defesa</span>
+        </div>
+        <h4>Assinar a Ata de Defesa e o Anexo IV</h4>
+        <p>Ata de Defesa devidamente assinada e Formulário de Avaliação do TCC
+        (<a href="{{ "tccs/documentos/ficha-avaliativa-do-tcc.docx" | relURL }}">Anexo IV</a>)
+        assinado pelos três membros da banca e pelo(a) estudante: orientador(a),
+        examinador(a) interno(a) e examinador(a) externo(a).</p>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--supervision">Supervisão</span>
+          <span class="flow-moment">Após a defesa</span>
+        </div>
+        <h4>Arquivar os documentos</h4>
+        <p>A supervisão arquiva a Ata de Defesa e o Anexo IV assinados e mantém a pasta de
+        orientações em andamento atualizada.</p>
+      </li>
+
+      <li class="tcc-flow__step">
+        <div class="tcc-flow__meta">
+          <span class="flow-role flow-role--student">Discente</span>
+          <span class="flow-role flow-role--advisor">Orientador(a)</span>
+          <span class="flow-moment">Depois da defesa</span>
+        </div>
+        <h4>Corrigir e depositar</h4>
+        <p>Correções sugeridas pela banca, versão final aprovada pelo orientador e depósito no
+        Repositório Institucional (RI) em até 60 dias após a defesa (art. 19, X e XI, da
+        Resolução nº 195/2023).</p>
+      </li>
+    </ol>
+  </div>
+
+  <p class="tcc-flow__note">
+    A pasta Supervisão, compartilhada pela coordenação com os orientadores(as), concentra os
+    anexos editáveis, o modelo de Ata de Defesa e a pasta de orientações em andamento. As
+    versões editáveis dos anexos e o modelo de Ata estão à disposição dos orientadores(as)
+    nessa pasta. Base: Resolução CONSUP/IFPE nº 195/2023 e PPC do curso.
+  </p>
+</section>

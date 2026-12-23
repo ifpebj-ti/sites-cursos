@@ -13,12 +13,42 @@ termos/
 ├── engenharia-de-software/
 │   └── termo-maria-silva.pdf
 ├── modelo/
-│   └── modelo-termo-consentimento.txt
+│   ├── modelo-termo-consentimento-discente.docx      # editável, maior de 18 anos
+│   ├── modelo-termo-consentimento-responsavel.docx   # editável, menor de 18 anos
+│   ├── modelo-termo-consentimento-discente.odt
+│   ├── modelo-termo-consentimento-responsavel.odt
+│   └── modelo-termo-consentimento.txt                # versão mínima em texto
 └── consolidado-consentimentos.xlsx   # gerado, privado
 ```
 
 A subpasta do curso define o curso do termo. Formatos aceitos: PDF com texto, DOCX e TXT.
 PDFs digitalizados sem texto precisam de revisão e preenchimento manual na planilha.
+
+## Modelos do termo
+
+O modelo editável é gerado por script, a partir da versão do termo cadastrada em
+`sites/<curso>/data/consentimentos.yaml` (hoje `2026-11-30`):
+
+```bash
+pip install python-docx
+python3 scripts/gerar_modelo_termo.py
+```
+
+O texto segue a *Declaração de Autorização de Uso de Imagem e Voz para fins
+institucionais* do IFPE e a LGPD (Lei nº 13.709/2018), adaptada para a publicação
+de dados no portal do curso.
+
+Os rótulos dos campos são exatamente os que `scripts/processar_termos.py` reconhece
+(`Nome completo`, `Turma`, as três linhas de autorização, `Versão do termo`, `Data`
+e `Protocolo`), sempre em parágrafo próprio e com o valor na mesma linha. Por isso
+**não converta o formulário em tabela**: o extrator lê cada célula como uma linha
+separada e deixa de encontrar os valores.
+
+Os modelos também ficam disponíveis para download no portal, em
+`/documentos/modelo-termo-consentimento-*.docx`, copiados para `sites/<curso>/static/documentos/`.
+
+Este documento é uma minuta: deve ser validado pelo Encarregado de Tratamento de
+Dados Pessoais e pelo jurídico do IFPE antes de uso oficial.
 
 ## 1. Extrair e consolidar
 

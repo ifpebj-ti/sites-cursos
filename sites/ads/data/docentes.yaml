@@ -33,6 +33,8 @@ docentes:
   regime: Dedicação Exclusiva
   tempo: 14
   areas: Desenvolvimento Web, Desenvolvimento Backend, Introdução à Programação, React Framework, IHC, Machine Learning e Engenharia de Software
+  foto: img/docentes/gleydson-alves-de-brito.jpeg
+  lattes: '3069255777777806'
 - nome: Guilherme José de Carvalho Cavalcanti
   cursos:
   - ads

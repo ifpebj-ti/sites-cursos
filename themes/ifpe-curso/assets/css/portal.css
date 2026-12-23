@@ -2726,6 +2726,7 @@ a.schedule-teacher:hover { color: var(--ifpe-green-dark); text-decoration: under
 }
 
 .tcc-intro h2 { margin: 0.15rem 0 0.5rem; padding: 0; border: 0; }
+.tcc-flow h2 { margin: 0.15rem 0 0.5rem; padding: 0; border: 0; }
 .tcc-intro__actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 .tcc-stats {

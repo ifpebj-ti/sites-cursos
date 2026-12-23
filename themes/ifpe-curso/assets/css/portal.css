@@ -1044,7 +1044,8 @@ kbd {
 .tag--accent { background: var(--ifpe-green-soft); border-color: #b9d8b5; color: var(--ifpe-green-dark); }
 
 .page-body ul.faculty-grid,
-.page-body ul.student-grid {
+.page-body ul.student-grid,
+.page-body ul.tae-grid {
   padding-left: 0;
   margin-left: 0;
 }

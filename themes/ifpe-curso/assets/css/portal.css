@@ -2612,7 +2612,7 @@ a.schedule-teacher:hover { color: var(--ifpe-green-dark); text-decoration: under
    -------------------------------------------------------------------------- */
 .tae-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4);
   margin: var(--space-4) 0 0;
   padding: 0;
@@ -2621,6 +2621,10 @@ a.schedule-teacher:hover { color: var(--ifpe-green-dark); text-decoration: under
 
 .tae-grid > li { margin: 0; min-width: 0; }
 .tae-grid > li::marker { content: none; }
+
+@media (max-width: 1100px) {
+  .tae-grid { grid-template-columns: 1fr; }
+}
 
 .tae-card {
   display: grid;

@@ -8,12 +8,6 @@
 
 {{- if $taes }}
 <section class="data-section" aria-label="Equipe técnico-administrativa">
-  <p class="data-note">
-    {{ len $taes }} {{ if eq (len $taes) 1 }}servidor técnico-administrativo atua{{ else }}servidores
-    técnico-administrativos atuam{{ end }} diretamente no atendimento ao curso. Procure o setor
-    indicado para matrícula, registros acadêmicos, laboratórios e apoio administrativo.
-  </p>
-
   <ul class="tae-grid">
     {{- range $taes }}
     {{- $nome := .nome -}}
@@ -54,6 +48,12 @@
     </li>
     {{- end }}
   </ul>
+
+  <p class="data-note">
+    {{ len $taes }} {{ if eq (len $taes) 1 }}servidor técnico-administrativo atua{{ else }}servidores
+    técnico-administrativos atuam{{ end }} diretamente no atendimento ao curso. Procure o setor
+    indicado para matrícula, registros acadêmicos, laboratórios e apoio administrativo.
+  </p>
 </section>
 {{- else }}
 <div class="callout callout--info">

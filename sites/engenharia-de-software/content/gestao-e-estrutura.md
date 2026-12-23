@@ -13,12 +13,6 @@ A coordenação didático-pedagógica do Bacharelado em Engenharia de Software �
 
 {{< gestao >}}
 
-## Equipe técnico-administrativa
-
-Os TAEs (Técnicos Administrativos em Educação) sustentam o funcionamento do curso nos setores de
-registros acadêmicos, laboratórios, biblioteca e apoio à coordenação. Esta seção reúne os
-servidores que atendem diretamente estudantes e docentes do curso.
-
 {{< taes >}}
 
 ### Onde procurar

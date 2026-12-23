@@ -13,12 +13,6 @@ A gestão didático-pedagógica do curso é exercida pela Coordenação do Curso
 
 {{< gestao >}}
 
-## Equipe técnico-administrativa
-
-Os TAEs (Técnicos Administrativos em Educação) sustentam o funcionamento do curso nos setores de
-registros acadêmicos, laboratórios, biblioteca e apoio à coordenação. Esta seção reúne os
-servidores que atendem diretamente estudantes e docentes do curso.
-
 {{< taes >}}
 
 ### Onde procurar

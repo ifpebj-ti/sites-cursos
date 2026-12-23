@@ -244,8 +244,8 @@ kbd {
   display: block;
   margin-bottom: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--ifpe-green-dark);

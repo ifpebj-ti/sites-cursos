@@ -30,16 +30,27 @@
 
   {{ partial "fluxo-tcc.html" . }}
 
-  {{- if $tccs }}
-  <div class="tcc-stats" aria-label="Resumo dos TCCs">
-    <div class="tcc-stat"><strong>{{ len $tccs }}</strong><span>TCCs catalogados</span></div>
-    <div class="tcc-stat"><strong>{{ len $anos }}</strong><span>anos com defesas</span></div>
-    <div class="tcc-stat">
-      <strong>{{ len (where $tccs "discente_slug" "!=" "") }}</strong>
-      <span>{{ if eq (len (where $tccs "discente_slug" "!=" "")) 1 }}autor com perfil vinculado{{ else }}autores com perfil vinculado{{ end }}</span>
-    </div>
-  </div>
-  {{- end }}
+  <section class="tcc-deposit" id="deposito">
+    <span class="eyebrow">Depósito</span>
+    <h2>Como depositar um TCC</h2>
+    <ol class="tcc-steps">
+      <li><strong>Reúna o arquivo final:</strong> PDF aprovado pela banca, com o termo de depósito assinado.</li>
+      <li><strong>Adicione o PDF:</strong> em <code>themes/ifpe-curso/static/tccs/acervo/&lt;semestre&gt;/&lt;slug&gt;/tcc.pdf</code>.</li>
+      <li><strong>Cadastre os metadados:</strong> preencha uma linha em <code>tccs/catalogo.xlsx</code>
+        (ou <code>tccs/catalogo.yaml</code>), indicando curso, autor, orientador, semestre, resumo e caminho do PDF.</li>
+      <li><strong>Atualize o site:</strong> rode <code>python3 scripts/vincular_tccs.py</code> e faça o build. O vínculo com autor e orientador é automático.</li>
+    </ol>
+    <p class="small">
+      O vínculo com o perfil do discente é feito pelo nome do autor. Para que o link apareça,
+      o estudante precisa estar cadastrado como egresso e ter consentimento aprovado na página
+      de discentes. O orientador é vinculado ao perfil docente quando cadastrado.
+    </p>
+    <p class="small">
+      Para a coordenação: os termos assinados, a ficha avaliativa e a ata de defesa devem ser
+      arquivados em <code>tccs/processos/&lt;curso&gt;/&lt;semestre&gt;/&lt;slug&gt;/</code>
+      e conferidos com <code>python3 scripts/avaliar_tccs.py</code>.
+    </p>
+  </section>
 
   {{- if not $tccs }}
   <div class="callout callout--info">
@@ -49,6 +60,17 @@
       Consulte as instruções para enviar um TCC.
     </p>
     <p><a href="#deposito">Ver o processo de depósito</a></p>
+  </div>
+  {{- end }}
+
+  {{- if $tccs }}
+  <div class="tcc-stats" aria-label="Resumo dos TCCs">
+    <div class="tcc-stat"><strong>{{ len $tccs }}</strong><span>TCCs catalogados</span></div>
+    <div class="tcc-stat"><strong>{{ len $anos }}</strong><span>anos com defesas</span></div>
+    <div class="tcc-stat">
+      <strong>{{ len (where $tccs "discente_slug" "!=" "") }}</strong>
+      <span>{{ if eq (len (where $tccs "discente_slug" "!=" "")) 1 }}autor com perfil vinculado{{ else }}autores com perfil vinculado{{ end }}</span>
+    </div>
   </div>
   {{- end }}
 
@@ -125,28 +147,6 @@
       <li class="tcc-doc-note">Áreas de orientação: consulte a <a href="{{ "docentes/" | relURL }}">página de docentes</a> e a coordenação de ADS.</li>
       {{- end }}
     </ul>
-  </section>
-
-  <section class="tcc-deposit" id="deposito">
-    <span class="eyebrow">Depósito</span>
-    <h2>Como depositar um TCC</h2>
-    <ol class="tcc-steps">
-      <li><strong>Reúna o arquivo final:</strong> PDF aprovado pela banca, com o termo de depósito assinado.</li>
-      <li><strong>Adicione o PDF:</strong> em <code>themes/ifpe-curso/static/tccs/acervo/&lt;semestre&gt;/&lt;slug&gt;/tcc.pdf</code>.</li>
-      <li><strong>Cadastre os metadados:</strong> preencha uma linha em <code>tccs/catalogo.xlsx</code>
-        (ou <code>tccs/catalogo.yaml</code>), indicando curso, autor, orientador, semestre, resumo e caminho do PDF.</li>
-      <li><strong>Atualize o site:</strong> rode <code>python3 scripts/vincular_tccs.py</code> e faça o build. O vínculo com autor e orientador é automático.</li>
-    </ol>
-    <p class="small">
-      O vínculo com o perfil do discente é feito pelo nome do autor. Para que o link apareça,
-      o estudante precisa estar cadastrado como egresso e ter consentimento aprovado na página
-      de discentes. O orientador é vinculado ao perfil docente quando cadastrado.
-    </p>
-    <p class="small">
-      Para a coordenação: os termos assinados, a ficha avaliativa e a ata de defesa devem ser
-      arquivados em <code>tccs/processos/&lt;curso&gt;/&lt;semestre&gt;/&lt;slug&gt;/</code>
-      e conferidos com <code>python3 scripts/avaliar_tccs.py</code>.
-    </p>
   </section>
 
   <footer class="page-body__footer">
